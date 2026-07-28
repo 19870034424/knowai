@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 
 const links = [
@@ -11,21 +11,36 @@ const links = [
 export default function Nav() {
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 0);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-cream border-b border-border-light">
+    <nav
+      className={`fixed top-0 left-0 right-0 z-50 bg-cream transition-colors ${
+        scrolled ? "border-b border-border-light" : "border-b border-transparent"
+      }`}
+    >
       <div className="max-w-[1200px] mx-auto flex items-center justify-between px-6 h-14">
-        <Link to="/" className="text-lg font-semibold text-charcoal no-underline">
+        {/* Logo */}
+        <Link to="/" className="flex items-center gap-2 text-lg font-semibold text-charcoal no-underline tracking-tight">
+          <span className="w-7 h-7 rounded-[6px] bg-charcoal text-offwhite flex items-center justify-center text-sm font-semibold btn-inset">
+            Y
+          </span>
           [你的名字]
         </Link>
 
         {/* Desktop links */}
-        <div className="hidden md:flex items-center gap-7">
+        <div className="hidden md:flex items-center gap-8">
           {links.map(({ to, label }) => (
             <Link
               key={to}
               to={to}
-              className={`text-base text-charcoal no-underline hover:underline ${pathname === to ? "underline" : ""}`}
+              className="text-sm text-charcoal no-underline hover:opacity-70 transition-opacity"
             >
               {label}
             </Link>
@@ -34,15 +49,15 @@ export default function Nav() {
 
         {/* Mobile hamburger */}
         <button
-          className="md:hidden flex items-center justify-center w-9 h-9 rounded-[6px] border border-border-interactive text-charcoal cursor-pointer"
+          className="md:hidden flex items-center justify-center w-10 h-10 rounded-[6px] border border-border-interactive text-charcoal cursor-pointer bg-transparent"
           onClick={() => setOpen(!open)}
           aria-label="Toggle menu"
         >
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5">
             {open ? (
-              <path d="M4 4l8 8M12 4l-8 8" />
+              <path d="M5 5l10 10M15 5l-10 10" />
             ) : (
-              <path d="M2 4h12M2 8h12M2 12h12" />
+              <path d="M3 6h14M3 10h14M3 14h14" />
             )}
           </svg>
         </button>
@@ -50,13 +65,13 @@ export default function Nav() {
 
       {/* Mobile menu */}
       {open && (
-        <div className="md:hidden border-t border-border-light bg-cream px-6 py-4 flex flex-col gap-3">
+        <div className="md:hidden border-t border-border-light bg-cream px-6 py-2">
           {links.map(({ to, label }) => (
             <Link
               key={to}
               to={to}
               onClick={() => setOpen(false)}
-              className={`text-base text-charcoal no-underline ${pathname === to ? "underline" : ""}`}
+              className="block py-3 text-base text-charcoal no-underline border-b border-border-light last:border-b-0"
             >
               {label}
             </Link>
