@@ -13,7 +13,7 @@ export default function Home() {
       <section className="text-center pt-[120px] pb-20 px-6"
         style={{ background: "linear-gradient(135deg, #f7f4ed 0%, #fdf2e7 40%, #f0eef7 70%, #f7f4ed 100%)" }}>
         <div className="w-20 h-20 rounded-full bg-border-light mx-auto mb-6" />
-        <h1 className="text-[56px] font-semibold text-charcoal leading-[1.1] tracking-[-0.015em] m-0 mb-4">
+        <h1 className="text-[32px] sm:text-[40px] md:text-[48px] lg:text-[56px] font-semibold text-charcoal leading-[1.1] tracking-[-0.015em] m-0 mb-4">
           {siteConfig.title}
         </h1>
         <p className="text-lg text-muted leading-relaxed max-w-[560px] mx-auto mb-8">
@@ -27,7 +27,7 @@ export default function Home() {
 
       {/* AI Daily Preview */}
       <section className="max-w-[880px] mx-auto px-6 py-20">
-        <h2 className="text-[40px] font-semibold text-charcoal leading-tight tracking-[-0.025em] m-0 mb-2">AI 日报</h2>
+        <h2 className="text-[28px] sm:text-[32px] md:text-[40px] font-semibold text-charcoal leading-tight tracking-[-0.025em] m-0 mb-2">AI 日报</h2>
         <p className="text-base text-muted mb-8">最新的人工智能行业观察与思考</p>
         <div className="flex flex-col gap-4">
           {recentDaily.map((entry) => (
@@ -47,7 +47,7 @@ export default function Home() {
 
       {/* Works Preview */}
       <section className="max-w-[880px] mx-auto px-6 py-16 pb-20">
-        <h2 className="text-[40px] font-semibold text-charcoal leading-tight tracking-[-0.025em] m-0 mb-2">作品</h2>
+        <h2 className="text-[28px] sm:text-[32px] md:text-[40px] font-semibold text-charcoal leading-tight tracking-[-0.025em] m-0 mb-2">作品</h2>
         <p className="text-base text-muted mb-8">精选项目与创作</p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
           {recentProjects.map((project) => (
