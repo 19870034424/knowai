@@ -1,32 +1,48 @@
-# React + TypeScript + Vite
+# 个人网站
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+综合型个人品牌网站，基于 Lovable 设计系统（暖色调 cream 风格）。
 
-Currently, two official plugins are available:
+## 运行
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev      # 开发服务器
+npm run build    # 生产构建
+npm run preview  # 预览生产构建
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## 技术栈
+
+- React 19 + TypeScript
+- Vite 8
+- Tailwind CSS 4（自定义 Lovable 设计 tokens）
+- React Router 7
+
+## 目录结构
+
+```
+src/
+├── components/     # Nav, Footer, Button, Card, PillFilter
+├── pages/          # Home, Docs, DocDetail, AIDaily, AIDailyDetail, Works, WorkDetail
+├── data/content.ts # 所有页面内容数据
+├── App.tsx         # 路由入口
+└── index.css       # Tailwind + Lovable 设计 tokens
+```
+
+## 设计规范
+
+完整设计系统见 `docs/superpowers/specs/2026-07-29-personal-website-design.md`。
+
+- 背景色：`#f7f4ed` (cream)
+- 主文字：`#1c1c1c` (charcoal)
+- 辅助文字：`#5f5f5d` (muted)
+- 边框：`#eceae4` (light) / `rgba(28,28,28,0.4)` (interactive)
+- 所有灰色通过 `#1c1c1c` 的不同 opacity 派生
+- 按钮：暗色带 inset shadow / ghost 描边
+- 卡片：border 界定，无 box-shadow
+
+## 当前状态
+
+- 4 个页面全部实现（首页、文档、AI日报、作品）
+- 响应式适配（768px 断点）
+- 内容使用 mock 数据，修改 `src/data/content.ts` 即可替换
