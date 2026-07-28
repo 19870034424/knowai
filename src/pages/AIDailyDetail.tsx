@@ -1,0 +1,69 @@
+import { useParams, Link } from "react-router-dom";
+import { dailyEntries } from "../data/content";
+
+function renderBody(body: string) {
+  return body.split("\n").map((line, i) => {
+    if (line.startsWith("## ")) {
+      return <h3 key={i} className="text-2xl font-semibold text-charcoal mt-8 mb-3">{line.slice(3)}</h3>;
+    }
+    if (line.startsWith("> ")) {
+      return (
+        <blockquote key={i} className="bg-cream border-l-[3px] border-charcoal/40 py-4 px-5 my-6 rounded-r-lg">
+          <p className="text-sm text-muted m-0">{line.slice(2)}</p>
+        </blockquote>
+      );
+    }
+    return <p key={i} className="text-[15px] text-charcoal leading-relaxed mb-4">{line}</p>;
+  });
+}
+
+export default function AIDailyDetail() {
+  const { id } = useParams();
+  const entry = dailyEntries.find((e) => e.id === id);
+  const idx = dailyEntries.findIndex((e) => e.id === id);
+  const prev = idx > 0 ? dailyEntries[idx - 1] : null;
+  const next = idx < dailyEntries.length - 1 ? dailyEntries[idx + 1] : null;
+
+  if (!entry) {
+    return (
+      <div className="max-w-[720px] mx-auto px-6 pt-[120px] text-center">
+        <h1 className="text-2xl font-semibold text-charcoal mb-4">日报未找到</h1>
+        <Link to="/ai-daily" className="text-charcoal underline">返回日报列表</Link>
+      </div>
+    );
+  }
+
+  return (
+    <div className="max-w-[720px] mx-auto px-6 pt-20 pb-20">
+      <Link to="/ai-daily" className="text-sm text-muted underline">&larr; 返回日报列表</Link>
+      <div className="mt-6">
+        <div className="flex items-center gap-3 mb-6">
+          <span className="text-[13px] text-muted">{entry.date} &middot; #{entry.issue}</span>
+          {entry.tags.map((tag) => (
+            <span key={tag} className="text-xs text-muted px-2.5 py-0.5 border border-border-light rounded-full">
+              {tag}
+            </span>
+          ))}
+        </div>
+        <h1 className="text-[36px] font-semibold text-charcoal leading-[1.2] tracking-[-0.02em] mt-0 mb-4">
+          {entry.title}
+        </h1>
+        <p className="text-lg text-muted leading-relaxed mb-10">{entry.excerpt}</p>
+        <div>{renderBody(entry.body)}</div>
+      </div>
+
+      <div className="flex justify-between mt-12 pt-6 border-t border-border-light">
+        {prev ? (
+          <Link to={`/ai-daily/${prev.id}`} className="text-sm text-muted no-underline hover:underline">
+            &larr; 上一篇：{prev.title}
+          </Link>
+        ) : <span />}
+        {next ? (
+          <Link to={`/ai-daily/${next.id}`} className="text-sm text-muted no-underline hover:underline text-right">
+            下一篇：{next.title} &rarr;
+          </Link>
+        ) : <span />}
+      </div>
+    </div>
+  );
+}
