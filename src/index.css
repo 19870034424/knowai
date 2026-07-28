@@ -1,1 +1,64 @@
 @import "tailwindcss";
+
+@theme {
+  --color-cream: #f7f4ed;
+  --color-charcoal: #1c1c1c;
+  --color-muted: #5f5f5d;
+  --color-offwhite: #fcfbf8;
+  --color-border-light: #eceae4;
+  --color-border-interactive: rgba(28, 28, 28, 0.4);
+  --color-charcoal-03: rgba(28, 28, 28, 0.03);
+  --color-charcoal-04: rgba(28, 28, 28, 0.04);
+  --color-charcoal-82: rgba(28, 28, 28, 0.82);
+  --color-focus-ring: rgba(59, 130, 246, 0.5);
+  --font-family-sans: "Camera Plain Variable", ui-sans-serif, system-ui, sans-serif;
+  --radius-card: 12px;
+  --radius-container: 16px;
+  --radius-btn: 6px;
+  --radius-pill: 9999px;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-cream);
+  color: var(--color-charcoal);
+  font-family: var(--font-family-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.btn-inset {
+  box-shadow: rgba(0,0,0,0) 0px 0px 0px 0px,
+              rgba(0,0,0,0) 0px 0px 0px 0px,
+              rgba(255,255,255,0.2) 0px 0.5px 0px 0px inset,
+              rgba(0,0,0,0.2) 0px 0px 0px 0.5px inset,
+              rgba(0,0,0,0.05) 0px 1px 2px 0px;
+}
+
+.btn-inset:active {
+  opacity: 0.8;
+}
+
+.btn-inset:focus-visible {
+  box-shadow: rgba(0,0,0,0.1) 0px 4px 12px;
+}
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--color-border-interactive);
+  border-radius: var(--radius-btn);
+}
+
+.btn-ghost:active {
+  opacity: 0.8;
+}
+
+.btn-ghost:focus-visible {
+  box-shadow: rgba(0,0,0,0.1) 0px 4px 12px;
+}
+
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 0px;
+}
