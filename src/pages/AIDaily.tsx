@@ -41,7 +41,7 @@ export default function AIDaily() {
         <p className="text-[15px] text-muted m-0">每日人工智能行业观察与思考</p>
       </section>
 
-      <section className="max-w-[680px] mx-auto px-6 pb-20">
+      <section className="max-w-[880px] mx-auto px-6 pb-20">
         {/* 筛选工具栏：分类 pill 左 | 搜索右 */}
         <div className="flex items-center gap-3 mb-10">
           <div className="flex gap-1 flex-wrap flex-1">
