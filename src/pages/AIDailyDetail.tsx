@@ -66,7 +66,7 @@ export default function AIDailyDetail() {
           </span>
           {cat && (
             <span className="text-[11px] text-muted px-2 py-0.5 border border-border-light rounded-full">
-              {cat.icon} {cat.label}
+              {cat.label}
             </span>
           )}
           {entry.hotScore && (
@@ -114,7 +114,7 @@ export default function AIDailyDetail() {
         {/* 编辑点评 */}
         {entry.editorComment && (
           <div className="bg-charcoal-03 border-l-[3px] border-charcoal/40 py-4 px-5 rounded-r-lg mt-10">
-            <p className="text-sm font-semibold text-charcoal m-0 mb-1">💡 编辑点评</p>
+            <p className="text-sm font-semibold text-charcoal m-0 mb-1">编辑点评</p>
             <p className="text-sm text-muted m-0 leading-relaxed">{entry.editorComment}</p>
           </div>
         )}

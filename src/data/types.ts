@@ -23,12 +23,12 @@ export interface DailyEntry {
 }
 
 export const CATEGORIES = [
-  { key: "model", label: "模型发布", icon: "🚀" },
-  { key: "product", label: "产品更新", icon: "📦" },
-  { key: "industry", label: "行业动态", icon: "📊" },
-  { key: "safety", label: "安全/对齐", icon: "🛡️" },
-  { key: "research", label: "论文研究", icon: "📄" },
-  { key: "tools", label: "工具教程", icon: "🔧" },
+  { key: "model", label: "模型发布" },
+  { key: "product", label: "产品更新" },
+  { key: "industry", label: "行业动态" },
+  { key: "safety", label: "安全/对齐" },
+  { key: "research", label: "论文研究" },
+  { key: "tools", label: "工具教程" },
 ] as const;
 
 export interface Project {
