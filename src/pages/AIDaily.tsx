@@ -95,11 +95,11 @@ export default function AIDaily() {
               <div className="mb-5">
                 <span className="text-[11px] text-muted tracking-[0.04em]">{date}</span>
               </div>
-              <div className="flex flex-col gap-6">
+              <div className="flex flex-col gap-4">
                 {grouped[date].map((entry) => (
                   <div
                     key={entry.id}
-                    className="group cursor-pointer"
+                    className="group cursor-pointer bg-cream border border-border-light rounded-[12px] flex"
                     role="button"
                     tabIndex={0}
                     onClick={() => navigate(`/ai-daily/${entry.id}`)}
@@ -110,58 +110,66 @@ export default function AIDaily() {
                       }
                     }}
                   >
-                    {/* 元信息行 */}
-                    <div className="flex items-center gap-2 mb-1.5">
-                      <span className="text-[10px] text-muted tabular-nums">#{entry.issue}</span>
-                      {(() => {
-                        const cat = CATEGORIES.find((c) => c.key === entry.category);
-                        return (
+                    {/* 左侧圆点列 */}
+                    <div className="flex items-center justify-center w-8 flex-shrink-0">
+                      <span className="w-1.5 h-1.5 rounded-full bg-charcoal/25" />
+                    </div>
+
+                    {/* 内容区 */}
+                    <div className="flex-1 py-5 pr-5 min-w-0">
+                      {/* 元信息行 */}
+                      <div className="flex items-center gap-2 mb-1.5">
+                        <span className="text-[10px] text-muted tabular-nums">#{entry.issue}</span>
+                        {(() => {
+                          const cat = CATEGORIES.find((c) => c.key === entry.category);
+                          return (
+                            <span className="text-[10px] text-muted">
+                              {cat?.label}
+                            </span>
+                          );
+                        })()}
+                        {entry.hotScore && (
+                          <span className="text-[10px] text-muted">★ {entry.hotScore}</span>
+                        )}
+                        {entry.sources && entry.sources.length > 0 && (
                           <span className="text-[10px] text-muted">
-                            {cat?.label}
+                            · {entry.sources.length} 信源
                           </span>
-                        );
-                      })()}
-                      {entry.hotScore && (
-                        <span className="text-[10px] text-muted">★ {entry.hotScore}</span>
-                      )}
-                      {entry.sources && entry.sources.length > 0 && (
-                        <span className="text-[10px] text-muted">
-                          · {entry.sources.length} 信源
-                        </span>
-                      )}
-                    </div>
-
-                    {/* 标题 */}
-                    <h3 className="text-[17px] font-semibold text-charcoal leading-[1.35] m-0 mb-1.5">
-                      {entry.title}
-                    </h3>
-
-                    {/* 摘要 */}
-                    <p className="text-[14px] text-muted leading-relaxed m-0 mb-2 line-clamp-2">
-                      {entry.excerpt}
-                    </p>
-
-                    {/* 标签 */}
-                    <div className="flex gap-1.5 flex-wrap mb-2">
-                      {entry.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="text-[11px] text-muted px-2 py-0.5 border border-border-light rounded-full"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-
-                    {/* 编辑点评（仅热点） */}
-                    {entry.isHot && entry.editorComment && (
-                      <div className="border-l-[3px] border-charcoal/40 py-2.5 px-3.5 rounded-r-[8px] mt-3 bg-charcoal-03">
-                        <p className="text-[13px] text-muted leading-relaxed m-0">
-                          <span className="font-semibold text-charcoal">编辑点评：</span>
-                          {entry.editorComment}
-                        </p>
+                        )}
                       </div>
-                    )}
+
+                      {/* 标题 */}
+                      <h3 className="text-[17px] font-semibold text-charcoal leading-[1.35] m-0 mb-1.5">
+                        {entry.title}
+                      </h3>
+
+                      {/* 摘要 */}
+                      <p className="text-[14px] text-muted leading-relaxed m-0 mb-2 line-clamp-2">
+                        {entry.excerpt}
+                      </p>
+
+                      {/* 标签 */}
+                      <div className="flex gap-1.5 flex-wrap mb-2">
+                        {entry.tags.map((tag) => (
+                          <span
+                            key={tag}
+                            className="text-[11px] text-muted px-2 py-0.5 border border-border-light rounded-full"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+
+                      {/* 编辑点评（仅热点） */}
+                      {entry.isHot && entry.editorComment && (
+                        <div className="border-l-[3px] border-charcoal/40 py-2.5 px-3.5 rounded-r-[8px] mt-3 bg-charcoal-03">
+                          <p className="text-[13px] text-muted leading-relaxed m-0">
+                            <span className="font-semibold text-charcoal">编辑点评：</span>
+                            {entry.editorComment}
+                          </p>
+                        </div>
+                      )}
+                    </div>
                   </div>
                 ))}
               </div>
