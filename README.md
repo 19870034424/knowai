@@ -24,10 +24,25 @@ npm run preview  # 预览生产构建
 src/
 ├── components/     # Nav, Footer, Button, Card, PillFilter, HotTopics, SearchBar
 ├── pages/          # Home, Docs, DocDetail, AIDaily, AIDailyDetail, Works, WorkDetail
-├── data/content.ts # 所有页面内容数据（含 AI 日报分类/热点/信源）
+├── data/
+│   ├── types.ts    # 共享类型与常量
+│   ├── content.ts  # 静态数据 + AI 日报 glob 加载器
+│   └── ai-daily/   # ★ 日报条目文件（每天一个 .ts，构建时自动收录）
 ├── App.tsx         # 路由入口
 └── index.css       # Tailwind + Lovable 设计 tokens
+scripts/
+└── new-daily.ts    # 新建日报脚手架
 ```
+
+## AI 日报 — 添加新内容
+
+```bash
+npx tsx scripts/new-daily.ts       # 生成当天模板
+# 编辑 src/data/ai-daily/YYYY-MM-DD-dN.ts
+git add . && git commit -m "add daily" && git push
+```
+
+构建时 `import.meta.glob` 自动扫描 `ai-daily/` 目录，无需修改其他文件。
 
 ## 设计规范
 
@@ -43,6 +58,7 @@ src/
 
 ## 当前状态
 
-- AI 日报页面全面升级：热点区 + 分类筛选 + 搜索 + AI 编辑点评
+- AI 日报页面全面升级：近期热点 + 6 大分类筛选 + 搜索 + 编辑点评
+- 日报内容基于真实 AI 行业新闻，含真实来源链接
+- 文件化内容系统：新增日报只需添加一个 `.ts` 文件到 `src/data/ai-daily/`
 - 响应式适配（768px 断点）
-- 内容使用 mock 数据，修改 `src/data/content.ts` 即可替换
