@@ -62,3 +62,11 @@ textarea:focus-visible {
   outline: 2px solid var(--color-focus-ring);
   outline-offset: 0px;
 }
+
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}

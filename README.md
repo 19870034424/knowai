@@ -22,9 +22,9 @@ npm run preview  # 预览生产构建
 
 ```
 src/
-├── components/     # Nav, Footer, Button, Card, PillFilter
+├── components/     # Nav, Footer, Button, Card, PillFilter, HotTopics, SearchBar
 ├── pages/          # Home, Docs, DocDetail, AIDaily, AIDailyDetail, Works, WorkDetail
-├── data/content.ts # 所有页面内容数据
+├── data/content.ts # 所有页面内容数据（含 AI 日报分类/热点/信源）
 ├── App.tsx         # 路由入口
 └── index.css       # Tailwind + Lovable 设计 tokens
 ```
@@ -43,6 +43,6 @@ src/
 
 ## 当前状态
 
-- 4 个页面全部实现（首页、文档、AI日报、作品）
+- AI 日报页面全面升级：热点区 + 分类筛选 + 搜索 + AI 编辑点评
 - 响应式适配（768px 断点）
 - 内容使用 mock 数据，修改 `src/data/content.ts` 即可替换
