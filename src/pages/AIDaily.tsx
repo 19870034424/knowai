@@ -99,7 +99,7 @@ export default function AIDaily() {
                 {grouped[date].map((entry) => (
                   <div
                     key={entry.id}
-                    className="group cursor-pointer bg-cream border border-border-light rounded-[12px] flex"
+                    className="group cursor-pointer bg-cream border border-border-light rounded-[12px] flex hover:border-charcoal/40 transition-colors"
                     role="button"
                     tabIndex={0}
                     onClick={() => navigate(`/ai-daily/${entry.id}`)}
