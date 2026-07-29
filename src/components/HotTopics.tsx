@@ -32,7 +32,7 @@ export default function HotTopics({ entries }: HotTopicsProps) {
   const scroll = (dir: "left" | "right") => {
     const el = scrollRef.current;
     if (!el) return;
-    const cardWidth = 220 + 12;
+    const cardWidth = 300 + 12;
     el.scrollBy({ left: dir === "left" ? -cardWidth * 2 : cardWidth * 2, behavior: "smooth" });
   };
 
@@ -78,7 +78,7 @@ export default function HotTopics({ entries }: HotTopicsProps) {
                     navigate(`/ai-daily/${entry.id}`);
                   }
                 }}
-                className="group flex-shrink-0 w-[220px] bg-cream border border-border-light rounded-[12px] p-4 cursor-pointer hover:border-charcoal/40 transition-colors snap-start"
+                className="group flex-shrink-0 w-[300px] bg-cream border border-border-light rounded-[12px] p-4 cursor-pointer hover:border-charcoal/40 transition-colors snap-start"
               >
                 <div className="flex items-center gap-2 mb-2.5">
                   <span className="text-[10px] font-semibold text-charcoal bg-charcoal-04 px-2 py-0.5 rounded-[4px]">
