@@ -34,7 +34,7 @@ export default function AIDaily() {
   return (
     <div>
       {/* 标题区 */}
-      <section className="text-center pt-[80px] pb-12 px-6">
+      <section className="text-center pt-[80px] pb-10 px-6">
         <h1 className="text-[48px] font-semibold text-charcoal leading-tight tracking-[-0.025em] m-0 mb-3">
           AI 日报
         </h1>
@@ -42,10 +42,7 @@ export default function AIDaily() {
       </section>
 
       <section className="max-w-[680px] mx-auto px-6 pb-20">
-        {/* 近期热点 */}
-        <HotTopics entries={dailyEntries} />
-
-        {/* 筛选工具栏：分类 pill 左 | 搜索右 */}
+        {/* 筛选工具栏：分类 pill 左 | 搜索右 — 放在热点上方 */}
         <div className="flex items-center gap-3 mb-10">
           <div className="flex gap-1 flex-wrap flex-1">
             {[{ key: "all", label: "全部", icon: "" }, ...CATEGORIES].map((cat) => (
@@ -64,6 +61,9 @@ export default function AIDaily() {
           </div>
           <SearchBar value={search} onChange={setSearch} />
         </div>
+
+        {/* 近期热点 */}
+        <HotTopics entries={dailyEntries} />
 
         {/* 激活筛选提示 */}
         {hasActiveFilters && (
