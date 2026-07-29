@@ -13,12 +13,15 @@ export default function HotTopics({ entries }: HotTopicsProps) {
   if (hotEntries.length === 0) return null;
 
   return (
-    <div className="mb-10">
-      <h2 className="text-sm font-semibold text-charcoal m-0 mb-3 flex items-center gap-1.5">
-        <span>🔥</span> 今日热点
-      </h2>
-      <div className="flex gap-3 overflow-x-auto pb-1 -mx-1 px-1 snap-x snap-mandatory scrollbar-none">
-        {hotEntries.map((entry) => {
+    <div className="mb-12">
+      <div className="flex items-center justify-between mb-4">
+        <h2 className="text-[13px] font-semibold text-charcoal/70 m-0 tracking-[0.02em] uppercase">
+          近期热点
+        </h2>
+        <span className="text-[10px] text-muted/50">{hotEntries.length} 条精选</span>
+      </div>
+      <div className="flex gap-3 overflow-x-auto pb-1 scrollbar-none">
+        {hotEntries.map((entry, i) => {
           const cat = CATEGORIES.find((c) => c.key === entry.category);
           return (
             <div
@@ -32,25 +35,31 @@ export default function HotTopics({ entries }: HotTopicsProps) {
                   navigate(`/ai-daily/${entry.id}`);
                 }
               }}
-              className="flex-shrink-0 w-[280px] sm:w-[320px] bg-cream border border-border-light rounded-[12px] p-5 cursor-pointer hover:border-charcoal/40 transition-colors snap-start"
+              className="group flex-shrink-0 w-[260px] bg-cream border border-border-light rounded-[10px] p-4 cursor-pointer hover:border-charcoal/25 transition-colors"
             >
-              <div className="flex items-center gap-2 mb-2.5">
-                <span className="text-[10px] font-semibold text-charcoal bg-charcoal-04 px-2 py-0.5 rounded-[4px]">
-                  {cat?.icon} {cat?.label}
+              {/* 序号 + 热度 */}
+              <div className="flex items-center gap-2 mb-3">
+                <span className="text-[11px] font-semibold text-charcoal/25 tabular-nums">
+                  {(i + 1).toString().padStart(2, "0")}
+                </span>
+                <span className="text-[9px] text-muted/50 px-1.5 py-0.5 rounded-[3px] bg-charcoal-03">
+                  {cat?.label}
                 </span>
                 {entry.hotScore && (
-                  <span className="text-[10px] text-muted">★ {entry.hotScore}</span>
+                  <span className="text-[9px] text-muted/50 ml-auto">★ {entry.hotScore}</span>
                 )}
               </div>
-              <h3 className="text-[15px] font-semibold text-charcoal leading-[1.35] m-0 mb-2 line-clamp-2">
+
+              {/* 标题 */}
+              <h3 className="text-[14px] font-semibold text-charcoal leading-[1.4] m-0 mb-2.5 line-clamp-2 group-hover:text-charcoal/80 transition-colors">
                 {entry.title}
               </h3>
+
+              {/* 编辑点评 */}
               {entry.editorComment && (
-                <div className="bg-charcoal-03 border-l-[3px] border-charcoal/40 py-2 px-3 rounded-r-[6px]">
-                  <p className="text-xs text-muted leading-relaxed m-0 line-clamp-3">
-                    💡 {entry.editorComment}
-                  </p>
-                </div>
+                <p className="text-[12px] text-muted/70 leading-relaxed m-0 line-clamp-2">
+                  {entry.editorComment}
+                </p>
               )}
             </div>
           );
