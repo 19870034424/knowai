@@ -54,9 +54,12 @@ export default function AIDailyDetail() {
     <div className="max-w-[720px] mx-auto px-6 pt-20 pb-20">
       <Link
         to="/ai-daily"
-        className="text-sm text-muted no-underline hover:opacity-70 transition-opacity"
+        className="inline-flex items-center gap-1 text-[13px] text-muted border border-border-light rounded-full px-3.5 py-1.5 no-underline hover:border-charcoal/40 hover:text-charcoal transition-colors mb-8"
       >
-        &larr; 返回日报列表
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5">
+          <path d="M10 12L6 8l4-4" />
+        </svg>
+        返回列表
       </Link>
       <div className="mt-6">
         {/* 元信息行 */}
@@ -121,27 +124,35 @@ export default function AIDailyDetail() {
       </div>
 
       {/* 上下篇导航 */}
-      <div className="flex justify-between mt-12 pt-6 border-t border-border-light">
-        {prev ? (
+      <div className="mt-12 pt-6 border-t border-border-light">
+        <div className="flex items-end">
+          <div className="flex-1 text-left">
+            {prev ? (
+              <Link
+                to={`/ai-daily/${prev.id}`}
+                className="text-sm text-muted no-underline hover:opacity-70 transition-opacity"
+              >
+                &larr; {prev.title}
+              </Link>
+            ) : null}
+          </div>
           <Link
-            to={`/ai-daily/${prev.id}`}
-            className="text-sm text-muted no-underline hover:opacity-70 transition-opacity"
+            to="/ai-daily"
+            className="text-[12px] text-muted border border-border-light rounded-full px-3 py-1 no-underline hover:border-charcoal/40 hover:text-charcoal transition-colors"
           >
-            &larr; 上一篇：{prev.title}
+            返回列表
           </Link>
-        ) : (
-          <span />
-        )}
-        {next ? (
-          <Link
-            to={`/ai-daily/${next.id}`}
-            className="text-sm text-muted no-underline hover:opacity-70 transition-opacity text-right"
-          >
-            下一篇：{next.title} &rarr;
-          </Link>
-        ) : (
-          <span />
-        )}
+          <div className="flex-1 text-right">
+            {next ? (
+              <Link
+                to={`/ai-daily/${next.id}`}
+                className="text-sm text-muted no-underline hover:opacity-70 transition-opacity"
+              >
+                {next.title} &rarr;
+              </Link>
+            ) : null}
+          </div>
+        </div>
       </div>
     </div>
   );
