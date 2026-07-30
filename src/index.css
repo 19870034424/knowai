@@ -70,3 +70,19 @@ textarea:focus-visible {
 .scrollbar-none::-webkit-scrollbar {
   display: none;
 }
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee var(--scroll-duration, 25s) linear infinite;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
