@@ -147,9 +147,9 @@ export default function Docs() {
       </section>
 
       <section className="max-w-[960px] mx-auto px-6 pb-20">
-        <div className="flex flex-col gap-14">
+        <div className="flex flex-col">
           {chapters.map((ch) => (
-            <div key={ch.num}>
+            <div key={ch.num} className="pb-12 border-b border-border-light last:border-b-0 last:pb-0">
               {/* 章节标题 */}
               <div className="flex items-baseline gap-3 mb-4">
                 <span className="text-[13px] font-semibold text-charcoal/25 tabular-nums">
