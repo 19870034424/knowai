@@ -103,7 +103,7 @@ function DocCard({ title, token }: { title: string; token: string }) {
       href={`${WIKI_BASE}/${token}`}
       target="_blank"
       rel="noopener noreferrer"
-      className="block bg-cream border border-border-light rounded-[8px] px-4 py-2.5 text-[14px] text-charcoal no-underline hover:border-charcoal/40 transition-colors"
+      className="block aspect-square bg-cream border border-border-light rounded-[12px] p-4 text-[13px] font-semibold text-charcoal no-underline hover:border-charcoal/40 transition-colors flex items-center justify-center text-center leading-snug"
     >
       {title}
     </a>
@@ -124,7 +124,7 @@ function DocSection({ node, depth = 0 }: { node: DocNode; depth?: number }) {
         >
           {node.title}
         </a>
-        <div className="ml-4 pl-4 border-l border-border-light flex flex-col gap-1.5">
+        <div className="ml-4 pl-4 border-l border-border-light grid grid-cols-2 sm:grid-cols-3 gap-2">
           {node.children.map((child) => (
             <DocSection key={child.token} node={child} depth={depth + 1} />
           ))}
