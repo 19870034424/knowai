@@ -97,43 +97,43 @@ const docTree: DocNode[] = [
   },
 ];
 
-function DocLink({ title, token }: { title: string; token: string }) {
+function DocCard({ title, token }: { title: string; token: string }) {
   return (
     <a
       href={`${WIKI_BASE}/${token}`}
       target="_blank"
       rel="noopener noreferrer"
-      className="text-[14px] text-charcoal no-underline hover:opacity-70 transition-opacity"
+      className="block bg-cream border border-border-light rounded-[8px] px-4 py-2.5 text-[14px] text-charcoal no-underline hover:border-charcoal/40 transition-colors"
     >
       {title}
     </a>
   );
 }
 
-function DocSection({ node }: { node: DocNode }) {
-  return (
-    <div>
-      {node.children ? (
-        <>
-          <a
-            href={`${WIKI_BASE}/${node.token}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-[15px] font-semibold text-charcoal no-underline hover:opacity-70 transition-opacity"
-          >
-            {node.title}
-          </a>
-          <div className="mt-2 ml-4 pl-4 border-l border-border-light flex flex-col gap-1.5">
-            {node.children.map((child) => (
-              <DocSection key={child.token} node={child} />
-            ))}
-          </div>
-        </>
-      ) : (
-        <DocLink title={node.title} token={node.token} />
-      )}
-    </div>
-  );
+function DocSection({ node, depth = 0 }: { node: DocNode; depth?: number }) {
+  if (node.children) {
+    return (
+      <div>
+        <a
+          href={`${WIKI_BASE}/${node.token}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`block text-charcoal no-underline hover:opacity-70 transition-opacity mb-2 ${
+            depth === 0 ? "text-[15px] font-semibold" : "text-[14px] font-semibold"
+          }`}
+        >
+          {node.title}
+        </a>
+        <div className="ml-4 pl-4 border-l border-border-light flex flex-col gap-1.5">
+          {node.children.map((child) => (
+            <DocSection key={child.token} node={child} depth={depth + 1} />
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  return <DocCard title={node.title} token={node.token} />;
 }
 
 export default function Docs() {
