@@ -43,8 +43,8 @@ export interface Project {
 }
 
 export const siteConfig = {
-  name: "知AI",
-  title: "知AI — 每天了解一点 AI",
+  name: "KnowAI",
+  title: "KnowAI — 每天了解一点 AI",
   subtitle: "AI 日报 · 知识体系 · 创作分享",
   about: "热爱技术与创作，专注于 AI 应用开发和产品设计。目前在探索大语言模型的实际应用场景，同时维护自己的技术博客和开源项目。在这里记录学习、思考和作品。",
 };

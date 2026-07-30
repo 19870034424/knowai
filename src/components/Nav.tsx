@@ -46,9 +46,9 @@ export default function Nav() {
                 "rgba(0,0,0,0) 0px 0px 0px 0px, rgba(0,0,0,0) 0px 0px 0px 0px, rgba(255,255,255,0.2) 0px 0.5px 0px 0px inset, rgba(0,0,0,0.2) 0px 0px 0px 0.5px inset, rgba(0,0,0,0.05) 0px 1px 2px 0px",
             }}
           >
-            知
+            K
           </span>
-          知AI
+          KnowAI
         </Link>
 
         {/* Desktop links — centered */}
