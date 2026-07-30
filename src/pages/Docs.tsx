@@ -118,15 +118,20 @@ const chapters: Chapter[] = [
   },
 ];
 
-function DocCard({ title, token }: { title: string; token: string }) {
+function DocCard({ title, token, num }: { title: string; token: string; num: number }) {
   return (
     <a
       href={`${WIKI}/${token}`}
       target="_blank"
       rel="noopener noreferrer"
-      className="block bg-cream border border-border-light rounded-[10px] px-4 py-3 text-[13px] text-charcoal no-underline hover:border-charcoal/40 transition-colors leading-snug"
+      className="group bg-cream border border-border-light rounded-[16px] p-5 no-underline hover:border-charcoal/40 transition-colors flex flex-col"
     >
-      {title}
+      <span className="text-[28px] font-semibold text-charcoal/12 tabular-nums leading-none mb-3">
+        {num.toString().padStart(2, "0")}
+      </span>
+      <h4 className="text-[15px] font-semibold text-charcoal leading-snug m-0 group-hover:text-charcoal/70 transition-colors">
+        {title}
+      </h4>
     </a>
   );
 }
@@ -165,8 +170,8 @@ export default function Docs() {
 
               {/* 子文档卡片 */}
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
-                {ch.children.map((doc) => (
-                  <DocCard key={doc.token} title={doc.title} token={doc.token} />
+                {ch.children.map((doc, i) => (
+                  <DocCard key={doc.token} title={doc.title} token={doc.token} num={i + 1} />
                 ))}
               </div>
             </div>
