@@ -6,14 +6,15 @@ interface HotTopicsProps {
   entries: DailyEntry[];
 }
 
-function HotCard({ entry }: { entry: DailyEntry }) {
+function HotCard({ entry, hidden = false }: { entry: DailyEntry; hidden?: boolean }) {
   const navigate = useNavigate();
   const cat = CATEGORIES.find((c) => c.key === entry.category);
 
   return (
     <div
-      role="button"
-      tabIndex={0}
+      role={hidden ? undefined : "button"}
+      tabIndex={hidden ? -1 : 0}
+      aria-hidden={hidden || undefined}
       onClick={() => navigate(`/ai-daily/${entry.id}`)}
       onKeyDown={(e) => {
         if (e.key === "Enter" || e.key === " ") {
@@ -70,7 +71,11 @@ export default function HotTopics({ entries }: HotTopicsProps) {
       >
         <div className="flex gap-3 animate-marquee hover:[animation-play-state:paused]">
           {doubled.map((entry, i) => (
-            <HotCard key={`${entry.id}-${i}`} entry={entry} />
+            <HotCard
+              key={`${entry.id}-${i}`}
+              entry={entry}
+              hidden={i >= hotEntries.length}
+            />
           ))}
         </div>
       </div>

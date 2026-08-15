@@ -16,7 +16,14 @@ export default function Works() {
     return projects.filter((p) => p.category === activeCategory);
   }, [activeCategory]);
 
-  const featured = useMemo(() => projects.find((p) => p.featured), []);
+  // 有封面图的走案例式大卡，其余走小卡网格
+  const caseStudies = filtered.filter((p) => p.image);
+  const moreWorks = filtered.filter((p) => !p.image);
+
+  const openLink = (url: string) => {
+    if (url.startsWith("/")) navigate(url);
+    else window.open(url, "_blank", "noopener,noreferrer");
+  };
 
   return (
     <div>
@@ -30,52 +37,69 @@ export default function Works() {
           <PillFilter options={categories} active={activeCategory} onChange={setActiveCategory} />
         </div>
 
-        {/* Featured project */}
-        {featured && (
-          <>
+        {/* 精选案例：大卡 */}
+        {caseStudies.length > 0 && (
+          <div className="mb-12">
             <p className="text-sm text-muted uppercase tracking-wider mb-3">精选</p>
-            <Card className="mb-10">
-              <div className="h-[280px] bg-border-light flex items-center justify-center">
-                <span className="text-muted text-sm">主作品大图</span>
-              </div>
-              <div className="p-7 md:p-8">
-                <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
-                  <div>
-                    <h3 className="text-2xl font-semibold text-charcoal m-0 mb-2">{featured.title}</h3>
-                    <p className="text-base text-muted leading-relaxed m-0 max-w-[560px]">{featured.description}</p>
+            <div className="flex flex-col gap-10">
+              {caseStudies.map((project) => (
+                <Card key={project.id}>
+                  <img src={project.image} alt={project.title} className="h-[280px] w-full object-contain" />
+                  <div className="p-7 md:p-8">
+                    <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
+                      <div>
+                        <h3 className="text-2xl font-semibold text-charcoal m-0 mb-2">{project.title}</h3>
+                        <p className="text-base text-muted leading-relaxed m-0 max-w-[560px]">{project.description}</p>
+                      </div>
+                      <div className="flex gap-2 flex-wrap">
+                        {project.tags.map((tag) => (
+                          <span key={tag} className="whitespace-nowrap text-[13px] text-muted px-3 py-1 border border-border-light rounded-full">
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                    <div className="flex gap-3 mt-5">
+                      <Button variant="primary" onClick={() => navigate(`/works/${project.id}`)}>
+                        查看详情
+                      </Button>
+                      {project.links?.demo && (
+                        <Button variant="ghost" onClick={() => openLink(project.links!.demo!)}>
+                          查看成品
+                        </Button>
+                      )}
+                      {project.links?.source && (
+                        <Button variant="ghost" onClick={() => openLink(project.links!.source!)}>
+                          查看源码
+                        </Button>
+                      )}
+                    </div>
                   </div>
-                  <div className="flex gap-2">
-                    {featured.tags.map((tag) => (
-                      <span key={tag} className="whitespace-nowrap text-[13px] text-muted px-3 py-1 border border-border-light rounded-full">
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-                <div className="flex gap-3 mt-5">
-                  <Button variant="primary" onClick={() => navigate(`/works/${featured.id}`)}>查看详情</Button>
-                  <Button variant="ghost">源代码</Button>
-                </div>
-              </div>
-            </Card>
-          </>
+                </Card>
+              ))}
+            </div>
+          </div>
         )}
 
-        {/* All projects grid */}
-        <p className="text-sm text-muted uppercase tracking-wider mb-3">全部作品</p>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {filtered.map((project) => (
-            <Card key={project.id} onClick={() => navigate(`/works/${project.id}`)}>
-              <div className="h-[140px] bg-border-light flex items-center justify-center">
-                <span className="text-muted text-sm">截图</span>
-              </div>
-              <div className="p-4">
-                <h4 className="text-base font-semibold text-charcoal m-0 mb-1">{project.title}</h4>
-                <p className="text-[13px] text-muted m-0">{project.description}</p>
-              </div>
-            </Card>
-          ))}
-        </div>
+        {/* 更多作品：小卡网格 */}
+        {moreWorks.length > 0 && (
+          <div>
+            <p className="text-sm text-muted uppercase tracking-wider mb-3">更多作品</p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {moreWorks.map((project) => (
+                <Card key={project.id} onClick={() => navigate(`/works/${project.id}`)}>
+                  <div className="h-[140px] bg-border-light flex items-center justify-center">
+                    <span className="text-muted text-sm">截图</span>
+                  </div>
+                  <div className="p-4">
+                    <h4 className="text-base font-semibold text-charcoal m-0 mb-1">{project.title}</h4>
+                    <p className="text-[13px] text-muted m-0">{project.description}</p>
+                  </div>
+                </Card>
+              ))}
+            </div>
+          </div>
+        )}
       </section>
     </div>
   );

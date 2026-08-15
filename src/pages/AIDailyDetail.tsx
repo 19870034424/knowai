@@ -1,34 +1,6 @@
 import { useParams, Link } from "react-router-dom";
+import MarkdownBody from "../components/MarkdownBody";
 import { dailyEntries, CATEGORIES } from "../data/content";
-
-function renderBody(body: string) {
-  return body.split("\n").map((line, i) => {
-    if (line.startsWith("## ")) {
-      return (
-        <h3 key={i} className="text-2xl font-semibold text-charcoal mt-8 mb-3">
-          {line.slice(3)}
-        </h3>
-      );
-    }
-    if (line.startsWith("> ")) {
-      return (
-        <blockquote
-          key={i}
-          className="bg-cream border-l-[3px] border-charcoal/40 py-4 px-5 my-6 rounded-r-lg"
-        >
-          <p className="text-sm text-muted m-0">{line.slice(2)}</p>
-        </blockquote>
-      );
-    }
-    // 跳过空行
-    if (line.trim() === "") return null;
-    return (
-      <p key={i} className="text-[15px] text-charcoal leading-relaxed mb-4">
-        {line}
-      </p>
-    );
-  });
-}
 
 export default function AIDailyDetail() {
   const { id } = useParams();
@@ -112,7 +84,7 @@ export default function AIDailyDetail() {
         <p className="text-lg text-muted leading-relaxed mb-10">{entry.excerpt}</p>
 
         {/* 正文 */}
-        <div>{renderBody(entry.body)}</div>
+        <MarkdownBody body={entry.body} />
 
         {/* 编辑点评 */}
         {entry.editorComment && (

@@ -1,5 +1,5 @@
-import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 
 const links = [
   { to: "/", label: "首页" },
@@ -10,21 +10,16 @@ const links = [
 
 export default function Nav() {
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const { pathname } = useLocation();
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 0);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  // 首页精确匹配，其余用前缀匹配（覆盖 /docs/:id 等子路由）
+  const isActive = (to: string) =>
+    to === "/" ? pathname === "/" : pathname === to || pathname.startsWith(to + "/");
 
   return (
-    <nav
-      className="fixed top-0 left-0 right-0 z-50 bg-cream transition-colors"
-      style={{ borderBottom: scrolled ? "1px solid #eceae4" : "1px solid transparent" }}
-    >
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-cream border-b border-charcoal/20">
       <div
-        className="max-w-[1200px] mx-auto px-6 h-14 grid items-center"
+        className="px-6 lg:px-16 h-14 grid items-center"
         style={{ gridTemplateColumns: "1fr auto 1fr" }}
       >
         {/* Logo */}
@@ -53,17 +48,22 @@ export default function Nav() {
 
         {/* Desktop links — centered */}
         <ul className="hidden md:flex items-center gap-8 list-none" style={{ margin: 0 }}>
-          {links.map(({ to, label }) => (
-            <li key={to}>
-              <Link
-                to={to}
-                className="text-charcoal no-underline hover:opacity-70 transition-opacity"
-                style={{ fontSize: "14px", fontWeight: 400 }}
-              >
-                {label}
-              </Link>
-            </li>
-          ))}
+          {links.map(({ to, label }) => {
+            const active = isActive(to);
+            return (
+              <li key={to}>
+                <Link
+                  to={to}
+                  className={`no-underline rounded-full px-3.5 py-1.5 transition-colors ${
+                    active ? "bg-charcoal text-offwhite btn-inset" : "text-muted hover:text-charcoal hover:bg-border-light"
+                  }`}
+                  style={{ fontSize: "14px", fontWeight: active ? 600 : 400 }}
+                >
+                  {label}
+                </Link>
+              </li>
+            );
+          })}
         </ul>
 
         {/* Right area — mobile hamburger only */}
@@ -98,7 +98,9 @@ export default function Nav() {
               key={to}
               to={to}
               onClick={() => setOpen(false)}
-              className="block py-3 text-charcoal no-underline"
+              className={`block py-3 no-underline ${
+                isActive(to) ? "text-charcoal font-semibold" : "text-muted"
+              }`}
               style={{ fontSize: "16px", borderBottom: "1px solid #eceae4" }}
             >
               {label}

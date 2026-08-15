@@ -1,10 +1,16 @@
-import { useParams, Link } from "react-router-dom";
+import { useParams, Link, useNavigate } from "react-router-dom";
 import Button from "../components/Button";
 import { projects } from "../data/content";
 
 export default function WorkDetail() {
   const { id } = useParams();
+  const navigate = useNavigate();
   const project = projects.find((p) => p.id === id);
+
+  const openLink = (url: string) => {
+    if (url.startsWith("/")) navigate(url);
+    else window.open(url, "_blank", "noopener,noreferrer");
+  };
 
   if (!project) {
     return (
@@ -20,9 +26,13 @@ export default function WorkDetail() {
       <Link to="/works" className="text-sm text-muted underline">&larr; 返回作品列表</Link>
 
       <div className="mt-8 border border-border-light rounded-[12px] overflow-hidden bg-cream mb-8">
-        <div className="h-[360px] bg-border-light flex items-center justify-center">
-          <span className="text-muted">项目大图 / 截图轮播</span>
-        </div>
+        {project.image ? (
+          <img src={project.image} alt={project.title} className="h-[360px] w-full object-contain" />
+        ) : (
+          <div className="h-[360px] bg-border-light flex items-center justify-center">
+            <span className="text-muted">项目大图 / 截图轮播</span>
+          </div>
+        )}
       </div>
 
       <h1 className="text-[36px] font-semibold text-charcoal leading-[1.2] tracking-[-0.02em] m-0 mb-3">{project.title}</h1>
@@ -40,10 +50,20 @@ export default function WorkDetail() {
         ))}
       </div>
 
-      <div className="flex gap-3 mt-8">
-        <Button variant="primary">在线体验</Button>
-        <Button variant="ghost">查看源码</Button>
-      </div>
+      {(project.links?.demo || project.links?.source) && (
+        <div className="flex gap-3 mt-8">
+          {project.links?.demo && (
+            <Button variant="primary" onClick={() => openLink(project.links!.demo!)}>
+              查看成品
+            </Button>
+          )}
+          {project.links?.source && (
+            <Button variant="ghost" onClick={() => openLink(project.links!.source!)}>
+              查看源码
+            </Button>
+          )}
+        </div>
+      )}
     </div>
   );
 }

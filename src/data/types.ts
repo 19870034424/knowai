@@ -1,12 +1,3 @@
-export interface DocArticle {
-  id: string;
-  date: string;
-  category: string;
-  title: string;
-  excerpt: string;
-  body: string;
-}
-
 export interface DailyEntry {
   id: string;
   issue: number;
@@ -38,8 +29,11 @@ export interface Project {
   longDescription: string;
   category: string;
   tags: string[];
-  featured: boolean;
   image: string;
+  links?: {
+    demo?: string;
+    source?: string;
+  };
 }
 
 export const siteConfig = {
@@ -47,4 +41,5 @@ export const siteConfig = {
   title: "KnowAI — 每天了解一点 AI",
   subtitle: "AI 日报 · 知识体系 · 创作分享",
   about: "热爱技术与创作，专注于 AI 应用开发和产品设计。目前在探索大语言模型的实际应用场景，同时维护自己的技术博客和开源项目。在这里记录学习、思考和作品。",
+  icp: "蒙ICP备2026008389号-1",
 };

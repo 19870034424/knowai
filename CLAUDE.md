@@ -17,19 +17,24 @@ npm run dev
 - React 19 + TypeScript 6 + Vite 8
 - Tailwind CSS 4，自定义主题 tokens 在 `src/index.css` 的 `@theme` 块中
 - React Router 7，路由定义在 `src/App.tsx`
-- 所有内容数据集中在 `src/data/content.ts`
+- gsap（React Bits CardSwap 卡堆动画）
+- 元数据集中在 `src/data/content.ts`；书稿正文在 `src/data/book/` 懒加载
 
 ## 目录约定
 
-- `src/components/` — 可复用组件（Button, Card, PillFilter, Nav, Footer, HotTopics, SearchBar）
-- `src/pages/` — 页面级组件，一对一对应路由
+- `src/components/` — 可复用组件（Button, Card, PillFilter, Nav, Footer, HotTopics, SearchBar, HeroCard, MarkdownBody, ScrollToTop, CardSwap）
+- `src/pages/` — 页面级组件，一对一对应路由（`BookChapter` = /docs/:id 章节阅读页）
 - `src/data/types.ts` — 共享类型和常量（DailyEntry, CATEGORIES, siteConfig）
-- `src/data/content.ts` — 静态数据（文档、作品） + AI 日报 glob 加载器
+- `src/data/content.ts` — 静态数据（作品、bookChapters） + AI 日报 glob 加载器
 - `src/data/ai-daily/` — AI 日报条目文件，每天一个 `.ts` 文件，构建时自动收录
+- `src/data/book/` — 《深入理解 AI Agent》十章正文（Markdown，路由懒加载独立 chunk），勿手改
 - `scripts/new-daily.ts` — 新建日报脚手架（`npx tsx scripts/new-daily.ts`）
-- 新增页面时：创建 page 组件 → 在 `App.tsx` 添加 Route → 在 Nav 的 links 数组添加导航项
+- `scripts/extract-book.py` — 从 PDF 重新生成十章数据（`python scripts/extract-book.py`，依赖 pdfplumber）
+- 新增页面时：创建 page 组件（含 404 页面 `NotFound`）→ 在 `App.tsx` 添加 Route → 在 Nav 的 links 数组添加导航项
 
 ## AI 日报更新方式
+
+> 快速更新：直接说「更新日报到 X 月 X 日」，我会用 `update-daily` skill 自动搜索真实新闻并生成文件（见 `.claude/skills/update-daily/SKILL.md`）。
 
 日报内容以文件为单位存放在 `src/data/ai-daily/`，每个文件是一条日报。新增日报步骤：
 
@@ -53,5 +58,9 @@ npm run dev
 - AI 日报全面升级：近期热点 + 6 大分类筛选 + 搜索 + AI 编辑点评
 - 日报内容以真实 AI 行业新闻为基础，含真实来源链接
 - 文件化内容系统：新增日报只需添加一个 `.ts` 文件
+- 文档页 = 《深入理解 AI Agent》网页版：16:9 双栏 hero（CardSwap 卡堆）+ 十章卡片 + 站内全文阅读
+- 作品页分层：真实作品（DocMind、行业信息助手、update-daily）案例大卡，封面在 `public/covers/`；占位作品小卡网格
 - 响应式适配完成
-- 设计规范和实现计划见 `docs/superpowers/`
+- ICP 备案已通过（蒙ICP备2026008389号-1，2026-08-15），备案号已挂 Footer 并链接 beian.miit.gov.cn
+- 阿里云 ECS（Nginx 静态站，`http://120.26.172.93`）为旧构建，本地改动待提交部署
+- 待办：30 天内完成公安备案（beian.mps.gov.cn）、确认域名已解析到阿里云内地服务器
