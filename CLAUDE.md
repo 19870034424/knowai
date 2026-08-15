@@ -62,5 +62,5 @@ npm run dev
 - 作品页分层：真实作品（DocMind、行业信息助手、update-daily）案例大卡，封面在 `public/covers/`；占位作品小卡网格
 - 响应式适配完成
 - ICP 备案已通过（蒙ICP备2026008389号-1，2026-08-15），备案号已挂 Footer 并链接 beian.miit.gov.cn
-- 阿里云 ECS（Nginx 静态站，`http://120.26.172.93`）为旧构建，本地改动待提交部署
-- 待办：30 天内完成公安备案（beian.mps.gov.cn）、确认域名已解析到阿里云内地服务器
+- 已上线：`https://knowai.site`（阿里云 ECS Nginx，webroot `/var/www/knowai`，2026-08-16 部署；SSH：root + `D:\桌面\服务器\ljl.pem`；部署 = 本地 `npm run build` → 打包 `dist/` → scp 上传 → 替换 webroot，旧版留备份 `/var/www/knowai-backup-*`）
+- 待办：30 天内完成公安备案（beian.mps.gov.cn）
