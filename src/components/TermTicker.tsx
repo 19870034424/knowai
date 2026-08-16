@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 
-// AI 行业专业名词，从右往左无缝滚动
+// AI 行业专业名词，深色通栏内从右往左无缝滚动
 const TERMS = [
   "大语言模型",
   "RAG 检索增强生成",
@@ -29,17 +29,17 @@ export default function TermTicker() {
   const doubled = [...TERMS, ...TERMS];
 
   return (
-    <div className="border-y border-border-light bg-cream/70 py-3.5 overflow-hidden [mask-image:linear-gradient(to_right,transparent_0%,black_5%,black_95%,transparent_100%)]">
+    <div className="h-20 bg-charcoal overflow-hidden flex items-center">
       <div
         className="flex items-center whitespace-nowrap animate-marquee hover:[animation-play-state:paused]"
         style={{ "--scroll-duration": "48s" } as CSSProperties}
       >
         {doubled.map((term, i) => (
           <span key={i} className="flex items-center" aria-hidden={i >= TERMS.length}>
-            <span className="px-6 text-[15px] font-medium text-charcoal/60 tracking-wide">
+            <span className="px-6 text-[15px] font-medium text-cream tracking-wide">
               {term}
             </span>
-            <span className="w-1 h-1 rounded-full bg-charcoal/20" />
+            <span className="w-1 h-1 rounded-full bg-cream/30" />
           </span>
         ))}
       </div>

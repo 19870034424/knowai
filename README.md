@@ -54,7 +54,7 @@ git add . && git commit -m "add daily" && git push
 - 背景色：`#f7f4ed` (cream)
 - 主文字：`#1c1c1c` (charcoal)
 - 辅助文字：`#5f5f5d` (muted)
-- 边框：`#eceae4` (light) / `rgba(28,28,28,0.4)` (interactive)
+- 边框：卡片黑线 `rgba(28,28,28,0.4)`；浅色分隔 `#eceae4`
 - 所有灰色通过 `#1c1c1c` 的不同 opacity 派生
 - 按钮：暗色带 inset shadow / ghost 描边
 - 卡片：border 界定，无 box-shadow
@@ -66,5 +66,5 @@ git add . && git commit -m "add daily" && git push
 - 文件化内容系统：新增日报只需添加一个 `.ts` 文件到 `src/data/ai-daily/`
 - 文档页为《深入理解 AI Agent》网页版：十章站内全文阅读（`/docs/:id`）
 - 作品页：真实作品案例大卡（DocMind、行业信息助手、update-daily）+ 占位小卡
-- 首页：章节入口卡片 + 专注方向 6 卡 + 提意见邮箱 + 五列页脚
+- 首页：AI 名词滚条 + 章节入口 Bento 卡 + 专注方向 6 卡 + 提意见深色 CTA + 三列页脚
 - 响应式适配（768px 断点）

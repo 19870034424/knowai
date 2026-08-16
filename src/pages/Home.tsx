@@ -28,10 +28,7 @@ export default function Home() {
       {/* Hero */}
       <section
         className="pt-[120px] pb-20 overflow-x-clip"
-        style={{
-          background:
-            "linear-gradient(135deg, #f7f4ed 0%, #fdf2e7 40%, #f0eef7 70%, #f7f4ed 100%)",
-        }}
+        style={{ background: "var(--color-cream)" }}
       >
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           {/* 左：文案 */}

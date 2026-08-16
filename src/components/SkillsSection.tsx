@@ -7,24 +7,29 @@ const directions = [
   { num: "06", title: "多智能体协作", desc: "协作拓扑、上下文共享、Agent 社会" },
 ];
 
+// 专注方向：奶油色区段背景，同色卡片 + 黑线描边
 export default function SkillsSection() {
   return (
-    <section className="max-w-[1200px] mx-auto px-6 py-24 border-t border-border-light">
-      <h2 className="text-[28px] sm:text-[32px] md:text-[40px] font-semibold text-charcoal leading-tight tracking-[-0.02em] m-0 mb-2">
-        专注方向
-      </h2>
-      <p className="text-base text-muted m-0 mb-10">我长期投入的六个方向</p>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        {directions.map(({ num, title, desc }) => (
-          <div
-            key={num}
-            className="bg-cream border border-border-light rounded-[16px] p-6 transition-colors hover:border-charcoal/40"
-          >
-            <span className="text-[12px] text-muted tracking-[0.14em]">{num}</span>
-            <h3 className="text-[18px] font-semibold text-charcoal m-0 mt-3 mb-1.5">{title}</h3>
-            <p className="text-[14px] text-muted leading-relaxed m-0">{desc}</p>
-          </div>
-        ))}
+    <section className="bg-cream py-[100px]">
+      <div className="max-w-[1200px] mx-auto px-6">
+        <div className="flex flex-col gap-3 mb-12">
+          <h2 className="text-[28px] sm:text-[32px] md:text-[40px] font-bold text-charcoal leading-tight tracking-[-0.02em] m-0">
+            专注方向
+          </h2>
+          <p className="text-base text-ink-secondary m-0">我长期投入的六个方向</p>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {directions.map(({ num, title, desc }) => (
+            <div
+              key={num}
+              className="flex flex-col gap-2.5 bg-cream border border-charcoal/40 rounded-[20px] p-6 transition-all duration-300 hover:-translate-y-0.5"
+            >
+              <span className="text-[12px] font-medium text-ink-tertiary tracking-[0.14em]">{num}</span>
+              <h3 className="text-[18px] font-semibold text-charcoal m-0">{title}</h3>
+              <p className="text-[14px] text-ink-secondary leading-relaxed m-0">{desc}</p>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

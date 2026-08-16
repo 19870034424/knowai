@@ -47,9 +47,9 @@ npm run dev
 ## 设计约束
 
 - 背景只用 `#f7f4ed`，禁止纯白 `#ffffff`
-- 卡片用 `1px solid #eceae4` border 界定，不加 box-shadow
+- 卡片与底色同色（`bg-cream`），用 `1px solid` 深灰线（`border-charcoal/40`）界定，不加 box-shadow
 - 暗色按钮必须使用 `.btn-inset` 的 inset shadow
-- 最大字重 600，禁用 700+
+- 最大字重 700：标题可用 `font-bold`（700），正文/其它用 `font-semibold`（600）及以下
 - 标题 ≥36px 才使用负 letter-spacing
 - 链接 hover 使用 opacity 渐变（`hover:opacity-70`），不用下划线
 
@@ -62,7 +62,7 @@ npm run dev
 - 作品页分层：真实作品（DocMind、行业信息助手、update-daily）案例大卡，封面在 `public/covers/`；占位作品小卡网格
 - 响应式适配完成
 - 首页 Hero：主标题「KnowAI」+ 副标题「驾驭大模型，构建智能体」用 TrueFocus 逐词聚焦动画（依赖 motion）
-- 首页 Hero 之下：章节入口卡片（SectionCards）→ 专注方向 6 卡（SkillsSection）→ 提意见邮箱（FeedbackSection）→ 五列站点地图页脚（Footer）
+- 首页 Hero 之下：AI 名词滚条（TermTicker）→ 章节入口 Bento 卡（SectionCards）→ 专注方向 6 卡（SkillsSection）→ 提意见深色 CTA（FeedbackSection）→ 三列站点地图页脚（Footer）
 - ICP 备案已通过（蒙ICP备2026008389号-1，2026-08-15），备案号已挂 Footer 并链接 beian.miit.gov.cn
 - 已上线：`https://knowai.site`（阿里云 ECS Nginx，webroot `/var/www/knowai`，2026-08-16 部署；SSH：root + `D:\桌面\服务器\ljl.pem`；部署 = 本地 `npm run build` → 打包 `dist/` → scp 上传 → 替换 webroot）
 - Nginx 配置在服务器 `/etc/nginx/conf.d/default.conf`（本地副本 `D:\桌面\服务器\nginx-default.conf.*`）：index.html 已设 no-cache、`/assets/` 长期缓存，发布后访客无需强刷即可拿到新版

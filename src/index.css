@@ -11,6 +11,9 @@
   --color-charcoal-04: rgba(28, 28, 28, 0.04);
   --color-charcoal-82: rgba(28, 28, 28, 0.82);
   --color-focus-ring: rgba(59, 130, 246, 0.5);
+  /* 首屏以下区段 token：卡片暖白 offwhite + 细边框，文字暖灰 */
+  --color-ink-secondary: #666666;
+  --color-ink-tertiary: #999999;
   --font-family-sans: "Camera Plain Variable", ui-sans-serif, system-ui, sans-serif;
   --radius-card: 12px;
   --radius-container: 16px;
