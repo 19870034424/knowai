@@ -23,7 +23,7 @@ npm run preview  # 预览生产构建
 
 ```
 src/
-├── components/     # Nav, Footer, Button, Card, PillFilter, HotTopics, SearchBar, HeroCard, MarkdownBody, ScrollToTop, CardSwap, TrueFocus
+├── components/     # Nav, Footer, Button, Card, PillFilter, HotTopics, SearchBar, HeroCard, MarkdownBody, ScrollToTop, CardSwap, TrueFocus, SectionCards, SkillsSection, FeedbackSection, Icons
 ├── pages/          # Home, Docs, BookChapter, AIDaily, AIDailyDetail, Works, WorkDetail, NotFound
 ├── data/
 │   ├── types.ts    # 共享类型与常量
@@ -66,4 +66,5 @@ git add . && git commit -m "add daily" && git push
 - 文件化内容系统：新增日报只需添加一个 `.ts` 文件到 `src/data/ai-daily/`
 - 文档页为《深入理解 AI Agent》网页版：十章站内全文阅读（`/docs/:id`）
 - 作品页：真实作品案例大卡（DocMind、行业信息助手、update-daily）+ 占位小卡
+- 首页：章节入口卡片 + 专注方向 6 卡 + 提意见邮箱 + 五列页脚
 - 响应式适配（768px 断点）

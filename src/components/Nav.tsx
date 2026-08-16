@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
+import { GitHubIcon, MailIcon } from "./Icons";
 
 const links = [
   { to: "/", label: "首页" },
@@ -66,8 +67,26 @@ export default function Nav() {
           })}
         </ul>
 
-        {/* Right area — mobile hamburger only */}
-        <div className="flex justify-end">
+        {/* Right area — social icons + mobile hamburger */}
+        <div className="flex items-center justify-end gap-2">
+          <div className="hidden md:flex items-center gap-2 mr-3">
+            <a
+              href="https://github.com"
+              target="_blank"
+              rel="noreferrer noopener"
+              className="w-7 h-7 rounded-full border border-border-light flex items-center justify-center text-muted hover:text-charcoal hover:border-charcoal/40 transition-colors"
+              aria-label="GitHub"
+            >
+              <GitHubIcon size={15} />
+            </a>
+            <a
+              href="mailto:hello@knowai.site"
+              className="w-7 h-7 rounded-full border border-border-light flex items-center justify-center text-muted hover:text-charcoal hover:border-charcoal/40 transition-colors"
+              aria-label="邮箱"
+            >
+              <MailIcon size={15} />
+            </a>
+          </div>
           <button
             className="md:hidden flex items-center justify-center text-charcoal cursor-pointer bg-transparent"
             style={{

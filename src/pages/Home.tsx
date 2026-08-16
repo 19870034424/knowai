@@ -1,10 +1,12 @@
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import Button from "../components/Button";
-import Card from "../components/Card";
 import DriftWall, { type DriftWallItem } from "../components/DriftWall";
+import FeedbackSection from "../components/FeedbackSection";
+import SectionCards from "../components/SectionCards";
+import SkillsSection from "../components/SkillsSection";
 import TermTicker from "../components/TermTicker";
 import TrueFocus from "../components/TrueFocus";
-import { dailyEntries, projects, siteConfig } from "../data/content";
+import { siteConfig } from "../data/content";
 
 // 首页 Hero 右侧漂移墙的图块：用站内真实作品封面填充（自包含，无外部图源）
 const heroWallTiles: DriftWallItem[] = [
@@ -16,11 +18,9 @@ const heroWallItems = Array.from({ length: 15 }, (_, i) => heroWallTiles[i % her
 
 export default function Home() {
   const navigate = useNavigate();
-  const recentDaily = dailyEntries.slice(0, 2);
-  const recentProjects = projects.slice(0, 2);
 
-  const scrollToDaily = () => {
-    document.getElementById("daily-preview")?.scrollIntoView({ behavior: "smooth" });
+  const scrollToSections = () => {
+    document.getElementById("sections")?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
@@ -56,7 +56,7 @@ export default function Home() {
               {siteConfig.subtitle}
             </p>
             <div className="flex gap-3 justify-center lg:justify-start">
-              <Button variant="primary" onClick={scrollToDaily}>
+              <Button variant="primary" onClick={scrollToSections}>
                 了解更多
               </Button>
               <Button variant="ghost" onClick={() => navigate("/works")}>
@@ -93,92 +93,14 @@ export default function Home() {
       {/* AI 行业名词滚条 */}
       <TermTicker />
 
-      {/* AI Daily Preview */}
-      <section id="daily-preview" className="max-w-[880px] mx-auto px-6 py-20">
-        <h2 className="text-[28px] sm:text-[32px] md:text-[40px] font-semibold text-charcoal leading-tight tracking-[-0.025em] m-0 mb-2">
-          AI 日报
-        </h2>
-        <p className="text-base text-muted mb-8">最新的人工智能行业观察与思考</p>
-        <div className="flex flex-col gap-4">
-          {recentDaily.map((entry) => (
-            <Card key={entry.id} as="article">
-              <div className="p-5 md:p-6">
-                <span className="text-[13px] text-muted">{entry.date}</span>
-                <h3 className="text-lg font-semibold text-charcoal mt-1.5 mb-1">
-                  {entry.title}
-                </h3>
-                <p className="text-sm text-muted m-0">{entry.excerpt}</p>
-              </div>
-            </Card>
-          ))}
-        </div>
-        <div className="text-center mt-6">
-          <Link
-            to="/ai-daily"
-            className="text-[15px] text-charcoal no-underline hover:opacity-70 transition-opacity"
-          >
-            查看全部日报 &rarr;
-          </Link>
-        </div>
-      </section>
+      {/* 章节入口卡片 */}
+      <SectionCards />
 
-      {/* Works Preview */}
-      <section className="max-w-[880px] mx-auto px-6 py-16 pb-20">
-        <h2 className="text-[28px] sm:text-[32px] md:text-[40px] font-semibold text-charcoal leading-tight tracking-[-0.025em] m-0 mb-2">
-          作品
-        </h2>
-        <p className="text-base text-muted mb-8">精选项目与创作</p>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-          {recentProjects.map((project) => (
-            <Card key={project.id}>
-              {project.image ? (
-                <img src={project.image} alt={project.title} className="h-40 w-full object-contain" />
-              ) : (
-                <div className="h-40 bg-border-light flex items-center justify-center">
-                  <span className="text-muted text-sm">作品截图</span>
-                </div>
-              )}
-              <div className="p-4">
-                <h4 className="text-base font-semibold text-charcoal m-0 mb-1">
-                  {project.title}
-                </h4>
-                <p className="text-sm text-muted m-0">{project.description}</p>
-              </div>
-            </Card>
-          ))}
-        </div>
-        <div className="text-center mt-6">
-          <Link
-            to="/works"
-            className="text-[15px] text-charcoal no-underline hover:opacity-70 transition-opacity"
-          >
-            查看全部作品 &rarr;
-          </Link>
-        </div>
-      </section>
+      {/* 技能标签 */}
+      <SkillsSection />
 
-      {/* About + Docs */}
-      <section className="max-w-[880px] mx-auto px-6 py-16 pb-20 flex flex-col md:flex-row gap-10">
-        <div className="flex-1">
-          <h3 className="text-[28px] font-semibold text-charcoal tracking-[-0.02em] m-0 mb-3">
-            关于我
-          </h3>
-          <p className="text-base text-muted leading-relaxed m-0">{siteConfig.about}</p>
-        </div>
-        <div className="flex-1">
-          <Card className="p-6">
-            <h3 className="text-[28px] font-semibold text-charcoal tracking-[-0.02em] m-0 mb-3">
-              文档
-            </h3>
-            <p className="text-[15px] text-muted leading-relaxed mb-4">
-              技术笔记、教程、工具文档 — 整理成体系的知识库。
-            </p>
-            <Button variant="primary" onClick={() => navigate("/docs")}>
-              浏览文档 &rarr;
-            </Button>
-          </Card>
-        </div>
-      </section>
+      {/* 提意见 */}
+      <FeedbackSection />
     </div>
   );
 }

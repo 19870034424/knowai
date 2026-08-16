@@ -22,7 +22,7 @@ npm run dev
 
 ## 目录约定
 
-- `src/components/` — 可复用组件（Button, Card, PillFilter, Nav, Footer, HotTopics, SearchBar, HeroCard, MarkdownBody, ScrollToTop, CardSwap, TrueFocus）
+- `src/components/` — 可复用组件（Button, Card, PillFilter, Nav, Footer, HotTopics, SearchBar, HeroCard, MarkdownBody, ScrollToTop, CardSwap, TrueFocus, SectionCards, SkillsSection, FeedbackSection, Icons）
 - `src/pages/` — 页面级组件，一对一对应路由（`BookChapter` = /docs/:id 章节阅读页）
 - `src/data/types.ts` — 共享类型和常量（DailyEntry, CATEGORIES, siteConfig）
 - `src/data/content.ts` — 静态数据（作品、bookChapters） + AI 日报 glob 加载器
@@ -62,6 +62,7 @@ npm run dev
 - 作品页分层：真实作品（DocMind、行业信息助手、update-daily）案例大卡，封面在 `public/covers/`；占位作品小卡网格
 - 响应式适配完成
 - 首页 Hero：主标题「KnowAI」+ 副标题「驾驭大模型，构建智能体」用 TrueFocus 逐词聚焦动画（依赖 motion）
+- 首页 Hero 之下：章节入口卡片（SectionCards）→ 专注方向 6 卡（SkillsSection）→ 提意见邮箱（FeedbackSection）→ 五列站点地图页脚（Footer）
 - ICP 备案已通过（蒙ICP备2026008389号-1，2026-08-15），备案号已挂 Footer 并链接 beian.miit.gov.cn
 - 已上线：`https://knowai.site`（阿里云 ECS Nginx，webroot `/var/www/knowai`，2026-08-16 部署；SSH：root + `D:\桌面\服务器\ljl.pem`；部署 = 本地 `npm run build` → 打包 `dist/` → scp 上传 → 替换 webroot）
 - Nginx 配置在服务器 `/etc/nginx/conf.d/default.conf`（本地副本 `D:\桌面\服务器\nginx-default.conf.*`）：index.html 已设 no-cache、`/assets/` 长期缓存，发布后访客无需强刷即可拿到新版
