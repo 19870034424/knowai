@@ -35,8 +35,13 @@ export default function Home() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           {/* 左：文案 */}
           <div className="px-6 lg:pl-16 lg:pr-0 text-center lg:text-left">
-            <h1 className="text-[32px] sm:text-[40px] md:text-[48px] lg:text-[56px] font-semibold text-charcoal leading-[1.1] tracking-[-0.015em] m-0 mb-4">
-              {siteConfig.title}
+            <h1 className="m-0 mb-4">
+              <span className="block text-[40px] sm:text-[48px] md:text-[56px] lg:text-[64px] font-semibold text-charcoal leading-[1.1] tracking-[-0.015em]">
+                {siteConfig.name}
+              </span>
+              <span className="block mt-2 text-[28px] sm:text-[32px] md:text-[40px] lg:text-[48px] font-semibold text-charcoal leading-tight">
+                {siteConfig.tagline}
+              </span>
             </h1>
             <p className="text-lg text-muted leading-relaxed max-w-[560px] mx-auto lg:mx-0 mb-8">
               {siteConfig.subtitle}
