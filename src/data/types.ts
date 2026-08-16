@@ -38,8 +38,8 @@ export interface Project {
 
 export const siteConfig = {
   name: "KnowAI",
-  title: "KnowAI — 每天了解一点 AI",
-  tagline: "每天了解一点 AI",
+  title: "KnowAI",
+  tagline: "驾驭大模型，构建智能体",
   subtitle: "从 0 到 Agent 开发全链路，覆盖上下文工程、RAG、工具调用、记忆、微调、评估与多智能体协作，每日追踪大模型前沿",
   about: "热爱技术与创作，专注于 AI 应用开发和产品设计。目前在探索大语言模型的实际应用场景，同时维护自己的技术博客和开源项目。在这里记录学习、思考和作品。",
   icp: "蒙ICP备2026008389号-1",

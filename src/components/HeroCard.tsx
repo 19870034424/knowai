@@ -84,7 +84,7 @@ export default function HeroCard({ entryCount }: HeroCardProps) {
               {/* 主标语 */}
               <div className="mt-5" style={{ transform: "translateZ(44px)" }}>
                 <p className="text-[20px] sm:text-[22px] font-semibold text-charcoal tracking-[-0.01em] leading-snug m-0">
-                  每天了解一点 AI
+                  驾驭大模型，构建智能体
                 </p>
               </div>
 

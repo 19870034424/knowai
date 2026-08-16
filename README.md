@@ -1,4 +1,4 @@
-# KnowAI — 每天了解一点 AI
+# KnowAI — 驾驭大模型，构建智能体
 
 综合型个人品牌网站，基于 Lovable 设计系统（暖色调 cream 风格）。
 
@@ -17,12 +17,13 @@ npm run preview  # 预览生产构建
 - Vite 8
 - Tailwind CSS 4（自定义 Lovable 设计 tokens）
 - React Router 7
+- gsap（CardSwap 卡堆动画）+ motion（TrueFocus 聚焦动画）
 
 ## 目录结构
 
 ```
 src/
-├── components/     # Nav, Footer, Button, Card, PillFilter, HotTopics, SearchBar, HeroCard, MarkdownBody, ScrollToTop, CardSwap
+├── components/     # Nav, Footer, Button, Card, PillFilter, HotTopics, SearchBar, HeroCard, MarkdownBody, ScrollToTop, CardSwap, TrueFocus
 ├── pages/          # Home, Docs, BookChapter, AIDaily, AIDailyDetail, Works, WorkDetail, NotFound
 ├── data/
 │   ├── types.ts    # 共享类型与常量

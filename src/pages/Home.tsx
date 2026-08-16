@@ -3,6 +3,7 @@ import Button from "../components/Button";
 import Card from "../components/Card";
 import DriftWall, { type DriftWallItem } from "../components/DriftWall";
 import TermTicker from "../components/TermTicker";
+import TrueFocus from "../components/TrueFocus";
 import { dailyEntries, projects, siteConfig } from "../data/content";
 
 // 首页 Hero 右侧漂移墙的图块：用站内真实作品封面填充（自包含，无外部图源）
@@ -35,15 +36,23 @@ export default function Home() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           {/* 左：文案 */}
           <div className="px-6 lg:pl-16 lg:pr-0 text-center lg:text-left">
-            <h1 className="m-0 mb-4">
-              <span className="block text-[40px] sm:text-[48px] md:text-[56px] lg:text-[64px] font-semibold text-charcoal leading-[1.1] tracking-[-0.015em]">
+            <h1 className="m-0 mb-8">
+              <span className="block text-[48px] sm:text-[56px] md:text-[64px] lg:text-[72px] font-semibold text-charcoal leading-[1.1] tracking-[-0.015em]">
                 {siteConfig.name}
               </span>
-              <span className="block mt-2 text-[28px] sm:text-[32px] md:text-[40px] lg:text-[48px] font-semibold text-charcoal leading-tight">
-                {siteConfig.tagline}
-              </span>
+              <TrueFocus
+                sentence={siteConfig.tagline}
+                separator="，"
+                manualMode={false}
+                blurAmount={2.5}
+                borderColor="#1c1c1c"
+                glowColor="rgba(28, 28, 28, 0.4)"
+                animationDuration={2}
+                pauseBetweenAnimations={1.5}
+                className="mt-3 justify-center lg:justify-start text-[32px] sm:text-[36px] md:text-[44px] lg:text-[52px] font-semibold leading-tight"
+              />
             </h1>
-            <p className="text-lg text-muted leading-relaxed max-w-[560px] mx-auto lg:mx-0 mb-8">
+            <p className="text-lg text-muted leading-relaxed max-w-[560px] mx-auto lg:mx-0 mb-12">
               {siteConfig.subtitle}
             </p>
             <div className="flex gap-3 justify-center lg:justify-start">
