@@ -1,15 +1,31 @@
+import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
-import MarkdownBody from "../components/MarkdownBody";
-import { dailyEntries, CATEGORIES } from "../data/content";
+import MarkdownProse from "../components/MarkdownProse";
+import { loadDailyEntries, CATEGORIES } from "../data/content";
+import usePageTitle from "../hooks/usePageTitle";
+import type { DailyEntry } from "../data/types";
 
 export default function AIDailyDetail() {
   const { id } = useParams();
-  const entry = dailyEntries.find((e) => e.id === id);
-  const idx = dailyEntries.findIndex((e) => e.id === id);
-  const prev = idx > 0 ? dailyEntries[idx - 1] : null;
-  const next = idx < dailyEntries.length - 1 ? dailyEntries[idx + 1] : null;
+  const [entries, setEntries] = useState<DailyEntry[] | null>(null);
 
-  if (!entry) {
+  useEffect(() => {
+    let alive = true;
+    loadDailyEntries().then((list) => {
+      if (alive) setEntries(list);
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  const idx = entries ? entries.findIndex((e) => e.id === id) : -1;
+  const entry = entries && idx >= 0 ? entries[idx] : null;
+  usePageTitle(entry?.title);
+  const prev = entries && idx > 0 ? entries[idx - 1] : null;
+  const next = entries && idx >= 0 && idx < entries.length - 1 ? entries[idx + 1] : null;
+
+  if (entries !== null && !entry) {
     return (
       <div className="max-w-[720px] mx-auto px-6 pt-[120px] text-center">
         <h1 className="text-2xl font-semibold text-charcoal mb-4">日报未找到</h1>
@@ -18,6 +34,10 @@ export default function AIDailyDetail() {
         </Link>
       </div>
     );
+  }
+
+  if (!entry) {
+    return <p className="text-center py-24 text-sm text-muted">日报加载中…</p>;
   }
 
   const cat = CATEGORIES.find((c) => c.key === entry.category);
@@ -84,7 +104,7 @@ export default function AIDailyDetail() {
         <p className="text-lg text-muted leading-relaxed mb-10">{entry.excerpt}</p>
 
         {/* 正文 */}
-        <MarkdownBody body={entry.body} />
+        <MarkdownProse body={entry.body} />
 
         {/* 编辑点评 */}
         {entry.editorComment && (

@@ -1,11 +1,13 @@
 import { useParams, Link, useNavigate } from "react-router-dom";
 import Button from "../components/Button";
 import { projects } from "../data/content";
+import usePageTitle from "../hooks/usePageTitle";
 
 export default function WorkDetail() {
   const { id } = useParams();
   const navigate = useNavigate();
   const project = projects.find((p) => p.id === id);
+  usePageTitle(project?.title);
 
   const openLink = (url: string) => {
     if (url.startsWith("/")) navigate(url);

@@ -30,10 +30,36 @@ export interface Project {
   category: string;
   tags: string[];
   image: string;
+  /** 站内静态项目介绍页（public/ 下）；配置后「查看详情」直接新标签页打开它 */
+  introUrl?: string;
   links?: {
     demo?: string;
     source?: string;
   };
+}
+
+/**
+ * 章节学习资料：动态列表，长度不限。
+ * 传什么显示什么——后续新增 PPT / 视频 / 文档时往数组里加一条即可。
+ */
+export interface ChapterResource {
+  /** 资源类型，决定图标（doc 为通用文档兜底） */
+  kind: "ppt" | "video" | "article" | "code" | "doc";
+  label: string;
+  desc?: string;
+  url: string;
+  /** true = 新标签页打开；缺省 = 站内路由跳转 */
+  external?: boolean;
+}
+
+export interface BookChapter {
+  num: string;
+  title: string;
+  page: number;
+  summary: string;
+  /** 弹窗左栏的阅读指南；缺省时退回 summary */
+  guide?: string;
+  resources?: ChapterResource[];
 }
 
 export const siteConfig = {

@@ -27,7 +27,7 @@ export default function Nav() {
         <Link
           to="/"
           className="flex items-center gap-2 text-charcoal no-underline"
-          style={{ fontSize: "18px", fontWeight: 600, letterSpacing: "-0.3px" }}
+          style={{ gridColumn: "1", fontSize: "18px", fontWeight: 600, letterSpacing: "-0.3px" }}
         >
           <span
             className="flex items-center justify-center text-offwhite"
@@ -47,8 +47,11 @@ export default function Nav() {
           KnowAI
         </Link>
 
-        {/* Desktop links — centered */}
-        <ul className="hidden md:flex items-center gap-8 list-none" style={{ margin: 0 }}>
+        {/* Desktop links — centered。显式占第 2 列：手机上 display:none 后右侧区域才不会掉进中列 */}
+        <ul
+          className="hidden md:flex items-center gap-8 list-none"
+          style={{ margin: 0, gridColumn: "2" }}
+        >
           {links.map(({ to, label }) => {
             const active = isActive(to);
             return (
@@ -68,10 +71,10 @@ export default function Nav() {
         </ul>
 
         {/* Right area — social icons + mobile hamburger */}
-        <div className="flex items-center justify-end gap-2">
+        <div className="flex items-center justify-end gap-2" style={{ gridColumn: "3" }}>
           <div className="hidden md:flex items-center gap-2 mr-3">
             <a
-              href="https://github.com"
+              href="https://github.com/19870034424/knowai"
               target="_blank"
               rel="noreferrer noopener"
               className="w-7 h-7 rounded-full border border-border-light flex items-center justify-center text-muted hover:text-charcoal hover:border-charcoal/40 transition-colors"

@@ -15,7 +15,7 @@ const entry: DailyEntry = {
     { name: "IT之家", url: "https://m.ithome.com/html/989142.htm" },
   ],
   editorComment:
-    "这是 2026 年最大规模的 AI 供应链泄露。教训极其直接：你在 \`requirements.txt\` 里锁定了版本，但没锁定「信任」。当 AI 开发的基础设施（网关、SDK、插件）本身被投毒，整个 Agent 生态的凭据都可能在 40 分钟内被搜刮干净。供应链安全，是 AI 时代最被低估的短板。",
+    "这是 2026 年最大规模的 AI 供应链泄露。教训极其直接：你在 `requirements.txt` 里锁定了版本，但没锁定「信任」。当 AI 开发的基础设施（网关、SDK、插件）本身被投毒，整个 Agent 生态的凭据都可能在 40 分钟内被搜刮干净。供应链安全，是 AI 时代最被低估的短板。",
   body: `## 事件概要
 
 开源 AI API 网关 LiteLLM 被曝投毒事件，在约 40 分钟攻击窗口内：

@@ -73,7 +73,7 @@ export default function Footer() {
             </Link>
             <p className="text-[15px] text-ink-secondary m-0 leading-relaxed">{siteConfig.tagline}</p>
             <div className="flex gap-3 mt-1">
-              <SocialLink href="https://github.com" label="GitHub" external>
+              <SocialLink href="https://github.com/19870034424/knowai" label="GitHub" external>
                 <GitHubIcon />
               </SocialLink>
               <SocialLink href="mailto:hello@knowai.site" label="邮箱">

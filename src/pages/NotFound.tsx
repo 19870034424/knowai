@@ -1,7 +1,9 @@
 import { Link, useNavigate } from "react-router-dom";
 import Button from "../components/Button";
+import usePageTitle from "../hooks/usePageTitle";
 
 export default function NotFound() {
+  usePageTitle("页面未找到");
   const navigate = useNavigate();
 
   return (

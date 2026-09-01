@@ -1,22 +1,21 @@
-import { Link, useNavigate } from "react-router-dom";
+import { useState } from "react";
 import CardSwap, { Card } from "../components/CardSwap";
+import ChapterModal from "../components/ChapterModal";
+import Button from "../components/Button";
 import { bookChapters } from "../data/content";
+import usePageTitle from "../hooks/usePageTitle";
+import type { BookChapter } from "../data/types";
 
 export default function Docs() {
-  const navigate = useNavigate();
+  usePageTitle("深入理解 AI Agent");
+  const [selected, setSelected] = useState<BookChapter | null>(null);
   const deck = bookChapters.slice(0, 3);
 
   return (
     <div>
-      {/* Hero：16:9 双栏，左介绍右卡堆 */}
-      <section
-        className="px-6 overflow-x-clip"
-        style={{
-          background:
-            "linear-gradient(135deg, #f7f4ed 0%, #fdf2e7 40%, #f0eef7 70%, #f7f4ed 100%)",
-        }}
-      >
-        <div className="max-w-[1200px] mx-auto grid md:grid-cols-2 gap-12 md:gap-16 items-center py-16 md:py-10 lg:py-0 lg:aspect-[16/9]">
+      {/* Hero：双栏，左介绍右卡堆 */}
+      <section className="px-6 overflow-x-clip bg-cream">
+        <div className="max-w-[1200px] mx-auto grid md:grid-cols-2 gap-12 md:gap-16 items-center py-16 md:py-20">
           {/* 左：介绍 */}
           <div>
             <span className="inline-block text-[11px] text-muted px-3 py-1 rounded-full border border-border-light bg-offwhite mb-6">
@@ -30,38 +29,30 @@ export default function Docs() {
               一次一章，构建对 Agent 的完整理解。
             </p>
             <div className="flex gap-3 mb-6">
-              <Link
-                to="/docs/01"
-                className="inline-flex items-center gap-2 px-4 py-2 text-base no-underline rounded-[6px] bg-charcoal text-offwhite btn-inset hover:opacity-70 transition-opacity"
-              >
-                从第 1 章开始读
-              </Link>
-              <a
-                href="#chapters"
-                className="inline-flex items-center gap-2 px-4 py-2 text-base no-underline rounded-[6px] btn-ghost text-charcoal hover:opacity-70 transition-opacity"
-              >
+              <Button onClick={() => setSelected(bookChapters[0])}>从第 1 章开始读</Button>
+              <Button variant="ghost" href="#chapters">
                 浏览全部章节
-              </a>
+              </Button>
             </div>
             <div className="flex items-center gap-2 text-[12px] text-muted">
               <span>共 {bookChapters.length} 章</span>
               <span aria-hidden="true">&middot;</span>
               <span>全书 316 页</span>
               <span aria-hidden="true">&middot;</span>
-              <span>点击卡片阅读对应章节</span>
+              <span>点击卡片，查看本章资料</span>
             </div>
           </div>
 
           {/* 右：章节卡堆（底部锚定，向上展开） */}
-          <div className="relative h-[320px] sm:h-[400px] lg:h-full flex items-end justify-center pb-2 lg:items-center lg:pb-0">
+          <div className="relative h-[320px] sm:h-[400px] lg:h-[520px] flex items-end justify-center pb-2 md:items-center md:pb-0">
             <CardSwap
               width={500}
               height={330}
               cardDistance={60}
               verticalDistance={80}
               delay={5000}
-              easing="linear"
-              onCardClick={(i) => navigate(`/docs/${deck[i].num}`)}
+              pauseOnHover
+              onCardClick={(i) => setSelected(deck[i])}
             >
               {deck.map((ch) => (
                 <Card key={ch.num} className="cursor-pointer">
@@ -78,7 +69,7 @@ export default function Docs() {
                     {ch.summary}
                   </p>
                   <span className="mt-auto text-[12px] text-muted">
-                    阅读本章 &rarr;
+                    查看本章资料 &rarr;
                   </span>
                 </Card>
               ))}
@@ -91,10 +82,10 @@ export default function Docs() {
       <section id="chapters" className="max-w-[960px] mx-auto px-6 py-16 pb-20">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {bookChapters.map((ch) => (
-            <Link
+            <button
               key={ch.num}
-              to={`/docs/${ch.num}`}
-              className="group bg-cream border border-border-light rounded-[16px] p-6 no-underline hover:border-charcoal/40 transition-colors flex flex-col"
+              onClick={() => setSelected(ch)}
+              className="group text-left w-full bg-cream border border-border-light rounded-[16px] p-6 no-underline hover:border-charcoal/40 transition-colors flex flex-col cursor-pointer"
             >
               <div className="flex items-baseline justify-between mb-3">
                 <span className="text-[28px] font-semibold text-charcoal/12 tabular-nums leading-none">
@@ -109,12 +100,16 @@ export default function Docs() {
                 {ch.summary}
               </p>
               <span className="mt-auto text-[12px] text-muted group-hover:text-charcoal transition-colors">
-                阅读本章 &rarr;
+                查看本章资料 &rarr;
               </span>
-            </Link>
+            </button>
           ))}
         </div>
       </section>
+
+      {selected && (
+        <ChapterModal chapter={selected} onClose={() => setSelected(null)} />
+      )}
     </div>
   );
 }

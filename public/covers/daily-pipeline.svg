@@ -10,8 +10,8 @@
 
   <g font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
     <!-- 标题 -->
-    <text x="60" y="76" font-size="30" font-weight="600" fill="#1c1c1c" letter-spacing="-0.3">update-daily</text>
-    <text x="60" y="102" font-size="13" fill="#5f5f5d">Claude Code Skill · 一句话更新 AI 日报</text>
+    <text x="60" y="76" font-size="58" font-weight="600" fill="#1c1c1c" letter-spacing="-0.3">update-daily</text>
+    <text x="60" y="102" font-size="20" fill="#5f5f5d">Claude Code Skill · 一句话更新 AI 日报</text>
 
     <!-- SKILL pill -->
     <rect x="664" y="50" width="76" height="28" rx="14" fill="#fcfbf8" stroke="#eceae4"/>
@@ -44,6 +44,6 @@
     <text x="560" y="258" font-size="12" fill="#5f5f5d">commit 即上线</text>
 
     <!-- 底部说明 -->
-    <text x="400" y="360" font-size="13" fill="#5f5f5d" text-anchor="middle">「更新日报到 X 月 X 日」—— 剩下的交给它</text>
+    <text x="400" y="360" font-size="20" fill="#5f5f5d" text-anchor="middle">「更新日报到 X 月 X 日」—— 剩下的交给它</text>
   </g>
 </svg>

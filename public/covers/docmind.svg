@@ -10,8 +10,8 @@
 
   <g font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
     <!-- 标题 -->
-    <text x="60" y="76" font-size="30" font-weight="600" fill="#1c1c1c" letter-spacing="-0.3">DocMind</text>
-    <text x="60" y="102" font-size="13" fill="#5f5f5d">AI 文档阅读助手 · 教材到知识图谱的 RAG 闭环</text>
+    <text x="60" y="76" font-size="58" font-weight="600" fill="#1c1c1c" letter-spacing="-0.3">DocMind</text>
+    <text x="60" y="102" font-size="20" fill="#5f5f5d">AI 文档阅读助手 · 教材到知识图谱的 RAG 闭环</text>
 
     <!-- RAG pill -->
     <rect x="676" y="50" width="64" height="28" rx="14" fill="#fcfbf8" stroke="#eceae4"/>
@@ -44,6 +44,6 @@
     <text x="560" y="258" font-size="12" fill="#5f5f5d">问答 · 阅读报告 · 知识图谱</text>
 
     <!-- 底部说明 -->
-    <text x="400" y="360" font-size="13" fill="#5f5f5d" text-anchor="middle">传一本教材进去，带出问答、报告与 D3 力导向知识图谱</text>
+    <text x="400" y="360" font-size="20" fill="#5f5f5d" text-anchor="middle">传一本教材进去，带出问答、报告与 D3 力导向知识图谱</text>
   </g>
 </svg>

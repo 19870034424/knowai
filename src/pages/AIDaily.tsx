@@ -1,16 +1,30 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { dailyEntries, CATEGORIES } from "../data/content";
+import { loadDailyEntries, CATEGORIES } from "../data/content";
 import HotTopics from "../components/HotTopics";
 import SearchBar from "../components/SearchBar";
-import type { DailyEntry } from "../data/content";
+import type { DailyEntry } from "../data/types";
+import usePageTitle from "../hooks/usePageTitle";
 
 export default function AIDaily() {
+  usePageTitle("AI 日报");
   const navigate = useNavigate();
+  const [entries, setEntries] = useState<DailyEntry[] | null>(null);
   const [search, setSearch] = useState("");
   const [activeCategory, setActiveCategory] = useState<string>("all");
 
-  const filtered = dailyEntries.filter((entry) => {
+  // 日报正文按需加载：主包不含任何日报内容
+  useEffect(() => {
+    let alive = true;
+    loadDailyEntries().then((list) => {
+      if (alive) setEntries(list);
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  const filtered = (entries ?? []).filter((entry) => {
     const matchCategory = activeCategory === "all" || entry.category === activeCategory;
     const q = search.toLowerCase().trim();
     const matchSearch =
@@ -63,7 +77,7 @@ export default function AIDaily() {
         </div>
 
         {/* 近期热点 */}
-        <HotTopics entries={dailyEntries} />
+        {entries && <HotTopics entries={entries} />}
 
         {/* 激活筛选提示 */}
         {hasActiveFilters && (
@@ -79,7 +93,9 @@ export default function AIDaily() {
         )}
 
         {/* 时间线 */}
-        {dates.length === 0 ? (
+        {entries === null ? (
+          <p className="text-center py-20 text-sm text-muted">日报加载中…</p>
+        ) : dates.length === 0 ? (
           <div className="text-center py-20">
             <p className="text-muted text-sm mb-4">没有找到匹配的日报</p>
             <button

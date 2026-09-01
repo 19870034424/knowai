@@ -10,7 +10,8 @@
   top: 50%;
   left: 50%;
   border-radius: 16px;
-  border: 1px solid var(--color-border-light);
+  border: 1px solid var(--color-border-interactive);
+  /* offwhite 比区块底色 cream 亮一档，堆叠的背卡才能和背景区分开 */
   background: var(--color-offwhite);
   padding: 24px;
   display: flex;

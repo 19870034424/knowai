@@ -1,10 +1,22 @@
-import type { Project } from "./types";
+import type { Project, BookChapter } from "./types";
 
 export type { DailyEntry, Project } from "./types";
 export { CATEGORIES, siteConfig } from "./types";
-
 // 作品集（静态数据）
 export const projects: Project[] = [
+  {
+    id: "weibo-monitor",
+    title: "微博热搜实时监控系统",
+    description:
+      "全自动的微博热搜采集、分析与可视化系统：常驻服务每 15 分钟自动爬取热搜榜单，自动完成聚类、预测、情感、异常检测等全部分析，Vue 3 前端实时呈现结果，并支持基于大模型的智能问答。",
+    longDescription:
+      "一个全自动的微博热搜监控与分析系统：常驻服务每 15 分钟自动爬取热搜榜单并自动重跑完整分析流水线——聚类、趋势预测、情感分析、词频词云、异常检测——结果经 FastAPI 输出、Vue 3 前端实时呈现，全程零人工干预。\n\n工程上采用「爬虫 → CSV 存储 → 分析流水线 → API → 前端」的一体化闭环：API 服务内置后台线程定时触发爬取与分析，data_service.py 统一定义所有数据口径。分析端用 scikit-learn 做 K-Means 生命周期聚类（轮廓系数自动寻优 K）、XGBoost 做上榜趋势预测、SnowNLP 做话题标题情感打分，并以统计法 + 孤立森林检测热度异常与爆款话题；智能问答基于当前热搜数据接入 Qwen 大模型。\n\n七个功能页面覆盖实时热搜、情感、词频、聚类、预测、异常与问答。项目也坦诚标注了边界：情感分析的对象是话题标题而非网友评论，预测指标在数据积累初期会偏高——把局限写清楚，也是这个系统的一部分。",
+    category: "AI 工具",
+    tags: ["Python", "FastAPI", "Vue 3", "XGBoost", "Qwen"],
+    image: "/covers/weibo-monitor.png",
+    introUrl: "/intro/weibo-monitor.html",
+    links: { source: "https://github.com/19870034424/weibo-hotsearch-analysis" },
+  },
   {
     id: "p8",
     title: "DocMind · AI 文档阅读助手",
@@ -96,13 +108,25 @@ export const projects: Project[] = [
 ];
 
 // 《深入理解 AI Agent》十章元数据；正文在 src/data/book/chapter-NN.ts（懒加载）
-export const bookChapters = [
+// 章节资料是动态数组：站内全文由弹窗自动注入，这里只写额外上传的 PPT / 视频 / 文档
+export const bookChapters: BookChapter[] = [
   {
     num: "01",
     title: "第 1 章 AI Agent 入门",
     page: 15,
     summary:
       "Agent 的三大组件（LLM、上下文、工具）、ReAct 循环与轨迹机制，再到 Harness 工程与护栏——认知地基。",
+    guide:
+      "从「Agent 到底是什么」讲起：三大组件如何拼成一个最小可用 Agent，ReAct 循环怎样驱动思考与行动交替。建议先通读一遍建立整体图景，再对照 Harness 工程与护栏部分理解落地的边界。",
+    resources: [
+      {
+        kind: "ppt",
+        label: "PPT 演示稿",
+        desc: "图文演示 · 新窗口打开",
+        url: "/build-guide/01/index.html",
+        external: true,
+      },
+    ],
   },
   {
     num: "02",
@@ -110,6 +134,8 @@ export const bookChapters = [
     page: 36,
     summary:
       "API 上下文结构、KV Cache 友好设计、提示工程、Agent Skills 与分层压缩——上下文决定 Agent 能力上限。",
+    guide:
+      "上下文是 Agent 的第一性约束。本章从 API 的上下文结构出发，讲 KV Cache 友好的提示设计、Skills 组织与分层压缩。适合带着「token 花在哪」的问题精读，每一节都对应可落地的工程手法。",
   },
   {
     num: "03",
@@ -117,6 +143,8 @@ export const bookChapters = [
     page: 80,
     summary:
       "记忆层次结构与四种存储格式，从分块、嵌入到混合检索的完整 RAG 管道，以及超越扁平文本的知识组织。",
+    guide:
+      "从记忆的层次结构到 RAG 全链路：分块、嵌入、混合检索逐一拆开。做检索相关项目的读者可重点看混合检索一节；其余读者先建立「记忆 ≠ 向量库」的框架认知即可。",
   },
   {
     num: "04",
@@ -124,6 +152,8 @@ export const bookChapters = [
     page: 111,
     summary:
       "工具分类与设计原则、MCP 生态、感知/执行/协作三类工具，事件驱动异步 Agent 与主动工具发现。",
+    guide:
+      "工具是 Agent 的手脚。本章给出工具分类与设计原则，并覆盖 MCP 生态与异步、主动发现等前沿形态。建议边读边对照自己的业务：哪些动作值得封装成工具、工具描述怎么写才好用。",
   },
   {
     num: "05",
@@ -131,6 +161,8 @@ export const bookChapters = [
     page: 139,
     summary:
       "Coding Agent 的整体流程、安全与错误恢复；代码作为通用 Agent 的元能力——从思考工具到自举。",
+    guide:
+      "代码是通用 Agent 的元能力。本章拆解 Coding Agent 的完整流程与安全恢复机制，并延伸到「用思考工具自举」。常写代码的读者会有强共鸣，可结合自己的 AI 编程体验对照阅读。",
   },
   {
     num: "06",
@@ -138,6 +170,8 @@ export const bookChapters = [
     page: 170,
     summary:
       "评估环境、任务数据集、LLM-as-a-Judge、统计显著性与可观测性——评估驱动的持续迭代方法论。",
+    guide:
+      "没有评估就没有迭代。本章讲评估环境、任务数据集、LLM-as-a-Judge 与统计显著性，最后落到可观测性。适合在项目进入迭代期后回头精读，边读边搭自己的评估管线。",
   },
   {
     num: "07",
@@ -145,6 +179,8 @@ export const bookChapters = [
     page: 198,
     summary:
       "预训练 / SFT / RL 三阶段全景，SFT 与 RL 的取舍，多轮奖励设计、RL 学工具调用与前沿蒸馏探索。",
+    guide:
+      "从预训练到 SFT 再到 RL 的三阶段全景，重点是 SFT 与 RL 的取舍和多轮奖励设计。偏理论的一章，第一遍可跳过细节抓结论，真正做训练时再回来细看。",
   },
   {
     num: "08",
@@ -152,6 +188,8 @@ export const bookChapters = [
     page: 239,
     summary:
       "经验沉淀为知识、指令、程序、参数的四条路径，构建可长期运行、可验证、有安全边界的进化闭环。",
+    guide:
+      "Agent 如何越用越强：经验沉淀为知识、指令、程序、参数的四条路径。本章是全书方法论的高点，建议读完主体后重读一遍，对照自己的 Agent 找进化抓手。",
   },
   {
     num: "09",
@@ -159,6 +197,8 @@ export const bookChapters = [
     page: 254,
     summary:
       "语音三范式（级联 / 端到端 / 全双工）、快慢思考架构取舍、Computer Use 与机器人操作。",
+    guide:
+      "语音三范式、快慢思考架构与 Computer Use。以了解多模态 Agent 的架构取舍为主，关注每种范式「牺牲了什么、换来了什么」。",
   },
   {
     num: "10",
@@ -166,21 +206,27 @@ export const bookChapters = [
     page: 280,
     summary:
       "上下文共享与协作拓扑的分类框架，多 Agent 优于单 Agent 的边界、失败模式与 Agent 社会。",
+    guide:
+      "多 Agent 何时优于单 Agent？本章给出协作拓扑的分类框架、失败模式与 Agent 社会的思考。收尾之章，适合带着自己的业务问题来读：先判断要不要拆，再决定怎么拆。",
   },
 ];
 
 // AI 日报：通过 import.meta.glob 自动加载 src/data/ai-daily/ 目录下的所有 .ts 文件
-// 新增日报只需在该目录下创建一个 .ts 文件，构建时自动收录
+// 新增日报只需在该目录下创建一个 .ts 文件，构建时自动收录。
+// 注意：非 eager 模式——每个日报是独立 chunk，正文只在列表/详情页按需下载，不进主包
 const dailyModules = import.meta.glob<{ default: import("./types").DailyEntry }>(
-  "./ai-daily/*.ts",
-  { eager: true }
+  "./ai-daily/*.ts"
 );
 
-export const dailyEntries = Object.values(dailyModules)
-  .map((m) => m.default)
-  .sort((a, b) => {
-    // 先按日期倒序，同日期按 hotScore 倒序（热点在前）
-    const dateCmp = b.date.localeCompare(a.date);
-    if (dateCmp !== 0) return dateCmp;
-    return (b.hotScore ?? 0) - (a.hotScore ?? 0);
-  });
+/** 加载全部日报（日期倒序，同日期按 hotScore 倒序）。列表页搜索、详情页上下篇共用 */
+export async function loadDailyEntries(): Promise<import("./types").DailyEntry[]> {
+  const mods = await Promise.all(Object.values(dailyModules).map((m) => m()));
+  return mods
+    .map((m) => m.default)
+    .sort((a, b) => {
+      // 先按日期倒序，同日期按 hotScore 倒序（热点在前）
+      const dateCmp = b.date.localeCompare(a.date);
+      if (dateCmp !== 0) return dateCmp;
+      return (b.hotScore ?? 0) - (a.hotScore ?? 0);
+    });
+}

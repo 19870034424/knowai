@@ -7,6 +7,7 @@ import SkillsSection from "../components/SkillsSection";
 import TermTicker from "../components/TermTicker";
 import TrueFocus from "../components/TrueFocus";
 import { siteConfig } from "../data/content";
+import usePageTitle from "../hooks/usePageTitle";
 
 // 首页 Hero 右侧漂移墙的图块：用站内真实作品封面填充（自包含，无外部图源）
 const heroWallTiles: DriftWallItem[] = [
@@ -17,6 +18,7 @@ const heroWallTiles: DriftWallItem[] = [
 const heroWallItems = Array.from({ length: 15 }, (_, i) => heroWallTiles[i % heroWallTiles.length]);
 
 export default function Home() {
+  usePageTitle();
   const navigate = useNavigate();
 
   const scrollToSections = () => {
