@@ -52,7 +52,8 @@ npm run dev
 - 首页 Hero 之下：AI 名词滚条（TermTicker）→ 文档/作品双入口大卡（SectionCards）→ 专注方向 6 卡（SkillsSection）→ 提意见深色 CTA（FeedbackSection）→ 两列链接页脚（Footer）
 - 响应式适配完成
 - ICP 备案已通过（蒙ICP备2026008389号-1，2026-08-15），备案号已挂 Footer 并链接 beian.miit.gov.cn
-- 已上线：`https://knowai.site`（阿里云 ECS Nginx，webroot `/var/www/knowai`；部署 = 本地 `npm run build` → 打包 `dist/` → scp 上传 → 替换 webroot。服务器登录凭据只保存在本地私人位置，不写入本仓库）
+- 已上线：`https://knowai.site`（阿里云 ECS Nginx，webroot `/var/www/knowai`）。**部署已自动化**：push master 即触发 GitHub Actions（`.github/workflows/deploy.yml`）自动 lint + build + rsync 到服务器（保留 `_stats/`）；SSH 密钥/主机在仓库 Secrets（DEPLOY_SSH_KEY / DEPLOY_HOST / DEPLOY_USER），服务器登录凭据只保存在本地私人位置，不写入本仓库
+- 访问统计（第一方、无 cookie）：前端路由变化时向 `/_/pv<路径>.gif` 发空请求（`App.tsx` 的 PageViewBeacon），Nginx 记入独立 `pv.log`，服务器每小时用 GoAccess 生成报表，地址存于本地 `D:\桌面\服务器\knowai-stats-url.txt`
 - Nginx 配置在服务器 `/etc/nginx/conf.d/default.conf`（本地副本 `D:\桌面\服务器\nginx-default.conf.*`）：index.html 已设 no-cache、`/assets/` 长期缓存、gzip 静态压缩 + HTTP/2 已开启，发布后访客无需强刷即可拿到新版
 - 公安备案已提交（beian.mps.gov.cn），待审核确认
 - AI 日报功能已于 2026-09-12 下线：路由、数据文件、入口与相关组件全部移除（如需恢复，从 git 历史找回 `src/data/ai-daily/` 与 AIDaily 页面）

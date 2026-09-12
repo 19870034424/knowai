@@ -42,7 +42,7 @@ scripts/
 - 新增作品：在 `src/data/content.ts` 的 `projects` 数组加一条；封面放 `public/covers/`（建议 WebP）
 - 新增章节资料：往 `content.ts` 对应章节的 `resources` 数组加一条
 - 路由/作品变更后：`npx tsx scripts/gen-sitemap.ts` 刷新 sitemap
-- 发布：`npm run build` → 上传 `dist/` 到服务器 webroot
+- 发布：push master 即自动部署（GitHub Actions：lint + build + rsync 到服务器）
 
 ## 设计规范
 
