@@ -12,7 +12,7 @@ interface FooterColumn {
   links: FooterLink[];
 }
 
-// 三列核心链接（对应设计稿）：内容按项目真实路由组织
+// 两列核心链接：内容按项目真实路由组织
 const columns: FooterColumn[] = [
   {
     title: "文档",
@@ -20,10 +20,6 @@ const columns: FooterColumn[] = [
       { label: "深入理解 AI Agent", to: "/docs" },
       { label: "AI Agent 入门", to: "/docs/01" },
     ],
-  },
-  {
-    title: "AI 日报",
-    links: [{ label: "全部日报", to: "/ai-daily" }],
   },
   {
     title: "作品",

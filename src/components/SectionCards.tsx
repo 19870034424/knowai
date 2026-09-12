@@ -48,13 +48,6 @@ const BookIcon = () => (
   </svg>
 );
 
-const DailyIcon = () => (
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-    <rect x="3" y="5" width="18" height="16" rx="2" />
-    <path d="M3 10h18M8 3v4M16 3v4" />
-  </svg>
-);
-
 const WorksIcon = () => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
     <rect x="3" y="3" width="8" height="8" rx="1.5" />
@@ -73,10 +66,10 @@ export default function SectionCards() {
           <h2 className="text-[28px] sm:text-[32px] md:text-[40px] font-bold text-charcoal leading-tight tracking-[-0.02em] m-0">
             从这里开始
           </h2>
-          <p className="text-base text-ink-secondary m-0">文档、AI 日报、作品 —— 一步步了解 AI</p>
+          <p className="text-base text-ink-secondary m-0">文档与作品 —— 一步步了解 AI</p>
         </div>
 
-        {/* Bento：左侧大卡（文档）+ 右侧上下两卡 */}
+        {/* Bento：左侧大卡（文档）+ 右侧大卡（作品） */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
           {/* 01 文档：主推大卡 */}
           <Link to="/docs" className={`${cardCls} flex flex-col gap-4 lg:h-[420px]`}>
@@ -94,40 +87,27 @@ export default function SectionCards() {
             </IconTile>
           </Link>
 
-          {/* 右列：02 AI 日报 / 03 作品 */}
-          <div className="flex flex-col gap-5">
-            <Link to="/ai-daily" className={`${cardCls} flex flex-col gap-3 lg:h-[200px] lg:p-7`}>
-              <div className="flex items-center justify-between">
-                <span className="text-[13px] font-medium text-ink-tertiary tracking-[0.14em]">02</span>
-                <ArrowIcon size={18} />
-              </div>
-              <h3 className="text-[24px] md:text-[28px] font-bold text-charcoal m-0 leading-tight">AI 日报</h3>
-              <p className="text-[15px] text-ink-secondary m-0">每日 AI 行业新闻追踪与点评</p>
-              <span className="flex-1" />
-              <IconTile>
-                <DailyIcon />
-              </IconTile>
-            </Link>
-
-            <Link to="/works" className={`${cardCls} flex flex-col gap-3 lg:h-[200px] lg:p-7`}>
-              <div className="flex items-center justify-between">
-                <span className="text-[13px] font-medium text-ink-tertiary tracking-[0.14em]">03</span>
-                <ArrowIcon size={18} />
-              </div>
-              <h3 className="text-[24px] md:text-[28px] font-bold text-charcoal m-0 leading-tight">作品</h3>
-              <p className="text-[15px] text-ink-secondary m-0">真实项目案例与创作</p>
-              <span className="flex-1" />
-              <IconTile>
-                <WorksIcon />
-              </IconTile>
-            </Link>
-          </div>
+          {/* 02 作品：右侧大卡 */}
+          <Link to="/works" className={`${cardCls} flex flex-col gap-4 lg:h-[420px]`}>
+            <div className="flex items-center justify-between">
+              <span className="text-[13px] font-medium text-ink-tertiary tracking-[0.14em]">02</span>
+              <ArrowIcon />
+            </div>
+            <h3 className="text-[28px] md:text-[32px] font-bold text-charcoal m-0 leading-tight">作品</h3>
+            <p className="text-base text-ink-secondary m-0 leading-relaxed">
+              真实项目案例与创作
+            </p>
+            <span className="flex-1" />
+            <IconTile large>
+              <WorksIcon />
+            </IconTile>
+          </Link>
         </div>
 
-        {/* 04 关于我：底部横条，敬请期待 */}
+        {/* 03 关于我：底部横条，敬请期待 */}
         <div className="mt-12 h-16 rounded-[16px] bg-cream border border-charcoal/40 px-6 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <span className="text-[13px] font-medium text-ink-tertiary tracking-[0.14em]">04</span>
+            <span className="text-[13px] font-medium text-ink-tertiary tracking-[0.14em]">03</span>
             <span className="text-[18px] font-semibold text-charcoal">关于我</span>
           </div>
           <span className="text-[12px] text-ink-secondary bg-cream border border-charcoal/20 rounded-full px-3 py-1.5">

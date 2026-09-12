@@ -20,10 +20,10 @@ export default function NotFound() {
           回到首页
         </Button>
         <Link
-          to="/ai-daily"
+          to="/works"
           className="text-sm text-charcoal no-underline hover:opacity-70 transition-opacity"
         >
-          看看最新日报
+          看看作品
         </Link>
       </div>
     </div>

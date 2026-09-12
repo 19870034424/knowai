@@ -3,6 +3,7 @@ import { useParams, Link } from "react-router-dom";
 import MarkdownProse from "../components/MarkdownProse";
 import { bookChapters } from "../data/content";
 import usePageTitle from "../hooks/usePageTitle";
+import { reloadOnStaleChunk } from "../utils/chunk";
 
 interface ChapterModule {
   title: string;
@@ -38,13 +39,17 @@ export default function BookChapter() {
     // 构建指南篇目：加载 raw markdown，标题取正文首个 H1
     const guideLoader = id ? guideModules[`../data/book/build-guide-${id}.md`] : undefined;
     if (guideLoader) {
-      guideLoader().then((raw) => {
-        if (!alive) return;
-        // 去掉文件开头的 BOM，否则首个 H1 无法用 ^# 匹配
-        const md = raw.replace(/^\uFEFF/, "");
-        setBody(md);
-        setGuideTitle(/^#\s+(.+)$/m.exec(md)?.[1]?.trim() ?? null);
-      });
+      reloadOnStaleChunk(guideLoader)()
+        .then((raw) => {
+          if (!alive) return;
+          // 去掉文件开头的 BOM，否则首个 H1 无法用 ^# 匹配
+          const md = raw.replace(/^\uFEFF/, "");
+          setBody(md);
+          setGuideTitle(/^#\s+(.+)$/m.exec(md)?.[1]?.trim() ?? null);
+        })
+        .catch(() => {
+          if (alive) setFailed(true);
+        });
       return () => {
         alive = false;
       };
@@ -56,9 +61,13 @@ export default function BookChapter() {
       setFailed(true);
       return;
     }
-    loader().then((m) => {
-      if (alive) setBody(m.default);
-    });
+    reloadOnStaleChunk(loader)()
+      .then((m) => {
+        if (alive) setBody(m.default);
+      })
+      .catch(() => {
+        if (alive) setFailed(true);
+      });
     return () => {
       alive = false;
     };
@@ -71,7 +80,7 @@ export default function BookChapter() {
   if (!meta || failed) {
     return (
       <div className="max-w-[720px] mx-auto px-6 pt-[120px] text-center">
-        <h1 className="text-2xl font-semibold text-charcoal mb-4">章节未找到</h1>
+        <h1 className="text-2xl font-semibold text-charcoal mb-4">章节加载失败或不存在</h1>
         <Link to="/docs" className="text-charcoal underline">
           返回文档列表
         </Link>

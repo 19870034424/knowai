@@ -1,7 +1,7 @@
 import type { Project, BookChapter } from "./types";
 
-export type { DailyEntry, Project } from "./types";
-export { CATEGORIES, siteConfig } from "./types";
+export type { Project } from "./types";
+export { siteConfig } from "./types";
 // 作品集（静态数据）
 export const projects: Project[] = [
   {
@@ -13,7 +13,7 @@ export const projects: Project[] = [
       "一个全自动的微博热搜监控与分析系统：常驻服务每 15 分钟自动爬取热搜榜单并自动重跑完整分析流水线——聚类、趋势预测、情感分析、词频词云、异常检测——结果经 FastAPI 输出、Vue 3 前端实时呈现，全程零人工干预。\n\n工程上采用「爬虫 → CSV 存储 → 分析流水线 → API → 前端」的一体化闭环：API 服务内置后台线程定时触发爬取与分析，data_service.py 统一定义所有数据口径。分析端用 scikit-learn 做 K-Means 生命周期聚类（轮廓系数自动寻优 K）、XGBoost 做上榜趋势预测、SnowNLP 做话题标题情感打分，并以统计法 + 孤立森林检测热度异常与爆款话题；智能问答基于当前热搜数据接入 Qwen 大模型。\n\n七个功能页面覆盖实时热搜、情感、词频、聚类、预测、异常与问答。项目也坦诚标注了边界：情感分析的对象是话题标题而非网友评论，预测指标在数据积累初期会偏高——把局限写清楚，也是这个系统的一部分。",
     category: "AI 工具",
     tags: ["Python", "FastAPI", "Vue 3", "XGBoost", "Qwen"],
-    image: "/covers/weibo-monitor.png",
+    image: "/covers/weibo-monitor.webp",
     introUrl: "/intro/weibo-monitor.html",
     links: { source: "https://github.com/19870034424/weibo-hotsearch-analysis" },
   },
@@ -38,72 +38,6 @@ export const projects: Project[] = [
     category: "AI 工具",
     tags: ["LangGraph", "Multi-Agent", "Text2SQL", "FastAPI"],
     image: "/covers/industry-assistant.svg",
-  },
-  {
-    id: "p7",
-    title: "update-daily · AI 日报生产线",
-    description:
-      "把「更新日报」封装成一个 Claude Code Skill：一句话自动搜索真实新闻、核对信源、生成条目文件。",
-    longDescription:
-      "KnowAI 的 AI 日报背后，是一条完整的自动化内容生产线。整套更新流程被封装成一个 Claude Code Skill：只要说一句「更新日报到 X 月 X 日」，它就会自动搜索最近的真实 AI 行业新闻，逐条核对发生日期、事实要点与来源链接，再按统一的 DailyEntry 结构生成条目文件，放入 src/data/ai-daily/ 目录——无需改动任何其他代码，构建时自动收录上线。\n\n生产线上还有两个配套部件：scripts/new-daily.ts 脚手架负责生成当天的空模板，TypeScript 类型约束保证每个字段不缺席。每天的热点条目附带编辑点评，每条新闻保留 2~4 个真实信源，没有可靠来源的素材一律不写。\n\n这套系统的价值不在技术多复杂，而在于它把「日更」从一件靠意志力的事，变成了一条可校验、可复现的流水线——这也是本站日报能长期稳定更新的原因。",
-    category: "AI 工具",
-    tags: ["Claude Code", "Skill", "内容工程", "自动化"],
-    image: "/covers/daily-pipeline.svg",
-    links: { demo: "/ai-daily" },
-  },
-  {
-    id: "p1",
-    title: "AI Code Assistant",
-    description: "基于 LLM 的智能代码助手，支持多语言代码生成和重构。",
-    longDescription: "这是一个基于大语言模型的代码助手工具，支持 Python、TypeScript、Go 等多种语言的代码生成、解释和重构。项目从零开始构建了完整的 prompt 工程管线、上下文管理策略和代码质量验证流程。主要技术挑战在于如何在有限的 token 预算内管理大型代码库的上下文，以及如何确保生成代码的安全性。",
-    category: "AI 工具",
-    tags: ["LLM", "TypeScript", "VS Code"],
-    image: "",
-  },
-  {
-    id: "p2",
-    title: "Design System Kit",
-    description: "一套面向 React 项目的设计系统组件库。",
-    longDescription: "从设计 tokens 到完整组件库的一站式解决方案，包含色彩系统、字体排版、间距体系和 20+ 常用 UI 组件。支持主题定制和暗色模式。",
-    category: "Web 应用",
-    tags: ["React", "TypeScript", "CSS"],
-    image: "",
-  },
-  {
-    id: "p3",
-    title: "DevTools Hub",
-    description: "开发者常用工具集，含 JSON 格式化、Base64 编解码等。",
-    longDescription: "一套离线的开发者工具集合，所有数据处理均在本地完成，无需服务器。包含 JSON 编辑器、正则测试器、JWT 解码器、颜色转换器等。",
-    category: "Web 应用",
-    tags: ["React", "PWA"],
-    image: "",
-  },
-  {
-    id: "p4",
-    title: "Blog Engine",
-    description: "轻量级 Markdown 博客引擎，支持静态生成。",
-    longDescription: "一个极简的博客引擎，将 Markdown 文件转换为静态 HTML 页面。支持分类、标签、搜索和 RSS 订阅生成。",
-    category: "开源",
-    tags: ["Node.js", "Markdown"],
-    image: "",
-  },
-  {
-    id: "p5",
-    title: "Dashboard UI",
-    description: "数据可视化仪表盘界面设计。",
-    longDescription: "一套数据仪表盘的 UI 设计稿和实现，包含图表组件、数据表格、筛选面板等模块。专注于信息层级和操作效率。",
-    category: "设计",
-    tags: ["Figma", "UI/UX"],
-    image: "",
-  },
-  {
-    id: "p6",
-    title: "CLI Toolkit",
-    description: "命令行工具集，提升日常开发效率。",
-    longDescription: "一组实用的命令行工具，包括项目脚手架、Git 工作流辅助和自动化脚本。支持插件扩展。",
-    category: "开源",
-    tags: ["Node.js", "CLI"],
-    image: "",
   },
 ];
 
@@ -210,23 +144,3 @@ export const bookChapters: BookChapter[] = [
       "多 Agent 何时优于单 Agent？本章给出协作拓扑的分类框架、失败模式与 Agent 社会的思考。收尾之章，适合带着自己的业务问题来读：先判断要不要拆，再决定怎么拆。",
   },
 ];
-
-// AI 日报：通过 import.meta.glob 自动加载 src/data/ai-daily/ 目录下的所有 .ts 文件
-// 新增日报只需在该目录下创建一个 .ts 文件，构建时自动收录。
-// 注意：非 eager 模式——每个日报是独立 chunk，正文只在列表/详情页按需下载，不进主包
-const dailyModules = import.meta.glob<{ default: import("./types").DailyEntry }>(
-  "./ai-daily/*.ts"
-);
-
-/** 加载全部日报（日期倒序，同日期按 hotScore 倒序）。列表页搜索、详情页上下篇共用 */
-export async function loadDailyEntries(): Promise<import("./types").DailyEntry[]> {
-  const mods = await Promise.all(Object.values(dailyModules).map((m) => m()));
-  return mods
-    .map((m) => m.default)
-    .sort((a, b) => {
-      // 先按日期倒序，同日期按 hotScore 倒序（热点在前）
-      const dateCmp = b.date.localeCompare(a.date);
-      if (dateCmp !== 0) return dateCmp;
-      return (b.hotScore ?? 0) - (a.hotScore ?? 0);
-    });
-}

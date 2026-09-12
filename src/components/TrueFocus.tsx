@@ -1,10 +1,10 @@
 import type { CSSProperties } from "react";
 import { useEffect, useRef, useState } from "react";
-import { motion } from "motion/react";
 import "./TrueFocus.css";
 
-// 移植自 React Bits 的 TrueFocus 组件（reactbits.dev），JavaScript + CSS 变体。
-// 依赖 motion；句子按 separator 分词后逐个聚焦：非活跃词模糊，活跃词带四角聚焦框。
+// 移植自 React Bits 的 TrueFocus 组件（reactbits.dev）的纯 CSS 变体：
+// 句子按 separator 分词后逐个聚焦：非活跃词模糊，活跃词带四角聚焦框。
+// 无动画库依赖；聚焦框用 CSS transition 驱动，尊重 prefers-reduced-motion。
 export interface TrueFocusProps {
   sentence?: string;
   separator?: string;
@@ -34,9 +34,18 @@ const TrueFocus = ({
   const containerRef = useRef<HTMLDivElement | null>(null);
   const wordRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const [focusRect, setFocusRect] = useState({ x: 0, y: 0, width: 0, height: 0 });
+  const [reduced, setReduced] = useState(false);
 
   useEffect(() => {
-    if (!manualMode) {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const apply = () => setReduced(mq.matches);
+    apply();
+    mq.addEventListener("change", apply);
+    return () => mq.removeEventListener("change", apply);
+  }, []);
+
+  useEffect(() => {
+    if (!manualMode && !reduced) {
       const interval = setInterval(
         () => {
           setCurrentIndex((prev) => (prev + 1) % words.length);
@@ -46,7 +55,7 @@ const TrueFocus = ({
 
       return () => clearInterval(interval);
     }
-  }, [manualMode, animationDuration, pauseBetweenAnimations, words.length]);
+  }, [manualMode, animationDuration, pauseBetweenAnimations, words.length, reduced]);
 
   useEffect(() => {
     if (currentIndex === null || currentIndex === -1) return;
@@ -77,6 +86,10 @@ const TrueFocus = ({
     }
   };
 
+  const frameTransition = reduced
+    ? "none"
+    : `transform ${animationDuration}s ease, width ${animationDuration}s ease, height ${animationDuration}s ease`;
+
   return (
     <div className={`focus-container ${className}`.trim()} ref={containerRef}>
       {words.map((word, index) => {
@@ -89,7 +102,7 @@ const TrueFocus = ({
             }}
             className={`focus-word ${manualMode ? "manual" : ""} ${isActive && !manualMode ? "active" : ""}`.trim()}
             style={{
-              filter: isActive ? "blur(0px)" : `blur(${blurAmount}px)`,
+              filter: isActive || reduced ? "blur(0px)" : `blur(${blurAmount}px)`,
               "--border-color": borderColor,
               "--glow-color": glowColor,
               transition: `filter ${animationDuration}s ease`,
@@ -102,19 +115,14 @@ const TrueFocus = ({
         );
       })}
 
-      <motion.div
+      <div
         className="focus-frame"
-        animate={{
-          x: focusRect.x,
-          y: focusRect.y,
+        style={{
+          transform: `translate(${focusRect.x}px, ${focusRect.y}px)`,
           width: focusRect.width,
           height: focusRect.height,
           opacity: currentIndex >= 0 ? 1 : 0,
-        }}
-        transition={{
-          duration: animationDuration,
-        }}
-        style={{
+          transition: frameTransition,
           "--border-color": borderColor,
           "--glow-color": glowColor,
         } as CSSProperties}
@@ -123,7 +131,7 @@ const TrueFocus = ({
         <span className="corner top-right"></span>
         <span className="corner bottom-left"></span>
         <span className="corner bottom-right"></span>
-      </motion.div>
+      </div>
     </div>
   );
 };

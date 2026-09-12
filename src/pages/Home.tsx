@@ -13,7 +13,7 @@ import usePageTitle from "../hooks/usePageTitle";
 const heroWallTiles: DriftWallItem[] = [
   { image: "/covers/docmind.svg", title: "DocMind · AI 文档阅读助手" },
   { image: "/covers/industry-assistant.svg", title: "行业信息助手 · 深度研究 Agent" },
-  { image: "/covers/daily-pipeline.svg", title: "update-daily · AI 日报生产线" },
+  { image: "/covers/weibo-monitor.webp", title: "微博热搜实时监控系统" },
 ];
 const heroWallItems = Array.from({ length: 15 }, (_, i) => heroWallTiles[i % heroWallTiles.length]);
 

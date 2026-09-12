@@ -6,7 +6,8 @@ import { projects } from "../data/content";
 import usePageTitle from "../hooks/usePageTitle";
 import type { Project } from "../data/types";
 
-const categories = ["全部", "Web 应用", "AI 工具", "开源", "设计"];
+// 分类直接从作品数据派生，新增分类自动出现在筛选器里
+const categories = ["全部", ...Array.from(new Set(projects.map((p) => p.category)))];
 
 // 分类徽标：统一暖灰底（中性色，不引入彩色点缀）
 const BADGE_CLS = "bg-[#e5e2d9] text-charcoal";

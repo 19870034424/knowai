@@ -5,7 +5,6 @@ import { GitHubIcon, MailIcon } from "./Icons";
 const links = [
   { to: "/", label: "首页" },
   { to: "/docs", label: "文档" },
-  { to: "/ai-daily", label: "AI日报" },
   { to: "/works", label: "作品" },
 ];
 
