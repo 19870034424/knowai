@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Button from "../components/Button";
 import SplitTextTitle from "../components/SplitTextTitle";
@@ -6,16 +7,26 @@ import CountUp from "../components/CountUp";
 import Reveal from "../components/Reveal";
 import SpotlightCard from "../components/SpotlightCard";
 import CoverCard from "../components/CoverCard";
+import ArticleModal from "../components/ArticleModal";
 import { guideParts, guideArticles } from "../data/content";
 import usePageTitle from "../hooks/usePageTitle";
 import type { GuideArticle } from "../data/types";
 
 const publishedCount = guideArticles.filter((a) => a.published).length;
 
-/** 单篇卡片：已上线可点（spotlight + hover 上浮），未上线降低存在感 */
-function ArticleCard({ article, delay }: { article: GuideArticle; delay: number }) {
-  const navigate = useNavigate();
-  const open = () => navigate(`/docs/${article.num}`);
+/** 单篇卡片：点击打开双栏资料弹窗（spotlight + hover 上浮；未上线篇降低存在感） */
+function ArticleCard({
+  article,
+  partTitle,
+  delay,
+  onOpen,
+}: {
+  article: GuideArticle;
+  partTitle: string;
+  delay: number;
+  onOpen: (article: GuideArticle, partTitle: string) => void;
+}) {
+  const open = () => onOpen(article, partTitle);
 
   const inner = (
     <>
@@ -83,6 +94,8 @@ function ArticleCard({ article, delay }: { article: GuideArticle; delay: number 
 export default function Docs() {
   usePageTitle("AI Agent 构建指南");
   const navigate = useNavigate();
+  const [selected, setSelected] = useState<{ article: GuideArticle; partTitle: string } | null>(null);
+  const openModal = (article: GuideArticle, partTitle: string) => setSelected({ article, partTitle });
 
   return (
     <div>
@@ -181,7 +194,13 @@ export default function Docs() {
             </Reveal>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
               {part.articles.map((article, i) => (
-                <ArticleCard key={article.num} article={article} delay={(i % 3) * 60} />
+                <ArticleCard
+                  key={article.num}
+                  article={article}
+                  partTitle={part.title}
+                  delay={(i % 3) * 60}
+                  onOpen={openModal}
+                />
               ))}
             </div>
           </div>
@@ -214,6 +233,14 @@ export default function Docs() {
           </Reveal>
         </div>
       </section>
+
+      {selected && (
+        <ArticleModal
+          article={selected.article}
+          partTitle={selected.partTitle}
+          onClose={() => setSelected(null)}
+        />
+      )}
     </div>
   );
 }

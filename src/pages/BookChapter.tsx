@@ -125,16 +125,19 @@ export default function BookChapter() {
           <span className="text-[13px] text-muted">
             AI Agent 构建指南 &middot; {meta.cn}
           </span>
-          {meta.ppt && (
-            <a
-              href={meta.ppt}
-              target="_blank"
-              rel="noreferrer noopener"
-              className="text-[11px] text-charcoal border border-border-light rounded-full px-2.5 py-1 no-underline hover:border-charcoal/40 transition-colors"
-            >
-              配套讲义 &nearr;
-            </a>
-          )}
+          {(() => {
+            const ppt = meta.resources?.find((r) => r.kind === "ppt");
+            return ppt ? (
+              <a
+                href={ppt.url}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="text-[11px] text-charcoal border border-border-light rounded-full px-2.5 py-1 no-underline hover:border-charcoal/40 transition-colors"
+              >
+                配套讲义 &nearr;
+              </a>
+            ) : null;
+          })()}
         </div>
 
         {body ? (

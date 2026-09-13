@@ -1,4 +1,4 @@
-import type { Project, GuidePart, GuideArticle } from "./types";
+import type { Project, GuidePart, GuideArticle, GuideResource } from "./types";
 
 export type { Project } from "./types";
 export { siteConfig } from "./types";
@@ -43,12 +43,12 @@ export const projects: Project[] = [
 
 // 《AI Agent 构建指南》系列目录（11 部分 × 36 篇，与飞书系列文档一致）。
 // 正文文件为 src/data/book/build-guide-NN.md：放入文件即自动「已上线」，无需改代码。
-const rawParts: { num: string; title: string; articles: { num: string; cn: string; title: string; ppt?: string }[] }[] = [
+const rawParts: { num: string; title: string; articles: { num: string; cn: string; title: string; summary?: string; resources?: GuideResource[] }[] }[] = [
   {
     num: "01",
     title: "开篇 · 公式与 Harness",
     articles: [
-      { num: "01", cn: "篇一", title: "拆解 Agent 的核心公式：大脑、眼睛与手脚", ppt: "/build-guide/01/index.html" },
+      { num: "01", cn: "篇一", title: "拆解 Agent 的核心公式：大脑、眼睛与手脚", summary: "Agent = LLM + 上下文 + 工具：三大组件如何拼成一个最小可用的 Agent，以及让它们可靠运转起来的 Harness 工程。", resources: [{ kind: "ppt", label: "PPT 演示稿", desc: "图文演示 · 新窗口打开", url: "/build-guide/01/index.html", external: true }] },
       { num: "02", cn: "篇二", title: "Harness 工程——让 Agent 可靠地跑起来" },
     ],
   },
