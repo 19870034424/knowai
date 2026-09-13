@@ -14,7 +14,8 @@
   /* 首屏以下区段 token：卡片暖白 offwhite + 细边框，文字暖灰 */
   --color-ink-secondary: #666666;
   --color-ink-tertiary: #999999;
-  --font-family-sans: "Camera Plain Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-family-sans: "Noto Sans SC Variable", "Noto Sans SC", "Source Han Sans SC",
+    ui-sans-serif, system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
   --radius-card: 12px;
   --radius-container: 16px;
   --radius-btn: 6px;

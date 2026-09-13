@@ -18,6 +18,7 @@ npm run dev
 - Tailwind CSS 4，自定义主题 tokens 在 `src/index.css` 的 `@theme` 块中
 - React Router 7，路由定义在 `src/App.tsx`；Docs / BookChapter 两个路由懒加载拆包（gsap、react-markdown 不进主包）
 - gsap（React Bits CardSwap 卡堆动画）；TrueFocus 为纯 CSS 变体实现，无动画库依赖
+- 字体：思源黑体可变字重（`@fontsource-variable/noto-sans-sc`，OPL 可商用），在 `main.tsx` 引入、`index.css` 的 `--font-family-sans` 应用；按 unicode-range 切成 101 个分片自托管，访客只下载页面字符命中的分片
 - 元数据集中在 `src/data/content.ts`（projects + bookChapters）；书稿正文在 `src/data/book/` 懒加载
 - 稳定性：顶层 `ErrorBoundary` 兜住渲染异常；`src/utils/chunk.ts` 让部署后旧页面的失效 chunk 自动整页刷新一次自愈
 
