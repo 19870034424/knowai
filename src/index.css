@@ -31,6 +31,13 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* 站内锚点跳转平滑滚动（系统开启减少动态时不平滑） */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 .btn-inset {
   box-shadow: rgba(0,0,0,0) 0px 0px 0px 0px,
               rgba(0,0,0,0) 0px 0px 0px 0px,
