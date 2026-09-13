@@ -1,0 +1,221 @@
+/* CSS 3D 立体书：正面封面 + 书脊 + 书页侧缘 + 内页目录，悬停翻开封面 */
+.book-scene {
+  position: relative;
+  perspective: 1500px;
+  cursor: pointer;
+  width: 270px;
+  height: 372px;
+  flex-shrink: 0;
+}
+
+.book {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateY(-18deg) rotateX(4deg);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  outline: none;
+}
+
+/* 封底 */
+.book__back {
+  position: absolute;
+  inset: 0;
+  background: #141414;
+  border-radius: 4px 10px 10px 4px;
+  transform: translateZ(-19px);
+}
+
+/* 书脊（左侧厚度） */
+.book__spine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 38px;
+  background: linear-gradient(90deg, #0e0e0e, #232323 45%, #1a1a1a);
+  transform: translateZ(-19px) rotateY(90deg);
+  transform-origin: left;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.book__spine-text {
+  writing-mode: vertical-rl;
+  font-size: 11px;
+  letter-spacing: 0.32em;
+  color: rgba(247, 244, 237, 0.75);
+  white-space: nowrap;
+}
+
+/* 书页侧缘（右侧纸张纹理） */
+.book__edge {
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  right: 0;
+  width: 38px;
+  background: repeating-linear-gradient(90deg, #fcfbf8 0 2px, #e8e5dd 2px 3px);
+  transform: translateZ(19px) rotateY(90deg);
+  transform-origin: right;
+}
+
+/* 内页：翻开封面后露出的目录页 */
+.book__page {
+  position: absolute;
+  inset: 5px 7px 5px 5px;
+  background: #fcfbf8;
+  border-radius: 2px 6px 6px 2px;
+  transform: translateZ(1px);
+  padding: 22px 18px 16px 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.book__page-title {
+  font-size: 12px;
+  letter-spacing: 0.42em;
+  color: #5f5f5d;
+  margin: 0 0 4px;
+}
+
+.book__page-rule {
+  height: 1px;
+  background: #eceae4;
+  margin: 10px 0 12px;
+}
+
+.book__page-item {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 4.5px 0;
+  font-size: 10.5px;
+  line-height: 1.5;
+  color: #3d3d3a;
+}
+
+.book__page-item-num {
+  color: #999999;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.book__page-item-page {
+  margin-left: auto;
+  color: #999999;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+/* 封面 */
+.book__cover {
+  position: absolute;
+  inset: 0;
+  background: #1c1c1c;
+  border-radius: 3px 9px 9px 3px;
+  transform: translateZ(19px);
+  transform-origin: left center;
+  transition: transform 1s cubic-bezier(0.3, 0.9, 0.3, 1);
+  backface-visibility: hidden;
+  color: #f7f4ed;
+  padding: 26px 22px 20px;
+  display: flex;
+  flex-direction: column;
+  z-index: 3;
+  box-shadow: inset 0 0 0 1px rgba(247, 244, 237, 0.14);
+}
+
+.book-scene:hover .book__cover,
+.book-scene:focus-visible .book__cover {
+  transform: translateZ(19px) rotateY(-155deg);
+}
+
+.book-scene:focus-visible {
+  outline: 2px solid rgba(28, 28, 28, 0.4);
+  outline-offset: 8px;
+  border-radius: 10px;
+}
+
+.book__cover-series {
+  font-size: 10px;
+  letter-spacing: 0.34em;
+  color: rgba(247, 244, 237, 0.55);
+  margin: 0 0 2px;
+}
+
+.book__cover-title {
+  margin: 18px 0 0;
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.28;
+  letter-spacing: 0.01em;
+}
+
+.book__cover-divider {
+  width: 34px;
+  height: 1px;
+  background: rgba(247, 244, 237, 0.4);
+  margin: 16px 0 12px;
+}
+
+.book__cover-sub {
+  font-size: 11.5px;
+  line-height: 1.7;
+  color: rgba(247, 244, 237, 0.72);
+  margin: 0;
+}
+
+.book__cover-meta {
+  margin-top: auto;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: rgba(247, 244, 237, 0.5);
+}
+
+.book__cover-open {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: rgba(247, 244, 237, 0.65);
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.book-scene:hover .book__cover-open {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* 地面落影（radial，不用 box-shadow） */
+.book__shadow {
+  position: absolute;
+  left: 50%;
+  bottom: -22px;
+  width: 240px;
+  height: 22px;
+  transform: translateX(-58%);
+  background: radial-gradient(ellipse at center, rgba(28, 28, 28, 0.16), transparent 68%);
+  pointer-events: none;
+}
+
+/* 减少动态：不翻开、不倾斜，静态 3/4 视角 */
+@media (prefers-reduced-motion: reduce) {
+  .book {
+    transform: rotateY(-26deg) rotateX(3deg);
+    transition: none;
+  }
+  .book__cover {
+    transition: none;
+  }
+  .book-scene:hover .book__cover {
+    transform: translateZ(19px) rotateY(-155deg);
+  }
+}
