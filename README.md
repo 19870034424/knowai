@@ -27,8 +27,8 @@ src/
 ├── pages/          # Home, Docs, BookChapter, Works, WorkDetail, NotFound
 ├── data/
 │   ├── types.ts    # 共享类型与常量
-│   ├── content.ts  # 静态数据（作品、章节元数据）
-│   └── book/       # 《深入理解 AI Agent》十章正文（懒加载，勿手改）
+│   ├── content.ts  # 静态数据（作品、指南目录）
+│   └── book/       # build-guide-NN.md 指南正文（懒加载）；chapter-*.ts 原书存档
 ├── utils/          # chunk 加载自愈（部署后旧页面自动刷新一次）
 ├── App.tsx         # 路由入口
 └── index.css       # Tailwind + Lovable 设计 tokens
@@ -40,7 +40,7 @@ scripts/
 ## 维护
 
 - 新增作品：在 `src/data/content.ts` 的 `projects` 数组加一条；封面放 `public/covers/`（建议 WebP）
-- 新增章节资料：往 `content.ts` 对应章节的 `resources` 数组加一条
+- 新增指南正文：往 `src/data/book/` 放 `build-guide-NN.md`（NN = 篇号），目录自动标记「已上线」
 - 路由/作品变更后：`npx tsx scripts/gen-sitemap.ts` 刷新 sitemap
 - 发布：push master 即自动部署（GitHub Actions：lint + build + rsync 到服务器）
 

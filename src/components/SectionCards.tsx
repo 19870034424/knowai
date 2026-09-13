@@ -79,7 +79,7 @@ export default function SectionCards() {
             </div>
             <h3 className="text-[28px] md:text-[32px] font-bold text-charcoal m-0 leading-tight">文档</h3>
             <p className="text-base text-ink-secondary m-0 leading-relaxed">
-              《深入理解 AI Agent》十章全文阅读
+              《AI Agent 构建指南》36 篇连载
             </p>
             <span className="flex-1" />
             <IconTile large>

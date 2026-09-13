@@ -1,65 +1,123 @@
-import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import ChapterModal from "../components/ChapterModal";
 import Button from "../components/Button";
 import SplitTextTitle from "../components/SplitTextTitle";
 import Magnet from "../components/Magnet";
 import CountUp from "../components/CountUp";
 import Reveal from "../components/Reveal";
-import Book3D from "../components/Book3D";
-import { bookChapters } from "../data/content";
+import SpotlightCard from "../components/SpotlightCard";
+import CoverCard from "../components/CoverCard";
+import { guideParts, guideArticles } from "../data/content";
 import usePageTitle from "../hooks/usePageTitle";
-import type { BookChapter } from "../data/types";
+import type { GuideArticle } from "../data/types";
 
-// 十章按主题分四部分（页面内维护的目录分组）
-const PARTS: { roman: string; label: string; nums: string[] }[] = [
-  { roman: "PART I", label: "认知与上下文", nums: ["01", "02"] },
-  { roman: "PART II", label: "记忆、工具与代码", nums: ["03", "04", "05"] },
-  { roman: "PART III", label: "评估、训练与进化", nums: ["06", "07", "08"] },
-  { roman: "PART IV", label: "多模态与协作前沿", nums: ["09", "10"] },
-];
+const publishedCount = guideArticles.filter((a) => a.published).length;
 
-const shortTitle = (t: string) => t.replace(/^第 \d+ 章\s*/, "");
+/** 单篇卡片：已上线可点（spotlight + hover 上浮），未上线降低存在感 */
+function ArticleCard({ article, delay }: { article: GuideArticle; delay: number }) {
+  const navigate = useNavigate();
+  const open = () => navigate(`/docs/${article.num}`);
+
+  const inner = (
+    <>
+      <div className="flex items-center justify-between mb-4">
+        <span
+          className={`text-[12px] tracking-[0.08em] tabular-nums ${
+            article.published ? "text-charcoal/55" : "text-muted/60"
+          }`}
+        >
+          {article.cn}
+        </span>
+        {article.published ? (
+          <span className="text-[10px] text-cream bg-charcoal rounded-full px-2 py-0.5 leading-[16px]">
+            已上线
+          </span>
+        ) : (
+          <span className="text-[10px] text-muted border border-border-light rounded-full px-2 py-0.5 leading-[16px]">
+            待上线
+          </span>
+        )}
+      </div>
+      <h3
+        className={`text-[15px] font-semibold leading-[1.5] m-0 transition-colors ${
+          article.published
+            ? "text-charcoal group-hover:text-charcoal/70"
+            : "text-muted"
+        }`}
+      >
+        {article.title}
+      </h3>
+      <span
+        className={`mt-auto pt-4 text-[12px] transition-all ${
+          article.published
+            ? "text-muted group-hover:text-charcoal"
+            : "text-muted/50"
+        }`}
+      >
+        {article.published ? "阅读全文 →" : "即将上线"}
+      </span>
+    </>
+  );
+
+  const base =
+    "group w-full h-full flex flex-col text-left rounded-[14px] p-5 transition-all duration-300";
+
+  return (
+    <Reveal delay={delay} className="h-full">
+      {article.published ? (
+        <SpotlightCard
+          as="button"
+          onClick={open}
+          className={`${base} bg-cream border border-charcoal/40 cursor-pointer hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2`}
+        >
+          {inner}
+        </SpotlightCard>
+      ) : (
+        <div className={`${base} bg-cream border border-border-light opacity-65 cursor-default`}>
+          {inner}
+        </div>
+      )}
+    </Reveal>
+  );
+}
 
 export default function Docs() {
-  usePageTitle("深入理解 AI Agent");
+  usePageTitle("AI Agent 构建指南");
   const navigate = useNavigate();
-  const [selected, setSelected] = useState<BookChapter | null>(null);
 
   return (
     <div>
-      {/* Hero：编辑排版，左文案右立体书，底部章节速览条 */}
+      {/* Hero：左文案右封面卡，底部部分速览条 */}
       <section className="border-b border-border-light overflow-x-clip bg-cream">
         <div className="max-w-[1040px] mx-auto px-6 pt-14 md:pt-16">
-          <div className="grid md:grid-cols-[minmax(0,1.25fr)_auto] gap-10 md:gap-14 items-center pb-10 md:pb-12">
+          <div className="grid md:grid-cols-[minmax(0,1.3fr)_auto] gap-10 md:gap-14 items-center pb-14 md:pb-16">
             {/* 左：文案 */}
             <div>
               <Reveal>
                 <div className="flex items-center justify-between mb-5 text-[11px] text-muted tracking-[0.18em]">
-                  <span>系列专著 · 站内全文可读</span>
-                  <span className="hidden sm:inline">10 CHAPTERS · 316 PAGES</span>
+                  <span>系列专栏 · 全链路</span>
+                  <span className="hidden sm:inline">36 ARTICLES · 11 PARTS</span>
                 </div>
               </Reveal>
               <SplitTextTitle
-                text="深入理解 AI Agent"
-                className="text-[clamp(42px,6.4vw,76px)] font-semibold text-charcoal leading-[1.06] tracking-[-0.025em] m-0 mb-4"
-                stagger={0.04}
+                text="AI Agent 构建指南"
+                className="text-[clamp(40px,6vw,72px)] font-semibold text-charcoal leading-[1.08] tracking-[-0.025em] m-0 mb-4"
+                stagger={0.035}
                 duration={0.85}
               />
               <Reveal delay={120}>
-                <p className="text-[15px] md:text-base text-muted leading-relaxed max-w-[500px] m-0 mb-7">
-                  一套系统讲透 AI Agent 的系列长文：从基础认知到工程实践，
-                  一次一章，构建对 Agent 的完整理解。
+                <p className="text-[15px] md:text-base text-muted leading-relaxed max-w-[520px] m-0 mb-7">
+                  从一条公式出发——Agent = LLM + 上下文 + 工具，用 36 篇完整走完从构建、评估、
+                  进化到实时交互与多 Agent 协作的整条旅程。
                 </p>
               </Reveal>
               <Reveal delay={200}>
                 <div className="flex flex-wrap gap-3 mb-7">
                   <Magnet>
-                    <Button onClick={() => setSelected(bookChapters[0])}>从第 1 章开始读</Button>
+                    <Button onClick={() => navigate("/docs/01")}>从篇一开始读</Button>
                   </Magnet>
                   <Magnet>
-                    <Button variant="ghost" href="#chapters">
-                      浏览目录
+                    <Button variant="ghost" href="#part-01">
+                      浏览全部篇目
                     </Button>
                   </Magnet>
                 </div>
@@ -67,113 +125,65 @@ export default function Docs() {
               <Reveal delay={280}>
                 <div className="flex items-center gap-2.5 text-[12px] text-muted flex-wrap">
                   <span className="text-[18px] font-semibold text-charcoal tabular-nums leading-none">
-                    <CountUp to={10} duration={1.2} />
+                    <CountUp to={guideArticles.length} duration={1.2} />
                   </span>
-                  <span>章</span>
+                  <span>篇</span>
                   <span aria-hidden="true">&middot;</span>
                   <span className="text-[18px] font-semibold text-charcoal tabular-nums leading-none">
-                    <CountUp to={316} duration={1.8} delay={0.15} />
+                    <CountUp to={guideParts.length} duration={1.4} delay={0.1} />
                   </span>
-                  <span>页全文</span>
+                  <span>个部分</span>
+                  <span aria-hidden="true">&middot;</span>
+                  <span>
+                    已上线{" "}
+                    <span className="text-charcoal font-semibold tabular-nums">{publishedCount}</span> 篇
+                  </span>
                   <span aria-hidden="true">&middot;</span>
                   <span>免费阅读</span>
-                  <span aria-hidden="true">&middot;</span>
-                  <span>含 PPT 讲义</span>
                 </div>
               </Reveal>
             </div>
 
-            {/* 右：CSS 3D 立体书（悬停翻开封面露出目录页） */}
+            {/* 右：封面卡（光标倾斜 + 光泽） */}
             <Reveal delay={150} className="hidden md:flex justify-center items-center">
-              <Book3D
-                title="深入理解 AI Agent"
-                subtitle="驾驭大模型，构建智能体：上下文、记忆、工具、评估与多智能体协作"
-                chapters={bookChapters}
-                onOpenFirstChapter={() => setSelected(bookChapters[0])}
-              />
+              <CoverCard articleCount={guideArticles.length} />
             </Reveal>
           </div>
 
-          {/* 章节速览条：紧贴 hero 底部的密集导航（右端渐隐提示可横滑） */}
+          {/* 部分速览条：锚点直达各部分（右端渐隐提示可横滑） */}
           <div className="flex scrollbar-none overflow-x-auto border-t border-border-light -mx-6 px-6 md:mx-0 md:px-0 [mask-image:linear-gradient(to_right,black_0%,black_94%,transparent_100%)]">
-            {bookChapters.map((ch) => (
-              <button
-                key={ch.num}
-                onClick={() => setSelected(ch)}
-                className="flex items-baseline gap-1.5 px-4 py-2.5 border-r border-border-light text-[12px] text-muted hover:text-charcoal hover:bg-charcoal-03 transition-colors cursor-pointer bg-transparent whitespace-nowrap flex-shrink-0 first:pl-1 md:first:pl-4"
+            {guideParts.map((part) => (
+              <a
+                key={part.num}
+                href={`#part-${part.num}`}
+                className="flex items-baseline gap-1.5 px-4 py-2.5 border-r border-border-light text-[12px] text-muted no-underline hover:text-charcoal hover:bg-charcoal-03 transition-colors whitespace-nowrap flex-shrink-0 first:pl-1 md:first:pl-4"
               >
-                <span className="tabular-nums text-charcoal/40">{ch.num}</span>
-                {shortTitle(ch.title)}
-              </button>
+                <span className="tabular-nums text-charcoal/40">{part.num}</span>
+                {part.title}
+              </a>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 目录：分组 + 行式列表（密集编辑风） */}
-      <section id="chapters" className="max-w-[1040px] mx-auto px-6 py-12 md:py-14">
-        <Reveal>
-          <div className="flex items-baseline justify-between mb-8">
-            <h2 className="text-[24px] md:text-[26px] font-semibold text-charcoal tracking-[-0.02em] m-0">
-              目录
-            </h2>
-            <span className="text-[11px] text-muted tracking-[0.18em]">CONTENTS · 点击章节查看资料</span>
-          </div>
-        </Reveal>
-
-        {PARTS.map((part) => (
-          <div key={part.roman} className="mb-7 last:mb-0">
+      {/* 目录：11 个部分 × 篇目卡片网格 */}
+      <section className="max-w-[1040px] mx-auto px-6 py-12 md:py-14">
+        {guideParts.map((part) => (
+          <div key={part.num} id={`part-${part.num}`} className="mb-12 last:mb-0 scroll-mt-20">
             <Reveal>
-              <div className="flex items-center gap-3 mb-1">
+              <div className="flex items-center gap-3 mb-5">
                 <span className="text-[11px] tracking-[0.2em] text-muted whitespace-nowrap">
-                  {part.roman} · {part.label}
+                  PART {part.num} · {part.title}
                 </span>
                 <span className="h-px flex-1 bg-border-light" aria-hidden="true" />
+                <span className="text-[11px] text-muted tabular-nums">{part.articles.length} 篇</span>
               </div>
             </Reveal>
-            {part.nums.map((num, i) => {
-              const ch = bookChapters.find((c) => c.num === num)!;
-              return (
-                <Reveal key={ch.num} delay={i * 45}>
-                  <button
-                    onClick={() => setSelected(ch)}
-                    className="group grid grid-cols-[44px_minmax(0,1fr)_auto] md:grid-cols-[56px_minmax(0,1.05fr)_minmax(0,1fr)_auto] items-center gap-x-4 md:gap-x-6 w-full text-left py-3.5 px-2 -mx-2 rounded-[8px] border-b border-border-light cursor-pointer bg-transparent hover:bg-charcoal-03 transition-colors"
-                  >
-                    <span className="text-[20px] font-semibold text-charcoal/15 tabular-nums leading-none group-hover:text-charcoal/45 transition-colors">
-                      {ch.num}
-                    </span>
-                    <span className="min-w-0">
-                      <span className="block text-[15px] font-semibold text-charcoal leading-snug group-hover:text-charcoal/75 transition-colors">
-                        {shortTitle(ch.title)}
-                      </span>
-                      <span className="block text-[12px] text-muted leading-relaxed truncate md:hidden">
-                        {ch.summary}
-                      </span>
-                    </span>
-                    <span className="hidden md:block text-[12.5px] text-muted leading-relaxed truncate pr-4">
-                      {ch.summary}
-                    </span>
-                    <span className="flex items-center gap-3 text-[11px] text-muted tabular-nums whitespace-nowrap">
-                      p.{ch.page}
-                      <svg
-                        width="14"
-                        height="14"
-                        viewBox="0 0 16 16"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        className="text-muted opacity-0 -translate-x-1 transition-all group-hover:opacity-100 group-hover:translate-x-0 group-hover:text-charcoal"
-                        aria-hidden="true"
-                      >
-                        <path d="M3 8h10M9 4l4 4-4 4" />
-                      </svg>
-                    </span>
-                  </button>
-                </Reveal>
-              );
-            })}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+              {part.articles.map((article, i) => (
+                <ArticleCard key={article.num} article={article} delay={(i % 3) * 60} />
+              ))}
+            </div>
           </div>
         ))}
       </section>
@@ -184,7 +194,7 @@ export default function Docs() {
           <div>
             <p className="text-[10px] tracking-[0.28em] text-cream/45 m-0 mb-2.5">START READING</p>
             <h2 className="text-[24px] md:text-[30px] font-semibold text-cream tracking-[-0.01em] m-0">
-              从第 1 章开始，一次一章
+              从篇一开始，一次一篇
             </h2>
             <p className="text-[13px] text-cream/55 m-0 mt-2">站内全文免费阅读，无需注册</p>
           </div>
@@ -198,14 +208,12 @@ export default function Docs() {
                     "rgba(0,0,0,0) 0px 0px 0px 0px, rgba(0,0,0,0) 0px 0px 0px 0px, rgba(255,255,255,0.2) 0px 0.5px 0px 0px inset, rgba(0,0,0,0.2) 0px 0px 0px 0.5px inset, rgba(0,0,0,0.05) 0px 1px 2px 0px",
                 }}
               >
-                阅读第 1 章 &rarr;
+                阅读篇一 &rarr;
               </button>
             </Magnet>
           </Reveal>
         </div>
       </section>
-
-      {selected && <ChapterModal chapter={selected} onClose={() => setSelected(null)} />}
     </div>
   );
 }

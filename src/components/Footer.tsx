@@ -17,8 +17,8 @@ const columns: FooterColumn[] = [
   {
     title: "文档",
     links: [
-      { label: "深入理解 AI Agent", to: "/docs" },
-      { label: "AI Agent 入门", to: "/docs/01" },
+      { label: "AI Agent 构建指南", to: "/docs" },
+      { label: "篇一 · 核心公式", to: "/docs/01" },
     ],
   },
   {

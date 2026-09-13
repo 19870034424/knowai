@@ -1,19 +1,11 @@
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import MarkdownProse from "../components/MarkdownProse";
-import { bookChapters } from "../data/content";
+import { guideArticles } from "../data/content";
 import usePageTitle from "../hooks/usePageTitle";
 import { reloadOnStaleChunk } from "../utils/chunk";
 
-interface ChapterModule {
-  title: string;
-  pageNum: number;
-  default: string;
-}
-
-const modules = import.meta.glob<ChapterModule>("../data/book/chapter-*.ts");
-
-// 《AI Agent 构建指南》系列正文：build-guide-NN.md 按需懒加载（raw 字符串）
+// 《AI Agent 构建指南》正文：build-guide-NN.md 按需懒加载（raw 字符串）
 const guideModules = import.meta.glob<string>("../data/book/build-guide-*.md", {
   query: "?raw",
   import: "default",
@@ -21,10 +13,10 @@ const guideModules = import.meta.glob<string>("../data/book/build-guide-*.md", {
 
 export default function BookChapter() {
   const { id } = useParams();
-  const meta = bookChapters.find((c) => c.num === id);
-  const idx = bookChapters.findIndex((c) => c.num === id);
-  const prev = idx > 0 ? bookChapters[idx - 1] : null;
-  const next = idx < bookChapters.length - 1 ? bookChapters[idx + 1] : null;
+  const meta = guideArticles.find((a) => a.num === id);
+  const idx = guideArticles.findIndex((a) => a.num === id);
+  const prev = idx > 0 ? guideArticles[idx - 1] : null;
+  const next = idx >= 0 && idx < guideArticles.length - 1 ? guideArticles[idx + 1] : null;
 
   const [body, setBody] = useState<string | null>(null);
   const [guideTitle, setGuideTitle] = useState<string | null>(null);
@@ -36,7 +28,6 @@ export default function BookChapter() {
     setGuideTitle(null);
     setFailed(false);
 
-    // 构建指南篇目：加载 raw markdown，标题取正文首个 H1
     const guideLoader = id ? guideModules[`../data/book/build-guide-${id}.md`] : undefined;
     if (guideLoader) {
       reloadOnStaleChunk(guideLoader)()
@@ -50,24 +41,7 @@ export default function BookChapter() {
         .catch(() => {
           if (alive) setFailed(true);
         });
-      return () => {
-        alive = false;
-      };
     }
-
-    // 原书章节
-    const loader = id ? modules[`../data/book/chapter-${id}.ts`] : undefined;
-    if (!loader) {
-      setFailed(true);
-      return;
-    }
-    reloadOnStaleChunk(loader)()
-      .then((m) => {
-        if (alive) setBody(m.default);
-      })
-      .catch(() => {
-        if (alive) setFailed(true);
-      });
     return () => {
       alive = false;
     };
@@ -77,12 +51,13 @@ export default function BookChapter() {
   const pageTitle = isGuide ? guideTitle : meta?.title;
   usePageTitle(pageTitle ?? undefined);
 
-  if (!meta || failed) {
+  // 目录里没有这一篇
+  if (!meta) {
     return (
       <div className="max-w-[720px] mx-auto px-6 pt-[120px] text-center">
-        <h1 className="text-2xl font-semibold text-charcoal mb-4">章节加载失败或不存在</h1>
+        <h1 className="text-2xl font-semibold text-charcoal mb-4">篇目未找到</h1>
         <Link to="/docs" className="text-charcoal underline">
-          返回文档列表
+          返回构建指南
         </Link>
       </div>
     );
@@ -96,86 +71,110 @@ export default function BookChapter() {
       <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5">
         <path d="M10 12L6 8l4-4" />
       </svg>
-      返回文档列表
+      返回目录
     </Link>
   );
 
-  const prevNext = (
-    <div className="mt-12 pt-6 border-t border-border-light">
-      <div className="flex items-end">
-        <div className="flex-1 text-left">
-          {prev ? (
-            <Link
-              to={`/docs/${prev.num}`}
-              className="text-sm text-muted no-underline hover:opacity-70 transition-opacity"
-            >
-              &larr; {prev.title}
-            </Link>
-          ) : null}
-        </div>
-        <Link
-          to="/docs"
-          className="text-[12px] text-muted border border-border-light rounded-full px-3 py-1 no-underline hover:border-charcoal/40 hover:text-charcoal transition-colors"
-        >
-          返回列表
-        </Link>
-        <div className="flex-1 text-right">
-          {next ? (
-            <Link
-              to={`/docs/${next.num}`}
-              className="text-sm text-muted no-underline hover:opacity-70 transition-opacity"
-            >
-              {next.title} &rarr;
-            </Link>
-          ) : null}
+  // 正文文件还没上线
+  if (!body && !failed && !guideModules[`../data/book/build-guide-${id}.md`]) {
+    return (
+      <div className="max-w-[720px] mx-auto px-6 pt-20 pb-20">
+        {backLink}
+        <div className="mt-10 text-center py-16">
+          <div className="flex items-center justify-center gap-3 mb-6">
+            <span className="text-[13px] text-muted">{meta.cn}</span>
+            <span className="text-[11px] text-muted px-2 py-0.5 border border-border-light rounded-full">
+              即将上线
+            </span>
+          </div>
+          <h1 className="text-[28px] font-semibold text-charcoal leading-[1.35] tracking-[-0.015em] mt-0 mb-4">
+            {meta.title}
+          </h1>
+          <p className="text-sm text-muted mb-8">这一篇正在路上，先读读其他篇目。</p>
+          <Link
+            to="/docs"
+            className="inline-flex items-center px-4 py-2 text-base rounded-[6px] no-underline bg-charcoal text-offwhite btn-inset"
+          >
+            浏览全部篇目
+          </Link>
         </div>
       </div>
-    </div>
-  );
+    );
+  }
+
+  // 加载失败（网络/部署失效且刷新未解决）
+  if (failed && !body) {
+    return (
+      <div className="max-w-[720px] mx-auto px-6 pt-[120px] text-center">
+        <h1 className="text-2xl font-semibold text-charcoal mb-4">正文加载失败</h1>
+        <p className="text-sm text-muted mb-6">刷新一下通常就能解决。</p>
+        <Link to="/docs" className="text-charcoal underline">
+          返回构建指南
+        </Link>
+      </div>
+    );
+  }
 
   return (
     <div className="max-w-[720px] mx-auto px-6 pt-20 pb-20">
       {backLink}
 
-      {isGuide ? (
-        // 构建指南篇目：自带 H1 标题，只补一行系列标识，说明与原书章节的对应关系
-        <div className="mt-8">
-          <div className="flex items-center gap-3 mb-6">
-            <span className="text-[13px] text-muted">AI Agent 构建指南</span>
-            <span className="text-[11px] text-muted px-2 py-0.5 border border-border-light rounded-full">
-              第 {parseInt(meta.num, 10)} 篇
-            </span>
-            <span className="text-[13px] text-muted">对应原书第 {parseInt(meta.num, 10)} 章</span>
-          </div>
-          {body ? (
-            <MarkdownProse body={body} />
-          ) : (
-            <p className="text-sm text-muted py-16 text-center">章节加载中…</p>
+      <div className="mt-8">
+        {/* 元信息行 */}
+        <div className="flex items-center gap-3 mb-4 flex-wrap">
+          <span className="text-[13px] text-muted">
+            AI Agent 构建指南 &middot; {meta.cn}
+          </span>
+          {meta.ppt && (
+            <a
+              href={meta.ppt}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="text-[11px] text-charcoal border border-border-light rounded-full px-2.5 py-1 no-underline hover:border-charcoal/40 transition-colors"
+            >
+              配套讲义 &nearr;
+            </a>
           )}
         </div>
-      ) : (
-        <>
-          <div className="mt-8">
-            <div className="flex items-center gap-3 mb-4">
-              <span className="text-[13px] text-muted tabular-nums">
-                第 {parseInt(meta.num, 10)} 章 &middot; 原书 p.{meta.page}
-              </span>
-            </div>
-            <h1 className="text-[36px] font-semibold text-charcoal leading-[1.2] tracking-[-0.02em] mt-0 mb-4">
-              {meta.title}
-            </h1>
-            <p className="text-lg text-muted leading-relaxed mb-10">{meta.summary}</p>
+
+        {body ? (
+          <MarkdownProse body={body} />
+        ) : (
+          <p className="text-sm text-muted py-16 text-center">正文加载中…</p>
+        )}
+      </div>
+
+      {/* 上下篇导航 */}
+      <div className="mt-12 pt-6 border-t border-border-light">
+        <div className="flex items-end">
+          <div className="flex-1 text-left min-w-0">
+            {prev && (
+              <Link
+                to={`/docs/${prev.num}`}
+                className="text-sm text-muted no-underline hover:opacity-70 transition-opacity block truncate"
+              >
+                &larr; {prev.cn} · {prev.title}
+              </Link>
+            )}
           </div>
-
-          {body ? (
-            <MarkdownProse body={body} />
-          ) : (
-            <p className="text-sm text-muted py-16 text-center">章节加载中…</p>
-          )}
-        </>
-      )}
-
-      {prevNext}
+          <Link
+            to="/docs"
+            className="text-[12px] text-muted border border-border-light rounded-full px-3 py-1 no-underline hover:border-charcoal/40 hover:text-charcoal transition-colors flex-shrink-0 mx-3"
+          >
+            目录
+          </Link>
+          <div className="flex-1 text-right min-w-0">
+            {next && (
+              <Link
+                to={`/docs/${next.num}`}
+                className="text-sm text-muted no-underline hover:opacity-70 transition-opacity block truncate"
+              >
+                {next.cn} · {next.title} &rarr;
+              </Link>
+            )}
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

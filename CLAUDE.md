@@ -28,9 +28,9 @@ npm run dev
 - `src/hooks/` — 通用 hooks（usePageTitle）
 - `src/utils/` — chunk 加载自愈工具
 - `src/pages/` — 页面级组件，一对一对应路由（`BookChapter` = /docs/:id 章节阅读页）
-- `src/data/types.ts` — 共享类型和常量（Project, ChapterResource, BookChapter, siteConfig）
-- `src/data/content.ts` — 静态数据（作品 projects、章节元数据 bookChapters）
-- `src/data/book/` — 《深入理解 AI Agent》十章正文（Markdown，路由懒加载独立 chunk），勿手改
+- `src/data/types.ts` — 共享类型和常量（Project, GuidePart/GuideArticle, siteConfig）
+- `src/data/content.ts` — 静态数据（作品 projects、《AI Agent 构建指南》目录 guideParts/guideArticles）
+- `src/data/book/` — `build-guide-NN.md` = 指南系列正文（NN 为篇号，路由懒加载独立 chunk）；`chapter-*.ts` 为《深入理解 AI Agent》原书数据存档，站点已不引用、不进构建，保留备用
 - `scripts/extract-book.py` — 从 PDF 重新生成十章数据（`python scripts/extract-book.py`，依赖 pdfplumber）
 - `scripts/gen-sitemap.ts` — 重新生成 sitemap（`npx tsx scripts/gen-sitemap.ts`，路由/作品变更后跑一次）
 - 新增页面时：创建 page 组件（含 404 页面 `NotFound`）→ 在 `App.tsx` 添加 Route → 在 Nav 的 links 数组添加导航项
@@ -47,7 +47,7 @@ npm run dev
 
 ## 当前状态
 
-- 文档页 = 《深入理解 AI Agent》网页版：16:9 双栏 hero（CardSwap 卡堆）+ 十章卡片 + 站内全文阅读；章节弹窗双栏（左概要/阅读指南，右动态学习资料）。站内全文条目由弹窗自动注入，新增 PPT / 视频 / 文档只需往 `content.ts` 对应章节的 `resources` 数组加一条（kind: ppt/video/article/code/doc，external: true 表示新窗口打开）
+- 文档页 = 《AI Agent 构建指南》系列目录（11 部分 × 36 篇，目录数据与飞书系列文档一致）：hero 左文案右深色封面卡（光标倾斜+光泽）+ 部分速览锚点条；正文页 /docs/:num 读 `build-guide-NN.md`。**新增一篇正文 = 往 `src/data/book/` 放一个 `build-guide-NN.md`**，content.ts 的 glob 自动标记「已上线」，无需改代码；篇一的配套 PPT 讲义在 `public/build-guide/01/`（数据字段 `ppt`）
 - 作品页 = 陈列式布局：奶油 hero + 双列封面卡网格（封面在 `public/covers/`，无封面作品用点阵排版占位）；作品配置 `introUrl` 后「查看详情」新标签页打开 `public/intro/` 下的静态介绍页（如 weibo-monitor，含 screenshots/ 资源）
 - 首页 Hero：主标题「KnowAI」+ 副标题「驾驭大模型，构建智能体」TrueFocus 逐词聚焦动画（纯 CSS）
 - 首页 Hero 之下：AI 名词滚条（TermTicker）→ 文档/作品双入口大卡（SectionCards）→ 专注方向 6 卡（SkillsSection）→ 提意见深色 CTA（FeedbackSection）→ 两列链接页脚（Footer）

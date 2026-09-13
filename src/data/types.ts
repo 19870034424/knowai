@@ -15,27 +15,26 @@ export interface Project {
 }
 
 /**
- * 章节学习资料：动态列表，长度不限。
- * 传什么显示什么——后续新增 PPT / 视频 / 文档时往数组里加一条即可。
+ * 《AI Agent 构建指南》单篇条目（目录数据来自飞书系列文档）。
+ * 正文文件为 src/data/book/build-guide-NN.md（NN = num），存在即视为已上线。
  */
-export interface ChapterResource {
-  /** 资源类型，决定图标（doc 为通用文档兜底） */
-  kind: "ppt" | "video" | "article" | "code" | "doc";
-  label: string;
-  desc?: string;
-  url: string;
-  /** true = 新标签页打开；缺省 = 站内路由跳转 */
-  external?: boolean;
+export interface GuideArticle {
+  /** 篇号（两位数字，对应路由 /docs/:num 与 build-guide-NN.md） */
+  num: string;
+  /** 中文篇号（篇一 ~ 篇卅六，与系列目录一致） */
+  cn: string;
+  title: string;
+  /** 由 content.ts 根据 build-guide-NN.md 是否存在自动标记 */
+  published?: boolean;
+  /** 配套讲义外链（如 PPT） */
+  ppt?: string;
 }
 
-export interface BookChapter {
+/** 系列的组成部分（目录分组） */
+export interface GuidePart {
   num: string;
   title: string;
-  page: number;
-  summary: string;
-  /** 弹窗左栏的阅读指南；缺省时退回 summary */
-  guide?: string;
-  resources?: ChapterResource[];
+  articles: GuideArticle[];
 }
 
 export const siteConfig = {

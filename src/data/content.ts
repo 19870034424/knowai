@@ -1,4 +1,4 @@
-import type { Project, BookChapter } from "./types";
+import type { Project, GuidePart, GuideArticle } from "./types";
 
 export type { Project } from "./types";
 export { siteConfig } from "./types";
@@ -41,106 +41,131 @@ export const projects: Project[] = [
   },
 ];
 
-// 《深入理解 AI Agent》十章元数据；正文在 src/data/book/chapter-NN.ts（懒加载）
-// 章节资料是动态数组：站内全文由弹窗自动注入，这里只写额外上传的 PPT / 视频 / 文档
-export const bookChapters: BookChapter[] = [
+// 《AI Agent 构建指南》系列目录（11 部分 × 36 篇，与飞书系列文档一致）。
+// 正文文件为 src/data/book/build-guide-NN.md：放入文件即自动「已上线」，无需改代码。
+const rawParts: { num: string; title: string; articles: { num: string; cn: string; title: string; ppt?: string }[] }[] = [
   {
     num: "01",
-    title: "第 1 章 AI Agent 入门",
-    page: 15,
-    summary:
-      "Agent 的三大组件（LLM、上下文、工具）、ReAct 循环与轨迹机制，再到 Harness 工程与护栏——认知地基。",
-    guide:
-      "从「Agent 到底是什么」讲起：三大组件如何拼成一个最小可用 Agent，ReAct 循环怎样驱动思考与行动交替。建议先通读一遍建立整体图景，再对照 Harness 工程与护栏部分理解落地的边界。",
-    resources: [
-      {
-        kind: "ppt",
-        label: "PPT 演示稿",
-        desc: "图文演示 · 新窗口打开",
-        url: "/build-guide/01/index.html",
-        external: true,
-      },
+    title: "开篇 · 公式与 Harness",
+    articles: [
+      { num: "01", cn: "篇一", title: "拆解 Agent 的核心公式：大脑、眼睛与手脚", ppt: "/build-guide/01/index.html" },
+      { num: "02", cn: "篇二", title: "Harness 工程——让 Agent 可靠地跑起来" },
     ],
   },
   {
     num: "02",
-    title: "第 2 章 上下文工程",
-    page: 36,
-    summary:
-      "API 上下文结构、KV Cache 友好设计、提示工程、Agent Skills 与分层压缩——上下文决定 Agent 能力上限。",
-    guide:
-      "上下文是 Agent 的第一性约束。本章从 API 的上下文结构出发，讲 KV Cache 友好的提示设计、Skills 组织与分层压缩。适合带着「token 花在哪」的问题精读，每一节都对应可落地的工程手法。",
+    title: "上下文工程",
+    articles: [
+      { num: "03", cn: "篇三", title: "上下文工程：Agent 如何调用大模型" },
+      { num: "04", cn: "篇四", title: "KV Cache 友好的上下文设计" },
+      { num: "05", cn: "篇五", title: "提示工程：优化系统提示词" },
+      { num: "06", cn: "篇六", title: "动态提示词与 Agent Skills" },
+      { num: "07", cn: "篇七", title: "Agent 状态栏：给模型一块仪表盘" },
+      { num: "08", cn: "篇八", title: "上下文压缩：当历史太长时" },
+    ],
   },
   {
     num: "03",
-    title: "第 3 章 用户记忆和知识库",
-    page: 80,
-    summary:
-      "记忆层次结构与四种存储格式，从分块、嵌入到混合检索的完整 RAG 管道，以及超越扁平文本的知识组织。",
-    guide:
-      "从记忆的层次结构到 RAG 全链路：分块、嵌入、混合检索逐一拆开。做检索相关项目的读者可重点看混合检索一节；其余读者先建立「记忆 ≠ 向量库」的框架认知即可。",
+    title: "记忆与知识库",
+    articles: [
+      { num: "09", cn: "篇九", title: "用户记忆：让 Agent 跨会话认识你" },
+      { num: "10", cn: "篇十", title: "RAG 基础：构建知识获取管道" },
+      { num: "11", cn: "篇十一", title: "知识组织：从扁平文本到智能体化 RAG" },
+    ],
   },
   {
     num: "04",
-    title: "第 4 章 工具",
-    page: 111,
-    summary:
-      "工具分类与设计原则、MCP 生态、感知/执行/协作三类工具，事件驱动异步 Agent 与主动工具发现。",
-    guide:
-      "工具是 Agent 的手脚。本章给出工具分类与设计原则，并覆盖 MCP 生态与异步、主动发现等前沿形态。建议边读边对照自己的业务：哪些动作值得封装成工具、工具描述怎么写才好用。",
+    title: "工具",
+    articles: [
+      { num: "12", cn: "篇十二", title: "工具设计原则：从粒度到描述的艺术" },
+      { num: "13", cn: "篇十三", title: "感知、执行、协作：三类工具实战" },
+      { num: "14", cn: "篇十四", title: "事件驱动的异步 Agent" },
+      { num: "15", cn: "篇十五", title: "主动工具发现：让 Agent 按需查阅" },
+    ],
   },
   {
     num: "05",
-    title: "第 5 章 Coding Agent 与代码生成",
-    page: 139,
-    summary:
-      "Coding Agent 的整体流程、安全与错误恢复；代码作为通用 Agent 的元能力——从思考工具到自举。",
-    guide:
-      "代码是通用 Agent 的元能力。本章拆解 Coding Agent 的完整流程与安全恢复机制，并延伸到「用思考工具自举」。常写代码的读者会有强共鸣，可结合自己的 AI 编程体验对照阅读。",
+    title: "Coding Agent 与代码元能力",
+    articles: [
+      { num: "16", cn: "篇十六", title: "Coding Agent：核心能力与整体流程" },
+      { num: "17", cn: "篇十七", title: "Coding Agent 的 Harness：错误恢复与工具设计" },
+      { num: "18", cn: "篇十八", title: "代码作为元能力：从思考工具到生成式 UI" },
+    ],
   },
   {
     num: "06",
-    title: "第 6 章 Agent 的评估",
-    page: 170,
-    summary:
-      "评估环境、任务数据集、LLM-as-a-Judge、统计显著性与可观测性——评估驱动的持续迭代方法论。",
-    guide:
-      "没有评估就没有迭代。本章讲评估环境、任务数据集、LLM-as-a-Judge 与统计显著性，最后落到可观测性。适合在项目进入迭代期后回头精读，边读边搭自己的评估管线。",
+    title: "评估",
+    articles: [
+      { num: "19", cn: "篇十九", title: "评估入门：环境、数据集与可验证性" },
+      { num: "20", cn: "篇二十", title: "指标、LLM-as-a-Judge 与模型选型" },
+      { num: "21", cn: "篇廿一", title: "统计显著性、可观测性与系统改进" },
+      { num: "22", cn: "篇廿二", title: "生产级评估：消融、AB 测试与仿真环境" },
+    ],
   },
   {
     num: "07",
-    title: "第 7 章 模型后训练",
-    page: 198,
-    summary:
-      "预训练 / SFT / RL 三阶段全景，SFT 与 RL 的取舍，多轮奖励设计、RL 学工具调用与前沿蒸馏探索。",
-    guide:
-      "从预训练到 SFT 再到 RL 的三阶段全景，重点是 SFT 与 RL 的取舍和多轮奖励设计。偏理论的一章，第一遍可跳过细节抓结论，真正做训练时再回来细看。",
+    title: "后训练",
+    articles: [
+      { num: "23", cn: "篇廿三", title: "后训练全景：预训练、SFT 与 RL" },
+      { num: "24", cn: "篇廿四", title: "SFT 实践与 SFT/RL 路线选择" },
+      { num: "25", cn: "篇廿五", title: "RLHF、算法比较与数据环境" },
+      { num: "26", cn: "篇廿六", title: "多轮 RL：信用分配、奖励设计与工具调用" },
+    ],
   },
   {
     num: "08",
-    title: "第 8 章 Agent 的持续进化",
-    page: 239,
-    summary:
-      "经验沉淀为知识、指令、程序、参数的四条路径，构建可长期运行、可验证、有安全边界的进化闭环。",
-    guide:
-      "Agent 如何越用越强：经验沉淀为知识、指令、程序、参数的四条路径。本章是全书方法论的高点，建议读完主体后重读一遍，对照自己的 Agent 找进化抓手。",
+    title: "持续进化",
+    articles: [
+      { num: "27", cn: "篇廿七", title: "持续进化：从轨迹信号到四种更新方式" },
+      { num: "28", cn: "篇廿八", title: "持续进化闭环：验证、发布与知识生命周期" },
+    ],
   },
   {
     num: "09",
-    title: "第 9 章 多模态与实时交互",
-    page: 254,
-    summary:
-      "语音三范式（级联 / 端到端 / 全双工）、快慢思考架构取舍、Computer Use 与机器人操作。",
-    guide:
-      "语音三范式、快慢思考架构与 Computer Use。以了解多模态 Agent 的架构取舍为主，关注每种范式「牺牲了什么、换来了什么」。",
+    title: "实时交互",
+    articles: [
+      { num: "29", cn: "篇廿九", title: "实时语音：从级联流水线到流式感知" },
+      { num: "30", cn: "篇卅", title: "从级联到全双工：语音交互的三种范式" },
+      { num: "31", cn: "篇卅一", title: "Computer Use：从对话框走向图形界面" },
+      { num: "34", cn: "篇卅四", title: "机器人操作：实时控制、训练与泛化" },
+    ],
   },
   {
     num: "10",
-    title: "第 10 章 多 Agent 协作",
-    page: 280,
-    summary:
-      "上下文共享与协作拓扑的分类框架，多 Agent 优于单 Agent 的边界、失败模式与 Agent 社会。",
-    guide:
-      "多 Agent 何时优于单 Agent？本章给出协作拓扑的分类框架、失败模式与 Agent 社会的思考。收尾之章，适合带着自己的业务问题来读：先判断要不要拆，再决定怎么拆。",
+    title: "多 Agent 协作与社会",
+    articles: [
+      { num: "32", cn: "篇卅二", title: "多 Agent 协作：上下文 × 拓扑的分类框架" },
+      { num: "33", cn: "篇卅三", title: "不共享上下文：多 Agent 协作的工程实现" },
+      { num: "35", cn: "篇卅五", title: "失败模式与 Agent 社会：多 Agent 的暗面与前沿" },
+    ],
+  },
+  {
+    num: "11",
+    title: "结语",
+    articles: [{ num: "36", cn: "篇卅六", title: "结语：两朵乌云与模型-Harness 飞轮" }],
   },
 ];
+
+// 已上线篇目：src/data/book/ 下存在 build-guide-NN.md 即算（构建时静态判定；raw 查询避免 .md 被 JS 解析）
+const guideSources = import.meta.glob("./book/build-guide-*.md", {
+  query: "?raw",
+  import: "default",
+});
+const publishedNums = new Set(
+  Object.keys(guideSources)
+    .map((p) => /^\.\/book\/build-guide-(\d+)\.md$/.exec(p)?.[1])
+    .filter(Boolean)
+);
+
+/** 目录分组（含上线状态），文档页目录渲染用 */
+export const guideParts: GuidePart[] = rawParts.map((p) => ({
+  num: p.num,
+  title: p.title,
+  articles: p.articles.map((a) => ({ ...a, published: publishedNums.has(a.num) })),
+}));
+
+/** 全部篇目按篇号排序（阅读页上下篇导航用） */
+export const guideArticles: GuideArticle[] = guideParts
+  .flatMap((p) => p.articles)
+  .sort((a, b) => a.num.localeCompare(b.num));
+
