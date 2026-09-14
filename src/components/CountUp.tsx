@@ -1,67 +1,116 @@
-import { useEffect, useRef } from "react";
-
-interface CountUpProps {
-  to: number;
-  from?: number;
-  /** 秒 */
-  duration?: number;
-  /** 秒 */
-  delay?: number;
-  className?: string;
-}
+import { useInView, useMotionValue, useSpring } from "motion/react";
+import { useCallback, useEffect, useRef } from "react";
 
 /**
- * 移植自 React Bits 的 CountUp（reactbits.dev）的无依赖变体：
- * 进入视口后数字从 from 缓动滚到 to（easeOutExpo）。
- * prefers-reduced-motion 下直接显示终值。
+ * React Bits 官方 CountUp 原版移植（TypeScript）。
+ * 弹簧物理驱动；进入视口后从 from 滚动到 to。
  */
-export default function CountUp({ to, from = 0, duration = 1.6, delay = 0, className }: CountUpProps) {
+export default function CountUp({
+  to,
+  from = 0,
+  direction = "up",
+  delay = 0,
+  duration = 2,
+  className = "",
+  startWhen = true,
+  separator = "",
+  onStart,
+  onEnd,
+}: {
+  to: number;
+  from?: number;
+  direction?: "up" | "down";
+  delay?: number;
+  duration?: number;
+  className?: string;
+  startWhen?: boolean;
+  separator?: string;
+  onStart?: () => void;
+  onEnd?: () => void;
+}) {
   const ref = useRef<HTMLSpanElement>(null);
+  const motionValue = useMotionValue(direction === "down" ? to : from);
+
+  const damping = 20 + 40 * (1 / duration);
+  const stiffness = 100 * (1 / duration);
+
+  const springValue = useSpring(motionValue, {
+    damping,
+    stiffness,
+  });
+
+  const isInView = useInView(ref, { once: true, margin: "0px" });
+
+  const getDecimalPlaces = (num: number) => {
+    const str = num.toString();
+
+    if (str.includes(".")) {
+      const decimals = str.split(".")[1];
+
+      if (parseInt(decimals) !== 0) {
+        return decimals.length;
+      }
+    }
+
+    return 0;
+  };
+
+  const maxDecimals = Math.max(getDecimalPlaces(from), getDecimalPlaces(to));
+
+  const formatValue = useCallback(
+    (latest: number) => {
+      const hasDecimals = maxDecimals > 0;
+
+      const options = {
+        useGrouping: !!separator,
+        minimumFractionDigits: hasDecimals ? maxDecimals : 0,
+        maximumFractionDigits: hasDecimals ? maxDecimals : 0,
+      };
+
+      const formattedNumber = Intl.NumberFormat("en-US", options).format(latest);
+
+      return separator ? formattedNumber.replace(/,/g, separator) : formattedNumber;
+    },
+    [maxDecimals, separator]
+  );
 
   useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
+    if (ref.current) {
+      ref.current.textContent = formatValue(direction === "down" ? to : from);
+    }
+  }, [from, to, direction, formatValue]);
 
-    const fmt = (v: number) => String(Math.round(v));
-    el.textContent = fmt(from);
+  useEffect(() => {
+    if (isInView && startWhen) {
+      if (typeof onStart === "function") onStart();
 
-    let raf = 0;
-    let timer = 0;
-    let started = false;
+      const timeoutId = setTimeout(() => {
+        motionValue.set(direction === "down" ? from : to);
+      }, delay * 1000);
 
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting || started) return;
-        started = true;
-        io.disconnect();
+      const durationTimeoutId = setTimeout(
+        () => {
+          if (typeof onEnd === "function") onEnd();
+        },
+        delay * 1000 + duration * 1000
+      );
 
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-          el.textContent = fmt(to);
-          return;
-        }
+      return () => {
+        clearTimeout(timeoutId);
+        clearTimeout(durationTimeoutId);
+      };
+    }
+  }, [isInView, startWhen, motionValue, direction, from, to, delay, onStart, onEnd, duration]);
 
-        timer = window.setTimeout(() => {
-          const t0 = performance.now();
-          const tick = (now: number) => {
-            const p = Math.min(1, (now - t0) / (duration * 1000));
-            // easeOutExpo：结尾缓收
-            const eased = p >= 1 ? 1 : 1 - Math.pow(2, -10 * p);
-            el.textContent = fmt(from + (to - from) * eased);
-            if (p < 1) raf = requestAnimationFrame(tick);
-          };
-          raf = requestAnimationFrame(tick);
-        }, delay * 1000);
-      },
-      { threshold: 0.4 }
-    );
+  useEffect(() => {
+    const unsubscribe = springValue.on("change", (latest: number) => {
+      if (ref.current) {
+        ref.current.textContent = formatValue(latest);
+      }
+    });
 
-    io.observe(el);
-    return () => {
-      io.disconnect();
-      cancelAnimationFrame(raf);
-      clearTimeout(timer);
-    };
-  }, [to, from, duration, delay]);
+    return () => unsubscribe();
+  }, [springValue, formatValue]);
 
-  return <span ref={ref} className={className} />;
+  return <span className={className} ref={ref} />;
 }

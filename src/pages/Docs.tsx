@@ -133,12 +133,12 @@ export default function Docs() {
               <Reveal delay={280}>
                 <div className="flex items-center gap-2.5 text-[12px] text-muted flex-wrap">
                   <span className="text-[18px] font-semibold text-charcoal tabular-nums leading-none">
-                    <CountUp to={guideArticles.length} duration={1.2} />
+                    <CountUp to={guideArticles.length} duration={2.4} />
                   </span>
                   <span>篇</span>
                   <span aria-hidden="true">&middot;</span>
                   <span className="text-[18px] font-semibold text-charcoal tabular-nums leading-none">
-                    <CountUp to={guideParts.length} duration={1.4} delay={0.1} />
+                    <CountUp to={guideParts.length} duration={2.8} delay={0.2} />
                   </span>
                   <span>个部分</span>
                   <span aria-hidden="true">&middot;</span>
