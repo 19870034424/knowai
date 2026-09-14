@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Button from "../components/Button";
 import SplitTextTitle from "../components/SplitTextTitle";
@@ -7,7 +7,7 @@ import Reveal from "../components/Reveal";
 import SpotlightCard from "../components/SpotlightCard";
 import ArticleModal from "../components/ArticleModal";
 import ErrorBoundary from "../components/ErrorBoundary";
-import cardFrontImg from "../assets/lanyard/card-front.png";
+import PanoramaLayers from "../components/PanoramaLayers";
 import { guideParts, guideArticles } from "../data/content";
 import usePageTitle from "../hooks/usePageTitle";
 import type { GuideArticle } from "../data/types";
@@ -96,6 +96,22 @@ export default function Docs() {
   const [selected, setSelected] = useState<{ article: GuideArticle; partTitle: string } | null>(null);
   const openModal = (article: GuideArticle, partTitle: string) => setSelected({ article, partTitle });
 
+  // 目录区原地切换：篇目列表 ↔ 技术全景图（不跳新页面）
+  const [view, setView] = useState<"articles" | "panorama">("articles");
+  const toggleView = () => {
+    setView((v) => (v === "articles" ? "panorama" : "articles"));
+    requestAnimationFrame(() =>
+      document.getElementById("directory")?.scrollIntoView({ behavior: "smooth", block: "start" })
+    );
+  };
+
+  // 页面先渲染静态卡面，稳定后再挂载 3D 吊牌：物理引擎初始化较重，避免进入页面时卡顿
+  const [lanyardMounted, setLanyardMounted] = useState(false);
+  useEffect(() => {
+    const t = setTimeout(() => setLanyardMounted(true), 600);
+    return () => clearTimeout(t);
+  }, []);
+
   return (
     <div>
       {/* Hero：左文案右封面卡，底部部分速览条 */}
@@ -145,37 +161,49 @@ export default function Docs() {
             </div>
             <Reveal delay={150} className="hidden md:block">
               <div className="relative h-[440px] overflow-hidden [mask-image:linear-gradient(to_bottom,transparent_0%,black_7%,black_93%,transparent_100%)]">
-                <ErrorBoundary
-                  fallback={
-                    <div className="w-full h-full flex items-center justify-center">
-                      <img src={cardFrontImg} alt="AI Agent 构建指南" className="h-[86%] w-auto rounded-[14px]" draggable={false} />
-                    </div>
-                  }
-                >
-                  <Suspense fallback={null}>
-                    <Lanyard />
-                  </Suspense>
+                <ErrorBoundary fallback={null}>
+                  {lanyardMounted && (
+                    <Suspense fallback={null}>
+                      <Lanyard />
+                    </Suspense>
+                  )}
                 </ErrorBoundary>
               </div>
             </Reveal>
           </div>
 
-          {/* 主操作：进入阅读 / 技术全景图 */}
+          {/* 主操作：进入阅读 / 原地切换全景图 */}
           <div className="flex flex-wrap items-center gap-3 border-t border-border-light py-5">
             <span className="mr-auto hidden md:inline text-[11px] text-muted tracking-[0.18em]">
               36 ARTICLES · 11 PARTS · FREE
             </span>
             <Button onClick={() => navigate("/docs/01")}>从篇一开始读</Button>
-            <Button variant="ghost" onClick={() => navigate("/panorama")}>
-              大模型技术全景图
+            <Button variant="ghost" onClick={toggleView}>
+              {view === "articles" ? "大模型技术全景图" : "返回篇目目录"}
             </Button>
           </div>
         </div>
       </section>
 
-      {/* 目录：11 个部分 × 篇目卡片网格 */}
-      <section className="max-w-[1040px] mx-auto px-6 py-12 md:py-14">
-        {guideParts.map((part) => (
+      {/* 目录区：篇目列表 ↔ 技术全景图（原地切换） */}
+      <section id="directory" className="max-w-[1040px] mx-auto px-6 py-12 md:py-14 scroll-mt-20">
+        {view === "panorama" ? (
+          <div>
+            <Reveal>
+              <div className="flex items-baseline justify-between mb-8 flex-wrap gap-2">
+                <h2 className="text-[24px] md:text-[26px] font-semibold text-charcoal tracking-[-0.02em] m-0">
+                  大模型技术全景图
+                </h2>
+                <span className="text-[11px] text-muted tracking-[0.18em]">
+                  8 LAYERS · 39 CONCEPTS
+                </span>
+              </div>
+            </Reveal>
+            <PanoramaLayers />
+          </div>
+        ) : (
+          <>
+            {guideParts.map((part) => (
           <div key={part.num} id={`part-${part.num}`} className="mb-12 last:mb-0 scroll-mt-20">
             <Reveal>
               <div className="flex items-center gap-3 mb-5">
@@ -199,6 +227,8 @@ export default function Docs() {
             </div>
           </div>
         ))}
+          </>
+        )}
       </section>
 
       {/* 收尾 CTA：深色通栏 */}
