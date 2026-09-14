@@ -5,6 +5,7 @@ import Footer from "./components/Footer";
 import ScrollToTop from "./components/ScrollToTop";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { reloadOnStaleChunk } from "./utils/chunk";
+import { preloadLanyard } from "./utils/preload";
 import Home from "./pages/Home";
 import Works from "./pages/Works";
 import WorkDetail from "./pages/WorkDetail";
@@ -34,17 +35,18 @@ function PageViewBeacon() {
 }
 
 export default function App() {
-  // 空闲时预取文档页的重型 3D 分包（~3MB），避免点击「文档」导航时下载造成卡顿
+  // 启动后尽早预取文档页的 3D 分包（~1MB gzip），点击「文档」时不再等下载
   useEffect(() => {
     const warm = () => {
-      void import("./components/Lanyard");
+      void preloadLanyard();
     };
-    if ("requestIdleCallback" in window) {
-      const id = requestIdleCallback(warm, { timeout: 5000 });
-      return () => cancelIdleCallback(id);
-    }
-    const t = setTimeout(warm, 2500);
-    return () => clearTimeout(t);
+    // 首帧渲染完成即开始（不抢首屏），并在 window load 时兜底再触发一次
+    const t = setTimeout(warm, 300);
+    window.addEventListener("load", warm, { once: true });
+    return () => {
+      clearTimeout(t);
+      window.removeEventListener("load", warm);
+    };
   }, []);
 
   return (

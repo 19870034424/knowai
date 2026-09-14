@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Button from "../components/Button";
 import SplitTextTitle from "../components/SplitTextTitle";
@@ -105,12 +105,7 @@ export default function Docs() {
     );
   };
 
-  // 让出首帧渲染后再挂载 3D（物理引擎初始化较重，避免进入页面时卡顿）
-  const [lanyardMounted, setLanyardMounted] = useState(false);
-  useEffect(() => {
-    const t = setTimeout(() => setLanyardMounted(true), 150);
-    return () => clearTimeout(t);
-  }, []);
+  // 分包已在应用启动时预取，直接挂载 3D 吊牌
 
   return (
     <div>
@@ -162,11 +157,9 @@ export default function Docs() {
             <Reveal delay={150} className="hidden md:block">
               <div className="relative h-[440px] overflow-hidden [mask-image:linear-gradient(to_bottom,transparent_0%,black_7%,black_93%,transparent_100%)]">
                 <ErrorBoundary fallback={null}>
-                  {lanyardMounted && (
-                    <Suspense fallback={null}>
-                      <Lanyard />
-                    </Suspense>
-                  )}
+                  <Suspense fallback={null}>
+                    <Lanyard />
+                  </Suspense>
                 </ErrorBoundary>
               </div>
             </Reveal>

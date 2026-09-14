@@ -42,7 +42,7 @@ interface LanyardProps {
 
 export default function Lanyard({
   position = [0, 0, 11],
-  gravity = [0, -40, 0],
+  gravity = [0, -58, 0],
   fov = 20,
   transparent = true,
   frontImage = frontImg,
@@ -82,8 +82,8 @@ export default function Lanyard({
     <div className="lanyard-wrapper">
       <Canvas
         camera={{ position, fov }}
-        dpr={[1, isMobile ? 1.5 : 2]}
-        gl={{ alpha: transparent }}
+        dpr={[1, isMobile ? 1.25 : 1.5]}
+        gl={{ alpha: transparent, powerPreference: "high-performance" }}
         onCreated={({ gl }) => gl.setClearColor(new THREE.Color(0x000000), transparent ? 0 : 1)}
       >
         <ambientLight intensity={Math.PI} />
@@ -98,7 +98,6 @@ export default function Lanyard({
           />
         </Physics>
         <Environment blur={0.75}>
-          <Lightformer intensity={2} color="white" position={[0, -1, 5]} rotation={[0, 0, Math.PI / 3]} scale={[100, 0.1, 1]} />
           <Lightformer intensity={3} color="white" position={[-1, -1, 1]} rotation={[0, 0, Math.PI / 3]} scale={[100, 0.1, 1]} />
           <Lightformer intensity={3} color="white" position={[1, 1, 1]} rotation={[0, 0, Math.PI / 3]} scale={[100, 0.1, 1]} />
           <Lightformer intensity={10} color="white" position={[-10, 0, 14]} rotation={[0, Math.PI / 2, Math.PI / 3]} scale={[100, 10, 1]} />
@@ -157,7 +156,8 @@ function Band({
     if (!frontImage && !backImage) return baseMap;
 
     const baseImg = baseMap.image;
-    const SS = 2;
+    // 合成画布上限 2048（够锐且避免 4000+ 画布带来的内存与主线程开销）
+    const SS = Math.min(2, 2048 / baseImg.width);
     const W = baseImg.width * SS;
     const H = baseImg.height * SS;
     const canvas = document.createElement("canvas");
