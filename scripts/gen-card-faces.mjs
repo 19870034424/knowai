@@ -115,47 +115,38 @@ function draw(side) {
   x.strokeRect(40, 40, 580, 920);
 
   if (side === "front") {
-    // 顶部：品牌 + 编号
+    // 公式海报：整卡只排一条公式，操作符纵向对齐
+    x.textAlign = "left";
+
+    // Agent
+    x.fillStyle = INK;
+    x.font = `600 116px ${FONT}`;
+    x.fillText("Agent", 86, 300);
+
+    // = LLM
+    x.font = `84px ${MONO}`;
+    const eqW = x.measureText("=").width;
+    x.fillText("=", 86, 462);
+    x.font = `600 112px ${MONO}`;
+    x.fillText("LLM", 86 + eqW + 30, 462);
+
+    // + 上下文
+    x.font = `84px ${MONO}`;
+    const plusW = x.measureText("+").width;
+    x.fillText("+", 86, 616);
+    x.font = `600 96px ${FONT}`;
+    x.fillText("上下文", 86 + plusW + 30, 616);
+
+    // + 工具
+    x.fillText("+", 86, 748);
+    x.font = `600 96px ${FONT}`;
+    x.fillText("工具", 86 + plusW + 30, 748);
+
+    // 底部小字
     x.fillStyle = "rgba(28,28,28,0.55)";
     x.font = `20px ${FONT}`;
-    x.textAlign = "left";
-    x.fillText("K N O W A I · 出品", 72, 106);
-    x.textAlign = "right";
-    x.font = `20px ${MONO}`;
-    x.fillText("No. 2026-001", 588, 106);
-
-    // 标题
-    x.fillStyle = INK;
-    x.textAlign = "left";
-    x.font = `600 78px ${FONT}`;
-    x.fillText("AI Agent", 68, 248);
-    x.fillText("构建指南", 68, 346);
-
-    // 撕裂线
-    drawPerforation(x, 430, 26, 634);
-
-    // 票根区：通行证
-    x.fillStyle = "rgba(28,28,28,0.55)";
-    x.font = `22px ${FONT}`;
     x.textAlign = "center";
-    x.fillText("此 卡 即 通 行 证", 330, 500);
-    x.fillStyle = INK;
-    x.font = `600 64px ${FONT}`;
-    x.fillText("全程通行", 330, 578);
-    x.fillStyle = "rgba(28,28,28,0.6)";
-    x.font = `26px ${MONO}`;
-    x.fillText("A L L   A C C E S S", 330, 628);
-
-    // 条形码 + 说明
-    drawBarcode(x, 330, 770, 470, 84);
-    x.fillStyle = "rgba(28,28,28,0.5)";
-    x.font = `19px ${FONT}`;
-    x.fillText("36 篇 · 11 部分 · 免费阅读", 330, 896);
-
-    x.textAlign = "right";
-    x.fillStyle = "rgba(28,28,28,0.45)";
-    x.font = `18px ${MONO}`;
-    x.fillText("KNOWAI.SITE", 588, 946);
+    x.fillText("一 切 从 这 里 开 始", 330, 912);
   } else {
     // 背面：持卡人
     x.fillStyle = "rgba(28,28,28,0.55)";
