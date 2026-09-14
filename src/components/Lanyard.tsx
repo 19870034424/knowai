@@ -41,7 +41,7 @@ interface LanyardProps {
 }
 
 export default function Lanyard({
-  position = [0, 0, 30],
+  position = [0, 0, 23],
   gravity = [0, -40, 0],
   fov = 20,
   transparent = true,
@@ -257,11 +257,11 @@ function Band({
   curve.curveType = "chordal";
   texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
 
-  const metalMaterial = materials.metal as THREE.Material;
+  const metalMaterial = materials.metal as THREE.MeshStandardMaterial;
   useEffect(() => {
-    // clip 金属件稍亮一点（对应 React Bits 源码的 material-roughness=0.3）
-    (materials.clip as THREE.MeshStandardMaterial).roughness = 0.3;
-  }, [materials]);
+    // 金属件粗糙度（对应 React Bits 源码 clip 上的 material-roughness=0.3；GLB 只有 base/metal 两种材质）
+    if (metalMaterial) metalMaterial.roughness = 0.3;
+  }, [metalMaterial]);
 
   return (
     <>
@@ -300,7 +300,7 @@ function Band({
                 metalness={0.8}
               />
             </mesh>
-            <mesh geometry={nodes.clip.geometry} material={materials.clip as THREE.Material} />
+            <mesh geometry={nodes.clip.geometry} material={metalMaterial} />
             <mesh geometry={nodes.clamp.geometry} material={metalMaterial} />
           </group>
         </RigidBody>

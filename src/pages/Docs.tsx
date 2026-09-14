@@ -7,6 +7,8 @@ import CountUp from "../components/CountUp";
 import Reveal from "../components/Reveal";
 import SpotlightCard from "../components/SpotlightCard";
 import ArticleModal from "../components/ArticleModal";
+import ErrorBoundary from "../components/ErrorBoundary";
+import cardFrontImg from "../assets/lanyard/card-front.png";
 import { guideParts, guideArticles } from "../data/content";
 import usePageTitle from "../hooks/usePageTitle";
 import type { GuideArticle } from "../data/types";
@@ -159,12 +161,21 @@ export default function Docs() {
               </Reveal>
             </div>
 
-            {/* 右：物理吊牌（挂绳 + 可拖拽甩动的 3D 工牌，正面系列卡面） */}
+            {/* 右：物理吊牌（挂绳 + 可拖拽甩动的 3D 工牌，正面系列卡面）。
+                单独包一层边界：3D 加载/渲染失败只降级为静态卡面，不影响页面其他部分 */}
             <Reveal delay={150} className="hidden md:block">
               <div className="relative h-[440px] overflow-hidden [mask-image:linear-gradient(to_bottom,transparent_0%,black_7%,black_93%,transparent_100%)]">
-                <Suspense fallback={null}>
-                  <Lanyard />
-                </Suspense>
+                <ErrorBoundary
+                  fallback={
+                    <div className="w-full h-full flex items-center justify-center">
+                      <img src={cardFrontImg} alt="AI Agent 构建指南" className="h-[86%] w-auto rounded-[14px]" draggable={false} />
+                    </div>
+                  }
+                >
+                  <Suspense fallback={null}>
+                    <Lanyard />
+                  </Suspense>
+                </ErrorBoundary>
               </div>
             </Reveal>
           </div>
