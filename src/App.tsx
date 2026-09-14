@@ -17,6 +17,7 @@ const Docs = lazy(reloadOnStaleChunk(() => import("./pages/Docs")));
 const BookChapter = lazy(
   reloadOnStaleChunk(() => import("./pages/BookChapter"))
 );
+const Panorama = lazy(() => import("./pages/Panorama"));
 
 /**
  * 第一方访问统计信标：路由变化时发一个空图片请求（无 cookie、无第三方脚本），
@@ -69,6 +70,14 @@ export default function App() {
                 element={
                   <Suspense fallback={<div className="min-h-[60vh]" />}>
                     <BookChapter />
+                  </Suspense>
+                }
+              />
+              <Route
+                path="/panorama"
+                element={
+                  <Suspense fallback={<div className="min-h-[60vh]" />}>
+                    <Panorama />
                   </Suspense>
                 }
               />

@@ -160,15 +160,15 @@ export default function Docs() {
             </Reveal>
           </div>
 
-          {/* 主操作（原速览条位置）：进入阅读 / 浏览目录 */}
+          {/* 主操作：进入阅读 / 技术全景图 */}
           <div className="flex flex-wrap items-center gap-3 border-t border-border-light py-5">
-            <Button onClick={() => navigate("/docs/01")}>从篇一开始读</Button>
-            <Button variant="ghost" href="#part-01">
-              浏览全部篇目
-            </Button>
-            <span className="ml-auto hidden md:inline text-[11px] text-muted tracking-[0.18em]">
+            <span className="mr-auto hidden md:inline text-[11px] text-muted tracking-[0.18em]">
               36 ARTICLES · 11 PARTS · FREE
             </span>
+            <Button onClick={() => navigate("/docs/01")}>从篇一开始读</Button>
+            <Button variant="ghost" onClick={() => navigate("/panorama")}>
+              大模型技术全景图
+            </Button>
           </div>
         </div>
       </section>
