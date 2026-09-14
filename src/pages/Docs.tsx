@@ -2,7 +2,6 @@ import { lazy, Suspense, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Button from "../components/Button";
 import SplitTextTitle from "../components/SplitTextTitle";
-import Magnet from "../components/Magnet";
 import CountUp from "../components/CountUp";
 import Reveal from "../components/Reveal";
 import SpotlightCard from "../components/SpotlightCard";
@@ -42,11 +41,7 @@ function ArticleCard({
         >
           {article.cn}
         </span>
-        {article.published ? (
-          <span className="text-[10px] text-cream bg-charcoal rounded-full px-2 py-0.5 leading-[16px]">
-            已上线
-          </span>
-        ) : (
+        {!article.published && (
           <span className="text-[10px] text-muted border border-border-light rounded-full px-2 py-0.5 leading-[16px]">
             待上线
           </span>
@@ -129,14 +124,10 @@ export default function Docs() {
               </Reveal>
               <Reveal delay={200}>
                 <div className="flex flex-wrap gap-3 mb-7">
-                  <Magnet>
-                    <Button onClick={() => navigate("/docs/01")}>从篇一开始读</Button>
-                  </Magnet>
-                  <Magnet>
-                    <Button variant="ghost" href="#part-01">
-                      浏览全部篇目
-                    </Button>
-                  </Magnet>
+                  <Button onClick={() => navigate("/docs/01")}>从篇一开始读</Button>
+                  <Button variant="ghost" href="#part-01">
+                    浏览全部篇目
+                  </Button>
                 </div>
               </Reveal>
               <Reveal delay={280}>
@@ -235,18 +226,16 @@ export default function Docs() {
             <p className="text-[13px] text-cream/55 m-0 mt-2">站内全文免费阅读，无需注册</p>
           </div>
           <Reveal delay={100}>
-            <Magnet>
-              <button
-                onClick={() => navigate("/docs/01")}
-                className="px-6 py-3 rounded-[6px] bg-cream text-charcoal text-[14px] font-semibold cursor-pointer transition-opacity hover:opacity-85 active:opacity-75"
-                style={{
-                  boxShadow:
-                    "rgba(0,0,0,0) 0px 0px 0px 0px, rgba(0,0,0,0) 0px 0px 0px 0px, rgba(255,255,255,0.2) 0px 0.5px 0px 0px inset, rgba(0,0,0,0.2) 0px 0px 0px 0.5px inset, rgba(0,0,0,0.05) 0px 1px 2px 0px",
-                }}
-              >
-                阅读篇一 &rarr;
-              </button>
-            </Magnet>
+            <button
+              onClick={() => navigate("/docs/01")}
+              className="px-6 py-3 rounded-[6px] bg-cream text-charcoal text-[14px] font-semibold cursor-pointer transition-opacity hover:opacity-85 active:opacity-75"
+              style={{
+                boxShadow:
+                  "rgba(0,0,0,0) 0px 0px 0px 0px, rgba(0,0,0,0) 0px 0px 0px 0px, rgba(255,255,255,0.2) 0px 0.5px 0px 0px inset, rgba(0,0,0,0.2) 0px 0px 0px 0.5px inset, rgba(0,0,0,0.05) 0px 1px 2px 0px",
+              }}
+            >
+              阅读篇一 &rarr;
+            </button>
           </Reveal>
         </div>
       </section>

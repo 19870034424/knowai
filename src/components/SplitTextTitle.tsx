@@ -49,14 +49,14 @@ export default function SplitTextTitle({
 
     const split = new SplitText(el, {
       type: "chars",
-      mask: "chars",
       charsClass: "split-char",
     });
     const tween = gsap.fromTo(
       split.chars,
-      { yPercent: 115 },
+      { yPercent: 70, autoAlpha: 0 },
       {
         yPercent: 0,
+        autoAlpha: 1,
         duration,
         ease: "power4.out",
         stagger,
