@@ -41,7 +41,7 @@ interface LanyardProps {
 }
 
 export default function Lanyard({
-  position = [0, 0, 15],
+  position = [0, 0, 11],
   gravity = [0, -40, 0],
   fov = 20,
   transparent = true,
