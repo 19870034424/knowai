@@ -33,6 +33,19 @@ function PageViewBeacon() {
 }
 
 export default function App() {
+  // 空闲时预取文档页的重型 3D 分包（~3MB），避免点击「文档」导航时下载造成卡顿
+  useEffect(() => {
+    const warm = () => {
+      void import("./components/Lanyard");
+    };
+    if ("requestIdleCallback" in window) {
+      const id = requestIdleCallback(warm, { timeout: 5000 });
+      return () => cancelIdleCallback(id);
+    }
+    const t = setTimeout(warm, 2500);
+    return () => clearTimeout(t);
+  }, []);
+
   return (
     <BrowserRouter>
       <ScrollToTop />

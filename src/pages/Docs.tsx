@@ -122,14 +122,6 @@ export default function Docs() {
                   进化到实时交互与多 Agent 协作的整条旅程。
                 </p>
               </Reveal>
-              <Reveal delay={200}>
-                <div className="flex flex-wrap gap-3 mb-7">
-                  <Button onClick={() => navigate("/docs/01")}>从篇一开始读</Button>
-                  <Button variant="ghost" href="#part-01">
-                    浏览全部篇目
-                  </Button>
-                </div>
-              </Reveal>
               <Reveal delay={280}>
                 <div className="flex items-center gap-2.5 text-[12px] text-muted flex-wrap">
                   <span className="text-[18px] font-semibold text-charcoal tabular-nums leading-none">
@@ -151,9 +143,6 @@ export default function Docs() {
                 </div>
               </Reveal>
             </div>
-
-            {/* 右：物理吊牌（挂绳 + 可拖拽甩动的 3D 工牌，正面系列卡面）。
-                单独包一层边界：3D 加载/渲染失败只降级为静态卡面，不影响页面其他部分 */}
             <Reveal delay={150} className="hidden md:block">
               <div className="relative h-[440px] overflow-hidden [mask-image:linear-gradient(to_bottom,transparent_0%,black_7%,black_93%,transparent_100%)]">
                 <ErrorBoundary
@@ -171,18 +160,15 @@ export default function Docs() {
             </Reveal>
           </div>
 
-          {/* 部分速览条：锚点直达各部分（右端渐隐提示可横滑） */}
-          <div className="flex scrollbar-none overflow-x-auto border-t border-border-light -mx-6 px-6 md:mx-0 md:px-0 [mask-image:linear-gradient(to_right,black_0%,black_94%,transparent_100%)]">
-            {guideParts.map((part) => (
-              <a
-                key={part.num}
-                href={`#part-${part.num}`}
-                className="flex items-baseline gap-1.5 px-4 py-2.5 border-r border-border-light text-[12px] text-muted no-underline hover:text-charcoal hover:bg-charcoal-03 transition-colors whitespace-nowrap flex-shrink-0 first:pl-1 md:first:pl-4"
-              >
-                <span className="tabular-nums text-charcoal/40">{part.num}</span>
-                {part.title}
-              </a>
-            ))}
+          {/* 主操作（原速览条位置）：进入阅读 / 浏览目录 */}
+          <div className="flex flex-wrap items-center gap-3 border-t border-border-light py-5">
+            <Button onClick={() => navigate("/docs/01")}>从篇一开始读</Button>
+            <Button variant="ghost" href="#part-01">
+              浏览全部篇目
+            </Button>
+            <span className="ml-auto hidden md:inline text-[11px] text-muted tracking-[0.18em]">
+              36 ARTICLES · 11 PARTS · FREE
+            </span>
           </div>
         </div>
       </section>
