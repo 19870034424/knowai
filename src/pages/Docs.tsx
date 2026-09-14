@@ -105,10 +105,10 @@ export default function Docs() {
     );
   };
 
-  // 页面先渲染静态卡面，稳定后再挂载 3D 吊牌：物理引擎初始化较重，避免进入页面时卡顿
+  // 让出首帧渲染后再挂载 3D（物理引擎初始化较重，避免进入页面时卡顿）
   const [lanyardMounted, setLanyardMounted] = useState(false);
   useEffect(() => {
-    const t = setTimeout(() => setLanyardMounted(true), 600);
+    const t = setTimeout(() => setLanyardMounted(true), 150);
     return () => clearTimeout(t);
   }, []);
 
