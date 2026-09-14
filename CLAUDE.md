@@ -47,7 +47,8 @@ npm run dev
 
 ## 当前状态
 
-- 文档页 = 《AI Agent 构建指南》系列目录（11 部分 × 36 篇，与飞书系列文档同步）：hero 左文案右深色封面卡（光标倾斜+光泽）+ 部分速览锚点条；篇目卡片点击弹**双栏资料弹窗**（左：所属部分+导读；右：学习资料——文章阅读恒定注入，PPT / 视频 / 代码等往该篇 `resources` 数组加一条即可，kind: article/ppt/video/code/doc，external: true 新窗口打开）；正文页 /docs/:num 读 `build-guide-NN.md`（含本地化配图 /guide-img/）。**飞书内容更新后跑一次 `node scripts/sync-guide.mjs` 即全站同步**；篇一的配套 PPT 讲义在 `public/build-guide/01/`
+- 文档页 = 《AI Agent 构建指南》系列目录（11 部分 × 36 篇，与飞书系列文档同步）：hero 左文案右 **Lanyard 物理吊牌**（three.js + rapier，挂绳垂下的 3D 工牌可拖拽甩动；卡面由 `scripts/gen-card-faces.mjs` 生成，文案改动后重跑该脚本；独立 lazy chunk 不进首屏）+ 部分速览锚点条；篇目卡片点击弹**双栏资料弹窗**（左：所属部分+导读；右：学习资料——文章阅读恒定注入，PPT / 视频 / 代码等往该篇 `resources` 数组加一条即可，kind: article/ppt/video/code/doc，external: true 新窗口打开）；正文页 /docs/:num 读 `build-guide-NN.md`（含本地化配图 /guide-img/）。**飞书内容更新后跑一次 `node scripts/sync-guide.mjs` 即全站同步**；篇一的配套 PPT 讲义在 `public/build-guide/01/`
+- 3D 依赖（three/@react-three/fiber/drei/rapier/meshline）只被 Lanyard 使用；react 需锁 `~19.2.0`（fiber 9 的 peer 上限），勿升 19.3+
 - 作品页 = 陈列式布局：奶油 hero + 双列封面卡网格（封面在 `public/covers/`，无封面作品用点阵排版占位）；作品配置 `introUrl` 后「查看详情」新标签页打开 `public/intro/` 下的静态介绍页（如 weibo-monitor，含 screenshots/ 资源）
 - 首页 Hero：主标题「KnowAI」+ 副标题「驾驭大模型，构建智能体」TrueFocus 逐词聚焦动画（纯 CSS）
 - 首页 Hero 之下：AI 名词滚条（TermTicker）→ 文档/作品双入口大卡（SectionCards）→ 专注方向 6 卡（SkillsSection）→ 提意见深色 CTA（FeedbackSection）→ 两列链接页脚（Footer）

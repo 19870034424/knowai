@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties, type ElementType } from "react";
+import { createElement, useEffect, useRef, useState, type CSSProperties, type ElementType } from "react";
 import { gsap } from "gsap";
 import { SplitText } from "gsap/SplitText";
 
@@ -68,9 +68,5 @@ export default function SplitTextTitle({
     };
   }, [fontsLoaded, text, stagger, duration]);
 
-  return (
-    <Tag ref={ref} className={className} style={style}>
-      {text}
-    </Tag>
-  );
+  return createElement(Tag, { ref, className, style }, text);
 }

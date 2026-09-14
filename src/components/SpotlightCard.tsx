@@ -1,4 +1,4 @@
-import { useRef, type ReactNode, type ElementType } from "react";
+import { createElement, useRef, type ReactNode, type ElementType } from "react";
 import "./SpotlightCard.css";
 
 interface SpotlightCardProps {
@@ -34,9 +34,9 @@ export default function SpotlightCard({
     el.style.setProperty("--spotlight-color", spotlightColor);
   };
 
-  return (
-    <Tag ref={ref} onMouseMove={handleMouseMove} className={`spotlight-card ${className}`} {...rest}>
-      {children}
-    </Tag>
+  return createElement(
+    Tag,
+    { ref, onMouseMove: handleMouseMove, className: `spotlight-card ${className}`, ...rest },
+    children
   );
 }

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode, type ElementType } from "react";
+import { createElement, useEffect, useRef, useState, type ReactNode, type ElementType } from "react";
 
 interface RevealProps {
   children: ReactNode;
@@ -38,15 +38,15 @@ export default function Reveal({ children, delay = 0, className = "", as: Tag = 
     return () => io.disconnect();
   }, []);
 
-  return (
-    <Tag
-      ref={ref}
-      className={`${className} transition-[opacity,transform] duration-700 ease-out will-change-[opacity,transform] ${
+  return createElement(
+    Tag,
+    {
+      ref,
+      className: `${className} transition-[opacity,transform] duration-700 ease-out will-change-[opacity,transform] ${
         visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
-      }`}
-      style={{ transitionDelay: `${delay}ms` }}
-    >
-      {children}
-    </Tag>
+      }`,
+      style: { transitionDelay: `${delay}ms` },
+    },
+    children
   );
 }

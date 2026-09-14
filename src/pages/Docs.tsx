@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Button from "../components/Button";
 import SplitTextTitle from "../components/SplitTextTitle";
@@ -6,11 +6,13 @@ import Magnet from "../components/Magnet";
 import CountUp from "../components/CountUp";
 import Reveal from "../components/Reveal";
 import SpotlightCard from "../components/SpotlightCard";
-import CoverCard from "../components/CoverCard";
 import ArticleModal from "../components/ArticleModal";
 import { guideParts, guideArticles } from "../data/content";
 import usePageTitle from "../hooks/usePageTitle";
 import type { GuideArticle } from "../data/types";
+
+// Lanyard（three.js 物理吊牌）依赖较重，独立 chunk 按需加载，不进文档页首屏关键路径
+const Lanyard = lazy(() => import("../components/Lanyard"));
 
 const publishedCount = guideArticles.filter((a) => a.published).length;
 
@@ -102,7 +104,7 @@ export default function Docs() {
       {/* Hero：左文案右封面卡，底部部分速览条 */}
       <section className="border-b border-border-light overflow-x-clip bg-cream">
         <div className="max-w-[1040px] mx-auto px-6 pt-14 md:pt-16">
-          <div className="grid md:grid-cols-[minmax(0,1.3fr)_auto] gap-10 md:gap-14 items-center pb-14 md:pb-16">
+          <div className="grid md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] gap-8 md:gap-10 items-center pb-14 md:pb-16">
             {/* 左：文案 */}
             <div>
               <Reveal>
@@ -157,9 +159,13 @@ export default function Docs() {
               </Reveal>
             </div>
 
-            {/* 右：封面卡（光标倾斜 + 光泽） */}
-            <Reveal delay={150} className="hidden md:flex justify-center items-center">
-              <CoverCard articleCount={guideArticles.length} />
+            {/* 右：物理吊牌（挂绳 + 可拖拽甩动的 3D 工牌，正面系列卡面） */}
+            <Reveal delay={150} className="hidden md:block">
+              <div className="relative h-[440px] overflow-hidden [mask-image:linear-gradient(to_bottom,transparent_0%,black_7%,black_93%,transparent_100%)]">
+                <Suspense fallback={null}>
+                  <Lanyard />
+                </Suspense>
+              </div>
             </Reveal>
           </div>
 
