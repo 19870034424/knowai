@@ -150,19 +150,23 @@ function Band({
   const frontTex = useTexture(frontImage || BLANK_PIXEL);
   const backTex = useTexture(backImage || BLANK_PIXEL);
 
-  // 把正/背面图合成进卡牌图集（保留原贴图的卡缘）
+  // 把正/背面图合成进卡牌图集（保留原贴图的卡缘）。
+  // 2 倍超采样：烘焙图集分辨率有限，翻倍合成让卡面文字保持锐利
   const cardMap = useMemo(() => {
     const baseMap = materials.base.map;
     if (!frontImage && !backImage) return baseMap;
 
     const baseImg = baseMap.image;
-    const W = baseImg.width;
-    const H = baseImg.height;
+    const SS = 2;
+    const W = baseImg.width * SS;
+    const H = baseImg.height * SS;
     const canvas = document.createElement("canvas");
     canvas.width = W;
     canvas.height = H;
     const ctx = canvas.getContext("2d");
     if (!ctx) return baseMap;
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
     ctx.drawImage(baseImg, 0, 0, W, H);
 
     const drawFitted = (img: HTMLImageElement | HTMLCanvasElement | ImageBitmap, rect: typeof FRONT_UV_RECT) => {
@@ -309,7 +313,7 @@ function Band({
         {createElement("meshLineGeometry")}
         {createElement("meshLineMaterial", {
           color: "white",
-          depthTest: false,
+          depthTest: true,
           resolution: isMobile ? [1000, 2000] : [1000, 1000],
           useMap: 1,
           map: texture,
