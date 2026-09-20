@@ -1,7 +1,6 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Button from "../components/Button";
-import SplitTextTitle from "../components/SplitTextTitle";
 import CountUp from "../components/CountUp";
 import Reveal from "../components/Reveal";
 import SpotlightCard from "../components/SpotlightCard";
@@ -136,12 +135,11 @@ export default function Docs() {
                   <span className="hidden sm:inline">36 ARTICLES · 11 PARTS</span>
                 </div>
               </Reveal>
-              <SplitTextTitle
-                text="AI Agent 构建指南"
-                className="text-[clamp(40px,6vw,72px)] font-semibold text-charcoal leading-[1.08] tracking-[-0.025em] m-0 mb-4"
-                stagger={0.035}
-                duration={0.85}
-              />
+              <Reveal>
+                <h1 className="text-[clamp(40px,6vw,72px)] font-semibold text-charcoal leading-[1.08] tracking-[-0.025em] m-0 mb-4">
+                  AI Agent 构建指南
+                </h1>
+              </Reveal>
               <Reveal delay={120}>
                 <p className="text-[15px] md:text-base text-muted leading-relaxed max-w-[520px] m-0 mb-7">
                   从一条公式出发——Agent = LLM + 上下文 + 工具，用 36 篇完整走完从构建、评估、

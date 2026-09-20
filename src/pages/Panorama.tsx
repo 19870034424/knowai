@@ -1,6 +1,5 @@
 import { useNavigate } from "react-router-dom";
 import Button from "../components/Button";
-import SplitTextTitle from "../components/SplitTextTitle";
 import Reveal from "../components/Reveal";
 import PanoramaLayers from "../components/PanoramaLayers";
 import { LAYERS, itemCount } from "../data/panorama";
@@ -21,12 +20,11 @@ export default function Panorama() {
               <span className="hidden sm:inline">{LAYERS.length} LAYERS · {itemCount} CONCEPTS</span>
             </div>
           </Reveal>
-          <SplitTextTitle
-            text="大模型技术全景图"
-            className="text-[clamp(38px,5.6vw,68px)] font-semibold text-charcoal leading-[1.08] tracking-[-0.025em] m-0 mb-4"
-            stagger={0.035}
-            duration={0.85}
-          />
+          <Reveal>
+            <h1 className="text-[clamp(38px,5.6vw,68px)] font-semibold text-charcoal leading-[1.08] tracking-[-0.025em] m-0 mb-4">
+              大模型技术全景图
+            </h1>
+          </Reveal>
           <Reveal delay={120}>
             <p className="text-[15px] md:text-base text-muted leading-relaxed max-w-[560px] m-0">
               一张图看懂大模型技术的整片大陆：从预训练到 Agent 的八个层级、
