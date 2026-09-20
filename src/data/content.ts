@@ -18,26 +18,17 @@ export const projects: Project[] = [
     links: { source: "https://github.com/19870034424/weibo-hotsearch-analysis" },
   },
   {
-    id: "p8",
-    title: "DocMind · AI 文档阅读助手",
+    id: "zhixueban",
+    title: "智学伴 DocMind · RAG 智能教学辅助平台",
     description:
-      "基于 RAG 的教学辅助平台：上传教材，自动构建知识图谱、生成阅读报告、混合检索智能问答。",
+      "上传教材课件，自动解析建库：知识图谱、批判性阅读报告、可溯源多轮问答与 ReAct Agent 深度问答。",
     longDescription:
-      "一个面向教学场景的完整 RAG 应用：上传 PDF / Word / Markdown 教材后，系统用 MinerU 解析、langchain 分块、本地 BGE 模型离线嵌入，检索端采用 BM25 + Milvus 向量 + RRF 融合的混合检索，在文档基础上进行智能问答。\n\n两个特色能力：一是知识图谱——LLM 抽取课程概念与关系，D3 力导向图可视化；二是阅读报告——按「评估 → 拆解 → 批判 → 读者指南」四步生成，附可信度评分，长文档还能勾选章节定向分析。\n\n工程上：SQLite 持久化文档、报告与对话历史，嵌入完全本地离线，LLM 层通过 OpenAI 兼容接口同时支持 DeepSeek 与通义千问。前端 React 18 + TypeScript + Vite。",
+      "面向教学场景独立设计开发的全栈 RAG 平台，围绕教学文档「章节层级复杂、概念密度高、长文档跨章节检索难、AI 回答不可信」四大痛点做系统性工程落地。\n\n核心能力：MinerU 离线解析 PDF/DOCX/PPTX/MD（公式与表格还原率 95%+，完整保留标题路径与页码）；自研三层混合检索——bge-m3 向量 + BM25 双路召回、RRF 融合、bge-reranker CrossEncoder 精排（GPU 端到端 0.1s）；幻觉控制——输入消毒、三种不确定性处理规则、回答强制以 [片段N] 标注出处并高亮原文；「评估 → 拆解 → 批判 → 指南」四步流程的批判性阅读报告；内置 6 个工具、最多 8 轮循环的 ReAct Agent 深度问答。\n\n生产级工程化：SQLite 任务队列状态机（原子认领、并发限流、超时熔断、失败重试）、request_id 全链路可观测 + JSONL 指标打点、LLM 统一容错层（超时重试、降级回退、每日 token 预算）；检索质量用 MRR / Recall@5 / NDCG / MAP 系统评估，125 项测试全部通过。",
     category: "AI 工具",
-    tags: ["RAG", "FastAPI", "Milvus", "知识图谱"],
-    image: "/covers/docmind.svg",
-  },
-  {
-    id: "p9",
-    title: "行业信息助手 · 深度研究 Agent",
-    description:
-      "LangGraph 多 Agent 协作的端到端深度研究助手：规划、搜索、分析、报告、对抗式审核闭环。",
-    longDescription:
-      "面向行业分析场景的 AI 深度研究助手，用 LangGraph 六节点状态机构建「规划 → 搜索 → 分析 → 撰写 → 审核」的端到端闭环：ChiefArchitect 规划大纲与假设，DeepScout 并行搜索并递归追溯信源，DataAnalyst 与 CodeWizard 完成数据分析和图表生成，LeadWriter 撰写报告，CriticMaster 对抗式质检，条件边根据审核结果自动路由 Revise / Re-Research。\n\n工程要点：全网搜索与本地 Milvus 知识库双通道检索，搜索结果结构化为带可信度评分的 Fact 并做语义指纹去重；Text2SQL 采用黑名单 + SELECT-only 白名单双层安全校验，参数化执行防注入；Checkpoint 持久化到 PostgreSQL 支持中断恢复；执行过程经 SSE 实时流式推送，可按阶段展示进度与工具调用。\n\n量化成果：SQL 生成准确率 88% → 100%，端到端复杂任务完成率 38% → 91%，7 类危险操作拦截率 100%，系统可用率 99.6%。",
-    category: "AI 工具",
-    tags: ["LangGraph", "Multi-Agent", "Text2SQL", "FastAPI"],
-    image: "/covers/industry-assistant.svg",
+    tags: ["RAG", "FastAPI", "Milvus", "React", "知识图谱"],
+    image: "/covers/zhixueban.webp",
+    introUrl: "/intro/zhixueban.html",
+    links: { source: "https://github.com/19870034424/DocMind" },
   },
 ];
 
