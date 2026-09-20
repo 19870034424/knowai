@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Button from "../components/Button";
 import SplitTextTitle from "../components/SplitTextTitle";
@@ -105,8 +105,23 @@ export default function Docs() {
     );
   };
 
-  // 分包已在应用启动时预取，直接挂载 3D 吊牌
-
+  // 让文字入场动画先跑两帧、3D 初始化稍后接管：
+  // 物理引擎/wasm/WebGL 初始化与入场动画抢主线程会造成点击导航瞬间的冻结感
+  const [lanyardMounted, setLanyardMounted] = useState(false);
+  useEffect(() => {
+    let timer = 0;
+    let raf2 = 0;
+    const raf1 = requestAnimationFrame(() => {
+      raf2 = requestAnimationFrame(() => {
+        timer = setTimeout(() => setLanyardMounted(true), 200);
+      });
+    });
+    return () => {
+      cancelAnimationFrame(raf1);
+      cancelAnimationFrame(raf2);
+      clearTimeout(timer);
+    };
+  }, []);
   return (
     <div>
       {/* Hero：左文案右封面卡，底部部分速览条 */}
@@ -157,9 +172,11 @@ export default function Docs() {
             <Reveal delay={150} className="hidden md:block">
               <div className="relative h-[440px] overflow-hidden [mask-image:linear-gradient(to_bottom,transparent_0%,black_7%,black_93%,transparent_100%)]">
                 <ErrorBoundary fallback={null}>
-                  <Suspense fallback={null}>
-                    <Lanyard />
-                  </Suspense>
+                  {lanyardMounted && (
+                    <Suspense fallback={null}>
+                      <Lanyard />
+                    </Suspense>
+                  )}
                 </ErrorBoundary>
               </div>
             </Reveal>
