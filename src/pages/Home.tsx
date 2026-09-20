@@ -9,11 +9,12 @@ import TrueFocus from "../components/TrueFocus";
 import { siteConfig } from "../data/content";
 import usePageTitle from "../hooks/usePageTitle";
 
-// 首页 Hero 右侧漂移墙的图块：用站内真实作品封面填充（自包含，无外部图源）
+// 首页 Hero 右侧漂移墙的图块：用站内真实作品封面与指南章节截图填充（自包含，无外部图源）
 const heroWallTiles: DriftWallItem[] = [
-  { image: "/covers/docmind.svg", title: "DocMind · AI 文档阅读助手" },
-  { image: "/covers/industry-assistant.svg", title: "行业信息助手 · 深度研究 Agent" },
-  { image: "/covers/weibo-monitor.webp", title: "微博热搜实时监控系统" },
+  { image: "/covers/zhixueban.webp", title: "智学伴 DocMind · RAG 智能教学辅助平台", href: "/intro/zhixueban.html" },
+  { image: "/covers/weibo-monitor.webp", title: "微博热搜实时监控系统", href: "/works" },
+  { image: "/covers/guide-01.webp", title: "AI Agent 构建指南 · 拆解 Agent 的核心公式", href: "/docs/01" },
+  { image: "/covers/guide-02.webp", title: "AI Agent 构建指南 · 让 Agent 可靠地跑起来", href: "/docs/02" },
 ];
 const heroWallItems = Array.from({ length: 15 }, (_, i) => heroWallTiles[i % heroWallTiles.length]);
 
