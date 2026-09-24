@@ -39,7 +39,7 @@ npm run dev
 
 - 背景只用 `#f7f4ed`，禁止纯白 `#ffffff`
 - 卡片与底色同色（`bg-cream`），用 `1px solid` 深灰线（`border-charcoal/40`）界定，不加 box-shadow
-- 不引入彩色点缀：装饰、徽标只用黑/灰/奶油，黄、橙等彩色一律不用；`.marker` 马克笔高亮为中性灰
+- 不引入彩色点缀：装饰、徽标只用黑/灰/奶油，黄、橙等彩色一律不用；`.marker` 马克笔高亮为中性灰。**唯一豁免**：全景图组件 `PanoramaGraph`（低饱和暖色泳道主题色 + 关系连线语义色，参考 mmh1.top 全景视图，站主 2026-09 确认）
 - 暗色按钮必须使用 `.btn-inset` 的 inset shadow
 - 最大字重 700：标题可用 `font-bold`（700），正文/其它用 `font-semibold`（600）及以下
 - 标题 ≥36px 才使用负 letter-spacing
@@ -48,8 +48,10 @@ npm run dev
 ## 当前状态
 
 - 文档页 = 《AI Agent 构建指南》系列目录（11 部分 × 36 篇，与飞书系列文档同步）：hero 左文案右 **Lanyard 物理吊牌**（three.js + rapier，挂绳垂下的 3D 工牌可拖拽甩动；卡面由 `scripts/gen-card-faces.mjs` 生成，文案改动后重跑该脚本；独立 lazy chunk 不进首屏）+ 部分速览锚点条；篇目卡片点击弹**双栏资料弹窗**（左：所属部分+导读；右：学习资料——文章阅读恒定注入，PPT / 视频 / 代码等往该篇 `resources` 数组加一条即可，kind: article/ppt/video/code/doc，external: true 新窗口打开）；正文页 /docs/:num 读 `build-guide-NN.md`（含本地化配图 /guide-img/）。**飞书内容更新后跑一次 `node scripts/sync-guide.mjs` 即全站同步**；篇一的配套 PPT 讲义在 `public/build-guide/01/`
+- 全景图 = `PanoramaGraph` 图谱视图（/panorama 独立页与文档页原地切换共用）：8 条主题色泳道 + 胶囊概念节点 + 跨线关联；数据在 `src/data/panorama.ts`（`color` 泳道主题色、`core` 核心概念、`row` 蛇形第二行、`LINKS[].type` 六种关系语义、`RELATION_META` 关系色）。悬停/点按概念浮出释义并按关系类型点亮关联曲线；跨线关联默认隐藏、悬停才画出（同参考站）
 - 3D 依赖（three/@react-three/fiber/drei/rapier/meshline）只被 Lanyard 使用；react 需锁 `~19.2.0`（fiber 9 的 peer 上限），勿升 19.3+
 - 作品页 = 陈列式布局：奶油 hero + 双列封面卡网格（封面在 `public/covers/`，无封面作品用点阵排版占位）；作品配置 `introUrl` 后「查看详情」新标签页打开 `public/intro/` 下的静态介绍页（如 weibo-monitor，含 screenshots/ 资源）
+- 作品三 =「樱花山谷 Sakura River Valley」（id `sakura-valley`）：Three.js 实时 3D 场景静态子站，整包放在 `public/boat/`（线上 `/boat/`），`introUrl: "/boat/"` 直接新标签打开场景本身。注意：`boat/assets/*.gz` 是应用层 gzip、由场景 JS 自行解压，**服务端不能对这些文件设 `Content-Encoding: gzip`**（现 Nginx 无 gzip_static、gzip_types 不含 octet-stream，天然安全，改 Nginx 时勿破坏）；`public/` 已加入 oxlint 忽略（`--ignore-pattern public/`），子站文件勿被格式化/改写
 - 首页 Hero：主标题「KnowAI」+ 副标题「驾驭大模型，构建智能体」TrueFocus 逐词聚焦动画（纯 CSS）
 - 首页 Hero 之下：AI 名词滚条（TermTicker）→ 文档/作品双入口大卡（SectionCards）→ 专注方向 6 卡（SkillsSection）→ 提意见深色 CTA（FeedbackSection）→ 两列链接页脚（Footer）
 - 响应式适配完成

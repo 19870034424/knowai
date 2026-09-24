@@ -1,22 +1,62 @@
 /** 大模型技术全景图：技术层级与关键概念（静态策展内容，与站点系列主题对应） */
-export const LAYERS: {
+
+/** 跨线关联类型（连线颜色语义，与图例一致） */
+export type RelationType = "pre" | "mech" | "para" | "sol" | "contrast" | "cross";
+
+export const RELATION_META: Record<
+  RelationType,
+  { label: string; color: string; dashed: boolean }
+> = {
+  pre: { label: "前置 · 先学这个", color: "#2f9e8f", dashed: false },
+  mech: { label: "机制 · 它的内部一环", color: "#d9704f", dashed: false },
+  para: { label: "平行 · 同层可对比", color: "#8b7bb8", dashed: true },
+  sol: { label: "方案 · 用来解决它", color: "#57a05f", dashed: false },
+  contrast: { label: "对照 · 易混/可替代", color: "#d9a62e", dashed: true },
+  cross: { label: "跨主题 · 连接另一片", color: "#4a90c2", dashed: true },
+};
+
+export interface PanoramaItem {
+  name: string;
+  desc: string;
+  /** 核心概念：胶囊填充本线主题色 */
+  core?: boolean;
+  /** 所在行：偶数行从左到右，奇数行右对齐蛇形回流（0/1/2） */
+  row?: number;
+}
+
+export interface PanoramaLayer {
   num: string;
   title: string;
   en: string;
   desc: string;
-  items: { name: string; desc: string }[];
-}[] = [
+  /** 本线主题色（贯穿线、核心概念、悬停高亮） */
+  color: string;
+  items: PanoramaItem[];
+}
+
+export const LAYERS: PanoramaLayer[] = [
   {
     num: "01",
     title: "基础与预训练",
     en: "PRETRAINING",
-    desc: "一切从这里开始：把海量文本压缩成一个会「接话」的神经网络",
+    desc: "一切从这里开始：架构、数据与规模定律，把海量文本压成一个会「接话」的神经网络",
+    color: "#2f9e8f",
     items: [
-      { name: "Transformer", desc: "注意力驱动的现代大模型基石架构" },
-      { name: "Scaling Laws", desc: "数据、参数与算力的增长规律" },
-      { name: "Tokenization", desc: "把文本切成模型可读的最小单元" },
-      { name: "数据工程", desc: "清洗、去重与配比决定模型上限" },
-      { name: "混合专家 MoE", desc: "稀疏激活：参数大而推理算力省" },
+      { name: "Transformer", desc: "注意力驱动的现代大模型基石架构", core: true },
+      { name: "注意力机制", desc: "让每个 token 看见其它所有 token" },
+      { name: "位置编码", desc: "告诉模型词与词的先后顺序" },
+      { name: "前馈网络", desc: "注意力之外的逐位置变换层" },
+      { name: "残差与归一化", desc: "深网络稳定训练的两大配件" },
+      { name: "编码器与解码器", desc: "理解与生成任务的双塔结构", row: 1 },
+      { name: "GPT 与 BERT", desc: "自回归与掩码预训练两条路线", row: 1 },
+      { name: "主流开源模型", desc: "Llama / Qwen / DeepSeek 家族", row: 1 },
+      { name: "混合专家 MoE", desc: "稀疏激活：参数大而推理算力省", row: 1 },
+      { name: "自回归生成", desc: "逐 token 接龙式的生成方式", row: 1 },
+      { name: "Scaling Laws", desc: "数据、参数与算力的增长规律", row: 2 },
+      { name: "Tokenization", desc: "把文本切成模型可读的最小单元", row: 2 },
+      { name: "数据工程", desc: "清洗、去重与配比决定模型上限", row: 2 },
+      { name: "预训练目标", desc: "下一个 token 预测与掩码填空", row: 2 },
+      { name: "涌现能力", desc: "规模跨过阈值后出现的新技能", row: 2 },
     ],
   },
   {
@@ -24,12 +64,21 @@ export const LAYERS: {
     title: "对齐与后训练",
     en: "POST-TRAINING",
     desc: "让「会接话」的模型变成「会做事」的助手",
+    color: "#57a05f",
     items: [
       { name: "SFT 监督微调", desc: "用高质量示范教模型按规矩做事" },
-      { name: "RLHF", desc: "人类反馈强化学习，对齐人的偏好" },
+      { name: "LoRA 微调", desc: "冻结底座、只训低秩插值" },
+      { name: "RLHF", desc: "人类反馈强化学习，对齐人的偏好", core: true },
       { name: "DPO", desc: "免奖励模型的直接偏好优化" },
       { name: "奖励模型", desc: "给回答打分，驱动强化学习闭环" },
-      { name: "知识蒸馏", desc: "把大模型能力压缩进小模型" },
+      { name: "指令数据集", desc: "教模型听懂指令的示范集", row: 1 },
+      { name: "偏好数据", desc: "人类偏好对的收集与标注", row: 1 },
+      { name: "过程奖励模型", desc: "给推理步骤打分而非只看结果", row: 1 },
+      { name: "知识蒸馏", desc: "把大模型能力压缩进小模型", row: 1 },
+      { name: "安全对齐", desc: "拒答、越狱防护与价值观对齐", row: 1 },
+      { name: "RLAIF", desc: "用 AI 反馈替代人类标注", row: 2 },
+      { name: "拒绝采样", desc: "采最好样本再微调的简化 RL", row: 2 },
+      { name: "合成数据", desc: "用模型生成数据再训练模型", row: 2 },
     ],
   },
   {
@@ -37,12 +86,20 @@ export const LAYERS: {
     title: "提示与上下文工程",
     en: "CONTEXT ENGINEERING",
     desc: "上下文是 Agent 的第一性约束：模型只能基于它看到的信息做决策",
+    color: "#8465c0",
     items: [
-      { name: "系统提示词", desc: "定义 Agent 的身份、规则与流程" },
+      { name: "系统提示词", desc: "定义 Agent 的身份、规则与流程", core: true },
+      { name: "Zero-shot", desc: "不给示例直接下指令" },
       { name: "Few-shot 示例", desc: "少量高质量示范显著提升效果" },
-      { name: "KV Cache", desc: "前缀缓存：降延迟也降成本" },
-      { name: "上下文压缩", desc: "历史太长时的分层取舍艺术" },
-      { name: "Agent Skills", desc: "按需加载的能力包与渐进式披露" },
+      { name: "角色扮演", desc: "给模型一个身份再对话" },
+      { name: "提示词链", desc: "把大任务拆成多步提示串联" },
+      { name: "KV Cache", desc: "前缀缓存：降延迟也降成本", row: 1 },
+      { name: "上下文窗口", desc: "模型一次性能看多长的文本", row: 1 },
+      { name: "上下文压缩", desc: "历史太长时的分层取舍艺术", row: 1 },
+      { name: "Agent Skills", desc: "按需加载的能力包与渐进式披露", row: 1 },
+      { name: "结构化输出", desc: "稳定生成合法 JSON 与函数调用", row: 1 },
+      { name: "多轮对话", desc: "跨轮次的会话状态管理", row: 2 },
+      { name: "长上下文", desc: "超长窗口的能力边界与代价", row: 2 },
     ],
   },
   {
@@ -50,12 +107,23 @@ export const LAYERS: {
     title: "记忆与知识",
     en: "MEMORY & RAG",
     desc: "让 Agent 跨会话记住你，并随时查阅它没学过的知识",
+    color: "#4a90c2",
     items: [
-      { name: "RAG", desc: "检索增强生成：外挂一个知识库" },
+      { name: "RAG", desc: "检索增强生成：外挂一个知识库", core: true },
+      { name: "文档解析", desc: "PDF / 网页转结构化文本" },
+      { name: "分块 Chunking", desc: "把文档切成适合检索的片段" },
       { name: "Embedding", desc: "语义向量化，让相似度可计算" },
-      { name: "混合检索", desc: "向量 + 关键词双路召回融合" },
-      { name: "重排序 Rerank", desc: "精排：把最相关的知识排到最前" },
-      { name: "知识图谱", desc: "超越扁平文本的结构化知识组织" },
+      { name: "向量数据库", desc: "存 Embedding、算相似度" },
+      { name: "相似度检索", desc: "余弦等向量相似度召回", row: 1 },
+      { name: "混合检索", desc: "向量 + 关键词双路召回融合", row: 1 },
+      { name: "重排序 Rerank", desc: "精排：把最相关的知识排到最前", row: 1 },
+      { name: "知识图谱", desc: "超越扁平文本的结构化知识组织", row: 1 },
+      { name: "GraphRAG", desc: "图谱增强的检索与生成", row: 1 },
+      { name: "Agentic RAG", desc: "让 Agent 自主决定检索策略", row: 2 },
+      { name: "多路召回", desc: "关键词/向量/图谱多路并发", row: 2 },
+      { name: "记忆分层", desc: "短期、长期与固定记忆的分层", row: 2 },
+      { name: "会话记忆", desc: "单次会话内的上下文延续", row: 2 },
+      { name: "幻觉与溯源", desc: "一本正经胡说与来源可查", row: 2 },
     ],
   },
   {
@@ -63,12 +131,21 @@ export const LAYERS: {
     title: "工具与智能体",
     en: "TOOLS & AGENT",
     desc: "工具是 Agent 的手脚，规划是它的大脑皮层",
+    color: "#d96a45",
     items: [
-      { name: "Function Calling", desc: "让模型学会调用外部工具" },
+      { name: "Function Calling", desc: "让模型学会调用外部工具", core: true },
       { name: "MCP 协议", desc: "工具与数据源的开放连接协议" },
       { name: "ReAct 循环", desc: "思考 → 行动 → 观察的迭代" },
-      { name: "多 Agent 协作", desc: "上下文共享与协作拓扑设计" },
-      { name: "Computer Use", desc: "操控图形界面完成真实任务" },
+      { name: "任务规划", desc: "把目标拆解成可执行的步骤" },
+      { name: "规划与反思", desc: "先规划、再复盘修正的循环" },
+      { name: "多 Agent 协作", desc: "上下文共享与协作拓扑设计", row: 1 },
+      { name: "Computer Use", desc: "操控图形界面完成真实任务", row: 1 },
+      { name: "Agent 记忆", desc: "短期上下文与长期记忆分层", row: 1 },
+      { name: "沙箱执行", desc: "代码与操作的隔离运行环境", row: 1 },
+      { name: "Agent 框架", desc: "LangChain / LlamaIndex 等脚手架", row: 1 },
+      { name: "工作流编排", desc: "把节点串成可运维的流水线", row: 2 },
+      { name: "人机协同", desc: "关键节点交人确认的 HITL", row: 2 },
+      { name: "自主性分级", desc: "从 L1 工具到 L5 自主的刻度", row: 2 },
     ],
   },
   {
@@ -76,12 +153,20 @@ export const LAYERS: {
     title: "推理与解码",
     en: "REASONING",
     desc: "从「背答案」到「一步步想」：推理能力与推理成本的两个前沿",
+    color: "#d99a3d",
     items: [
-      { name: "思维链 CoT", desc: "让模型分步推理再下结论" },
+      { name: "思维链 CoT", desc: "让模型分步推理再下结论", core: true },
+      { name: "推理模型", desc: "o1 / R1 式思考型模型的训练范式" },
       { name: "流式输出", desc: "首 token 延迟与打字机体验" },
+      { name: "采样与温度", desc: "temperature 与 top-p 的取舍" },
       { name: "投机解码", desc: "小模型打草稿、大模型验证" },
-      { name: "量化与蒸馏", desc: "更小、更快、更便宜地部署" },
-      { name: "推理服务化", desc: "vLLM 等框架的吞吐优化" },
+      { name: "量化与蒸馏", desc: "更小、更快、更便宜地部署", row: 1 },
+      { name: "推理服务化", desc: "vLLM 等框架的吞吐优化", row: 1 },
+      { name: "连续批处理", desc: "请求级动态拼批提吞吐", row: 1 },
+      { name: "显存计算", desc: "权重 / KV / 激活的显存账本", row: 1 },
+      { name: "本地部署", desc: "Ollama 等一行命令跑起来", row: 1 },
+      { name: "成本核算", desc: "token 单价、缓存命中与路由", row: 2 },
+      { name: "测试时扩展", desc: "推理时多算换更准", row: 2 },
     ],
   },
   {
@@ -89,11 +174,18 @@ export const LAYERS: {
     title: "多模态与实时",
     en: "MULTIMODAL",
     desc: "从文本走向声音、画面与实时世界",
+    color: "#d76e86",
     items: [
-      { name: "视觉理解", desc: "看懂图像、文档与软件界面" },
+      { name: "视觉理解", desc: "看懂图像、文档与软件界面", core: true },
+      { name: "视觉语言模型", desc: "图文一体理解的多模态底座" },
+      { name: "图像生成", desc: "文生图与对话式图像编辑" },
       { name: "语音三范式", desc: "级联、端到端与全双工的取舍" },
       { name: "实时交互", desc: "流式感知与低延迟对话" },
-      { name: "机器人操作", desc: "从对话走向真实世界控制" },
+      { name: "文生视频", desc: "从文本直接生成视频", row: 1 },
+      { name: "视频理解", desc: "带时间维度的长视频内容理解", row: 1 },
+      { name: "全双工对话", desc: "边听边说的实时语音交互", row: 1 },
+      { name: "具身智能", desc: "感知-决策-行动闭环的物理智能体", row: 1 },
+      { name: "机器人操作", desc: "从对话走向真实世界控制", row: 1 },
     ],
   },
   {
@@ -101,14 +193,166 @@ export const LAYERS: {
     title: "评估与工程",
     en: "EVALUATION",
     desc: "没有评估就没有迭代：可验证性是一切改进的前提",
+    color: "#bf5245",
     items: [
-      { name: "LLM-as-a-Judge", desc: "用模型评模型，规模化质检" },
+      { name: "LLM-as-a-Judge", desc: "用模型评模型，规模化质检", core: true },
       { name: "基准与数据集", desc: "任务数据集决定评估上限" },
+      { name: "主流基准", desc: "MMLU / HumanEval 等标尺" },
       { name: "统计显著性", desc: "别被随机波动骗了" },
-      { name: "可观测性", desc: "轨迹、成本与延迟的全链路监控" },
       { name: "仿真与消融", desc: "用模拟环境做归因和 AB 实验" },
+      { name: "可观测性", desc: "轨迹、成本与延迟的全链路监控", row: 1 },
+      { name: "红队测试", desc: "主动攻击自家系统找漏洞", row: 1 },
+      { name: "提示注入与越狱", desc: "诱导模型违反规则的两类攻击", row: 1 },
+      { name: "内容护栏", desc: "输入输出两侧的安全过滤", row: 1 },
+      { name: "成本优化", desc: "质量-延迟-成本的三角权衡", row: 1 },
+      { name: "数据飞轮", desc: "评估反馈驱动数据持续迭代", row: 2 },
+      { name: "API 服务封装", desc: "把模型能力包成稳定接口", row: 2 },
+      { name: "灰度发布", desc: "小流量验证再全量上线", row: 2 },
     ],
   },
+];
+
+/** 跨线关联（悬停时才点亮并画出）：from/to 为概念名，type 决定连线颜色与虚实 */
+export const LINKS: { from: string; to: string; type: RelationType }[] = [
+  // —— 01 基础与预训练 ——
+  { from: "Transformer", to: "注意力机制", type: "mech" },
+  { from: "注意力机制", to: "位置编码", type: "mech" },
+  { from: "注意力机制", to: "前馈网络", type: "para" },
+  { from: "Transformer", to: "残差与归一化", type: "mech" },
+  { from: "编码器与解码器", to: "GPT 与 BERT", type: "para" },
+  { from: "GPT 与 BERT", to: "自回归生成", type: "mech" },
+  { from: "预训练目标", to: "自回归生成", type: "mech" },
+  { from: "Transformer", to: "混合专家 MoE", type: "para" },
+  { from: "主流开源模型", to: "推理服务化", type: "cross" },
+  { from: "主流开源模型", to: "本地部署", type: "pre" },
+  { from: "主流开源模型", to: "混合专家 MoE", type: "para" },
+  { from: "Scaling Laws", to: "涌现能力", type: "mech" },
+  { from: "涌现能力", to: "思维链 CoT", type: "cross" },
+  { from: "Tokenization", to: "Embedding", type: "pre" },
+  { from: "数据工程", to: "基准与数据集", type: "contrast" },
+  { from: "数据工程", to: "数据飞轮", type: "mech" },
+
+  // —— 02 对齐与后训练 ——
+  { from: "SFT 监督微调", to: "指令数据集", type: "mech" },
+  { from: "LoRA 微调", to: "SFT 监督微调", type: "para" },
+  { from: "LoRA 微调", to: "量化与蒸馏", type: "contrast" },
+  { from: "RLHF", to: "奖励模型", type: "mech" },
+  { from: "DPO", to: "RLHF", type: "para" },
+  { from: "DPO", to: "偏好数据", type: "mech" },
+  { from: "拒绝采样", to: "SFT 监督微调", type: "mech" },
+  { from: "RLAIF", to: "RLHF", type: "para" },
+  { from: "RLAIF", to: "LLM-as-a-Judge", type: "mech" },
+  { from: "过程奖励模型", to: "推理模型", type: "mech" },
+  { from: "知识蒸馏", to: "量化与蒸馏", type: "contrast" },
+  { from: "合成数据", to: "指令数据集", type: "mech" },
+  { from: "合成数据", to: "数据飞轮", type: "mech" },
+  { from: "偏好数据", to: "数据飞轮", type: "mech" },
+  { from: "安全对齐", to: "内容护栏", type: "sol" },
+  { from: "安全对齐", to: "红队测试", type: "sol" },
+  { from: "SFT 监督微调", to: "Few-shot 示例", type: "contrast" },
+  { from: "RAG", to: "SFT 监督微调", type: "contrast" },
+
+  // —— 03 提示与上下文工程 ——
+  { from: "系统提示词", to: "Function Calling", type: "pre" },
+  { from: "角色扮演", to: "系统提示词", type: "mech" },
+  { from: "Zero-shot", to: "Few-shot 示例", type: "para" },
+  { from: "Few-shot 示例", to: "提示词链", type: "mech" },
+  { from: "提示词链", to: "思维链 CoT", type: "para" },
+  { from: "上下文窗口", to: "KV Cache", type: "mech" },
+  { from: "上下文窗口", to: "上下文压缩", type: "mech" },
+  { from: "长上下文", to: "KV Cache", type: "pre" },
+  { from: "长上下文", to: "上下文压缩", type: "mech" },
+  { from: "KV Cache", to: "流式输出", type: "mech" },
+  { from: "KV Cache", to: "推理服务化", type: "mech" },
+  { from: "Agent Skills", to: "MCP 协议", type: "mech" },
+  { from: "Agent Skills", to: "上下文压缩", type: "mech" },
+  { from: "结构化输出", to: "Function Calling", type: "pre" },
+  { from: "上下文压缩", to: "多 Agent 协作", type: "mech" },
+  { from: "多轮对话", to: "会话记忆", type: "pre" },
+  { from: "多轮对话", to: "上下文窗口", type: "mech" },
+  { from: "提示注入与越狱", to: "系统提示词", type: "cross" },
+
+  // —— 04 记忆与知识（RAG 全链路） ——
+  { from: "RAG", to: "文档解析", type: "mech" },
+  { from: "RAG", to: "分块 Chunking", type: "mech" },
+  { from: "RAG", to: "Embedding", type: "mech" },
+  { from: "RAG", to: "重排序 Rerank", type: "mech" },
+  { from: "文档解析", to: "分块 Chunking", type: "pre" },
+  { from: "分块 Chunking", to: "Embedding", type: "pre" },
+  { from: "Embedding", to: "向量数据库", type: "pre" },
+  { from: "向量数据库", to: "相似度检索", type: "pre" },
+  { from: "相似度检索", to: "混合检索", type: "para" },
+  { from: "混合检索", to: "重排序 Rerank", type: "pre" },
+  { from: "多路召回", to: "混合检索", type: "mech" },
+  { from: "GraphRAG", to: "RAG", type: "mech" },
+  { from: "GraphRAG", to: "知识图谱", type: "mech" },
+  { from: "知识图谱", to: "向量数据库", type: "contrast" },
+  { from: "Agentic RAG", to: "RAG", type: "mech" },
+  { from: "Agentic RAG", to: "任务规划", type: "pre" },
+  { from: "RAG", to: "幻觉与溯源", type: "sol" },
+  { from: "幻觉与溯源", to: "LLM-as-a-Judge", type: "cross" },
+  { from: "重排序 Rerank", to: "LLM-as-a-Judge", type: "mech" },
+  { from: "记忆分层", to: "Agent 记忆", type: "mech" },
+  { from: "会话记忆", to: "记忆分层", type: "mech" },
+  { from: "Agent 记忆", to: "RAG", type: "mech" },
+
+  // —— 05 工具与智能体 ——
+  { from: "Function Calling", to: "MCP 协议", type: "mech" },
+  { from: "Function Calling", to: "沙箱执行", type: "mech" },
+  { from: "ReAct 循环", to: "思维链 CoT", type: "pre" },
+  { from: "ReAct 循环", to: "任务规划", type: "para" },
+  { from: "规划与反思", to: "ReAct 循环", type: "mech" },
+  { from: "规划与反思", to: "推理模型", type: "mech" },
+  { from: "多 Agent 协作", to: "任务规划", type: "mech" },
+  { from: "多 Agent 协作", to: "可观测性", type: "sol" },
+  { from: "Agent 框架", to: "MCP 协议", type: "mech" },
+  { from: "Agent 框架", to: "多 Agent 协作", type: "para" },
+  { from: "Agent 框架", to: "工作流编排", type: "mech" },
+  { from: "任务规划", to: "工作流编排", type: "mech" },
+  { from: "人机协同", to: "工作流编排", type: "mech" },
+  { from: "自主性分级", to: "人机协同", type: "mech" },
+  { from: "Computer Use", to: "视觉理解", type: "mech" },
+  { from: "沙箱执行", to: "Computer Use", type: "mech" },
+
+  // —— 06 推理与解码 ——
+  { from: "思维链 CoT", to: "推理模型", type: "mech" },
+  { from: "测试时扩展", to: "推理模型", type: "mech" },
+  { from: "测试时扩展", to: "成本核算", type: "contrast" },
+  { from: "流式输出", to: "实时交互", type: "pre" },
+  { from: "采样与温度", to: "流式输出", type: "mech" },
+  { from: "采样与温度", to: "统计显著性", type: "mech" },
+  { from: "投机解码", to: "推理服务化", type: "mech" },
+  { from: "量化与蒸馏", to: "本地部署", type: "mech" },
+  { from: "推理服务化", to: "连续批处理", type: "mech" },
+  { from: "连续批处理", to: "显存计算", type: "mech" },
+  { from: "显存计算", to: "本地部署", type: "pre" },
+  { from: "成本核算", to: "量化与蒸馏", type: "sol" },
+  { from: "成本核算", to: "成本优化", type: "para" },
+  { from: "推理服务化", to: "可观测性", type: "cross" },
+
+  // —— 07 多模态与实时 ——
+  { from: "视觉语言模型", to: "视觉理解", type: "mech" },
+  { from: "图像生成", to: "视觉理解", type: "contrast" },
+  { from: "文生视频", to: "图像生成", type: "pre" },
+  { from: "视频理解", to: "视觉语言模型", type: "mech" },
+  { from: "语音三范式", to: "全双工对话", type: "mech" },
+  { from: "全双工对话", to: "实时交互", type: "mech" },
+  { from: "实时交互", to: "具身智能", type: "pre" },
+  { from: "机器人操作", to: "具身智能", type: "mech" },
+  { from: "视频理解", to: "长上下文", type: "mech" },
+
+  // —— 08 评估与工程 ——
+  { from: "LLM-as-a-Judge", to: "统计显著性", type: "mech" },
+  { from: "LLM-as-a-Judge", to: "仿真与消融", type: "mech" },
+  { from: "主流基准", to: "基准与数据集", type: "mech" },
+  { from: "基准与数据集", to: "数据飞轮", type: "mech" },
+  { from: "统计显著性", to: "仿真与消融", type: "mech" },
+  { from: "红队测试", to: "提示注入与越狱", type: "mech" },
+  { from: "内容护栏", to: "提示注入与越狱", type: "sol" },
+  { from: "灰度发布", to: "仿真与消融", type: "para" },
+  { from: "灰度发布", to: "API 服务封装", type: "mech" },
+  { from: "API 服务封装", to: "推理服务化", type: "cross" },
+  { from: "可观测性", to: "成本优化", type: "mech" },
 ];
 
 export const itemCount = LAYERS.reduce((n, l) => n + l.items.length, 0);

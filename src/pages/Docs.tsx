@@ -6,7 +6,8 @@ import Reveal from "../components/Reveal";
 import SpotlightCard from "../components/SpotlightCard";
 import ArticleModal from "../components/ArticleModal";
 import ErrorBoundary from "../components/ErrorBoundary";
-import PanoramaLayers from "../components/PanoramaLayers";
+import PanoramaGraph from "../components/PanoramaGraph";
+import { LAYERS, itemCount } from "../data/panorama";
 import { guideParts, guideArticles } from "../data/content";
 import usePageTitle from "../hooks/usePageTitle";
 import type { GuideArticle } from "../data/types";
@@ -203,11 +204,11 @@ export default function Docs() {
                   大模型技术全景图
                 </h2>
                 <span className="text-[11px] text-muted tracking-[0.18em]">
-                  8 LAYERS · 39 CONCEPTS
+                  {LAYERS.length} LAYERS · {itemCount} CONCEPTS
                 </span>
               </div>
             </Reveal>
-            <PanoramaLayers />
+            <PanoramaGraph />
           </div>
         ) : (
           <>

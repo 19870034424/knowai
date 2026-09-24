@@ -1,7 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import Button from "../components/Button";
 import Reveal from "../components/Reveal";
-import PanoramaLayers from "../components/PanoramaLayers";
+import PanoramaGraph from "../components/PanoramaGraph";
 import { LAYERS, itemCount } from "../data/panorama";
 import usePageTitle from "../hooks/usePageTitle";
 
@@ -36,11 +36,11 @@ export default function Panorama() {
 
       {/* 内容 */}
       <section className="max-w-[1040px] mx-auto px-6 py-12 md:py-14">
-        <PanoramaLayers />
+        <PanoramaGraph />
         <Reveal>
-          <div className="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <p className="text-[13px] text-muted m-0 leading-relaxed">
-              每个概念在《AI Agent 构建指南》里都有对应篇章展开。
+              一张图走完从预训练到评估工程的完整路径。
             </p>
             <Button onClick={() => navigate("/docs/01")}>从篇一开始读</Button>
           </div>
