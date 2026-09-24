@@ -30,6 +30,18 @@ export const projects: Project[] = [
     introUrl: "/intro/zhixueban.html",
     links: { source: "https://github.com/19870034424/DocMind" },
   },
+  {
+    id: "sakura-valley",
+    title: "Sakura River Valley · 樱花山谷",
+    description:
+      "可交互的实时 3D 河谷场景：晨雾河面、樱花与古寺，可驾船漫游、拖拽环视，昼夜天气实时变化。原公开场景的完整本地化副本，45 个模型贴图全部自托管。",
+    longDescription:
+      "一个可以坐进去的实时 3D 场景：封建时代东亚的 Mountain River Valley，晨雾未散的河面、两岸樱林与古寺宝塔。登上一叶乌篷船，WASD / 方向键撑船漫游，鼠标拖拽环视、滚轮推拉镜头，按住 T 加速昼夜流转，M 开关环境音——水面反射、体积雾、飘落花瓣全部实时渲染，不是截图，也不是视频背景。\n\n工程上，这是原站公开前端构建的完整本地独立副本：45 个模型与贴图资源（Poly Haven CC0 扫描与贴图）全部本地化自托管，模型数据以应用层 gzip 打包、由场景脚本在浏览器内自行解压（服务端不能对这些 .gz 设 Content-Encoding）；asset-manifest.json 记录每个文件的大小与 SHA-256 校验值；配套零依赖的本地服务、资源校验与静态构建脚本。整个场景作为一个静态子站接入本站 /boat/ 路径，无需任何服务端逻辑。\n\n场景基于 three.js（MIT）构建，贴图与扫描素材来自 Poly Haven（CC0）；原站场景代码及其他素材的权利仍归相应作者，此副本未对其重新授权，仅作个人展示与学习用途。",
+    category: "3D 场景",
+    tags: ["Three.js", "WebGL", "GLSL", "程序化生成"],
+    image: "/covers/sakura-valley.webp",
+    introUrl: "/boat/",
+  },
 ];
 
 // 《AI Agent 构建指南》系列目录（11 部分 × 36 篇，与飞书系列文档一致）。
