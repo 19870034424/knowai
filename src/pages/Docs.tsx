@@ -7,6 +7,7 @@ import SpotlightCard from "../components/SpotlightCard";
 import ArticleModal from "../components/ArticleModal";
 import ErrorBoundary from "../components/ErrorBoundary";
 import PanoramaGraph from "../components/PanoramaGraph";
+import lanyardPoster from "../assets/lanyard/card-front.png";
 import { LAYERS, itemCount } from "../data/panorama";
 import { guideParts, guideArticles } from "../data/content";
 import usePageTitle from "../hooks/usePageTitle";
@@ -16,6 +17,42 @@ import type { GuideArticle } from "../data/types";
 const Lanyard = lazy(() => import("../components/Lanyard"));
 
 const publishedCount = guideArticles.filter((a) => a.published).length;
+
+function GuideLanyard() {
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => {
+    const media = window.matchMedia("(min-width: 48rem) and (prefers-reduced-motion: no-preference)");
+    let timer = 0;
+    const update = () => {
+      clearTimeout(timer);
+      if (media.matches) {
+        timer = window.setTimeout(() => setMounted(true), 250);
+      } else {
+        setMounted(false);
+      }
+    };
+    update();
+    media.addEventListener("change", update);
+    return () => {
+      clearTimeout(timer);
+      media.removeEventListener("change", update);
+    };
+  }, []);
+
+  const poster = (
+    <div className="flex h-full items-center justify-center">
+      <img src={lanyardPoster} alt="" loading="lazy" decoding="async" className="h-[86%] w-auto rounded-[14px]" />
+    </div>
+  );
+
+  return (
+    <div className="relative h-[440px] overflow-hidden [mask-image:linear-gradient(to_bottom,transparent_0%,black_7%,black_93%,transparent_100%)]">
+      <ErrorBoundary fallback={poster}>
+        <Suspense fallback={poster}>{mounted ? <Lanyard /> : poster}</Suspense>
+      </ErrorBoundary>
+    </div>
+  );
+}
 
 /** 单篇卡片：点击打开双栏资料弹窗（spotlight + hover 上浮；未上线篇降低存在感） */
 function ArticleCard({
@@ -105,23 +142,6 @@ export default function Docs() {
     );
   };
 
-  // 让文字入场动画先跑两帧、3D 初始化稍后接管：
-  // 物理引擎/wasm/WebGL 初始化与入场动画抢主线程会造成点击导航瞬间的冻结感
-  const [lanyardMounted, setLanyardMounted] = useState(false);
-  useEffect(() => {
-    let timer = 0;
-    let raf2 = 0;
-    const raf1 = requestAnimationFrame(() => {
-      raf2 = requestAnimationFrame(() => {
-        timer = setTimeout(() => setLanyardMounted(true), 200);
-      });
-    });
-    return () => {
-      cancelAnimationFrame(raf1);
-      cancelAnimationFrame(raf2);
-      clearTimeout(timer);
-    };
-  }, []);
   return (
     <div>
       {/* Hero：左文案右封面卡，底部部分速览条 */}
@@ -136,17 +156,13 @@ export default function Docs() {
                   <span className="hidden sm:inline">36 ARTICLES · 11 PARTS</span>
                 </div>
               </Reveal>
-              <Reveal>
-                <h1 className="text-[clamp(40px,6vw,72px)] font-semibold text-charcoal leading-[1.08] tracking-[-0.025em] m-0 mb-4">
-                  AI Agent 构建指南
-                </h1>
-              </Reveal>
-              <Reveal delay={120}>
-                <p className="text-[15px] md:text-base text-muted leading-relaxed max-w-[520px] m-0 mb-7">
-                  从一条公式出发——Agent = LLM + 上下文 + 工具，用 36 篇完整走完从构建、评估、
-                  进化到实时交互与多 Agent 协作的整条旅程。
-                </p>
-              </Reveal>
+              <h1 className="text-[clamp(40px,6vw,72px)] font-semibold text-charcoal leading-[1.08] tracking-[-0.025em] m-0 mb-4">
+                AI Agent 构建指南
+              </h1>
+              <p className="text-[15px] md:text-base text-muted leading-relaxed max-w-[520px] m-0 mb-7">
+                从一条公式出发——Agent = LLM + 上下文 + 工具，用 36 篇完整走完从构建、评估、
+                进化到实时交互与多 Agent 协作的整条旅程。
+              </p>
               <Reveal delay={280}>
                 <div className="flex items-center gap-2.5 text-[12px] text-muted flex-wrap">
                   <span className="text-[18px] font-semibold text-charcoal tabular-nums leading-none">
@@ -169,15 +185,7 @@ export default function Docs() {
               </Reveal>
             </div>
             <Reveal delay={150} className="hidden md:block">
-              <div className="relative h-[440px] overflow-hidden [mask-image:linear-gradient(to_bottom,transparent_0%,black_7%,black_93%,transparent_100%)]">
-                <ErrorBoundary fallback={null}>
-                  {lanyardMounted && (
-                    <Suspense fallback={null}>
-                      <Lanyard />
-                    </Suspense>
-                  )}
-                </ErrorBoundary>
-              </div>
+              <GuideLanyard />
             </Reveal>
           </div>
 

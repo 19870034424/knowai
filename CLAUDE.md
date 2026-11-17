@@ -18,7 +18,7 @@ npm run dev
 - Tailwind CSS 4，自定义主题 tokens 在 `src/index.css` 的 `@theme` 块中
 - React Router 7，路由定义在 `src/App.tsx`；Docs / BookChapter 两个路由懒加载拆包（gsap、react-markdown 不进主包）
 - gsap（React Bits CardSwap 卡堆动画）；TrueFocus 为纯 CSS 变体实现，无动画库依赖
-- 字体：思源黑体可变字重（`@fontsource-variable/noto-sans-sc`，OPL 可商用），在 `main.tsx` 引入、`index.css` 的 `--font-family-sans` 应用；按 unicode-range 切成 101 个分片自托管，访客只下载页面字符命中的分片
+- 字体：思源黑体可变字重（`@fontsource-variable/noto-sans-sc`），在 `main.tsx` 异步加载、由 `index.css` 的 `--font-family-sans` 应用；首屏先用系统字体，思源黑体按 unicode-range 加载对应分片
 - 元数据集中在 `src/data/content.ts`（projects + bookChapters）；书稿正文在 `src/data/book/` 懒加载
 - 稳定性：顶层 `ErrorBoundary` 兜住渲染异常；`src/utils/chunk.ts` 让部署后旧页面的失效 chunk 自动整页刷新一次自愈
 
@@ -49,7 +49,7 @@ npm run dev
 
 - 文档页 = 《AI Agent 构建指南》系列目录（11 部分 × 36 篇，与飞书系列文档同步）：hero 左文案右 **Lanyard 物理吊牌**（three.js + rapier，挂绳垂下的 3D 工牌可拖拽甩动；卡面由 `scripts/gen-card-faces.mjs` 生成，文案改动后重跑该脚本；独立 lazy chunk 不进首屏）+ 部分速览锚点条；篇目卡片点击弹**双栏资料弹窗**（左：所属部分+导读；右：学习资料——文章阅读恒定注入，PPT / 视频 / 代码等往该篇 `resources` 数组加一条即可，kind: article/ppt/video/code/doc，external: true 新窗口打开）；正文页 /docs/:num 读 `build-guide-NN.md`（含本地化配图 /guide-img/）。**飞书内容更新后跑一次 `node scripts/sync-guide.mjs` 即全站同步**；篇一的配套 PPT 讲义在 `public/build-guide/01/`
 - 全景图 = `PanoramaGraph` 图谱视图（/panorama 独立页与文档页原地切换共用）：8 条主题色泳道 + 胶囊概念节点 + 跨线关联；数据在 `src/data/panorama.ts`（`color` 泳道主题色、`core` 核心概念、`row` 蛇形第二行、`LINKS[].type` 六种关系语义、`RELATION_META` 关系色）。悬停/点按概念浮出释义并按关系类型点亮关联曲线；跨线关联默认隐藏、悬停才画出（同参考站）
-- 3D 依赖（three/@react-three/fiber/drei/rapier/meshline）只被 Lanyard 使用；react 需锁 `~19.2.0`（fiber 9 的 peer 上限），勿升 19.3+
+- 3D 依赖（three/@react-three/fiber/drei/rapier/meshline）只在文档页桌面宽度且允许动态效果时加载。吊牌加载期间和减少动态模式下使用静态卡面；react 需锁 `~19.2.0`（fiber 9 的 peer 上限），勿升 19.3+
 - 作品页 = 陈列式布局：奶油 hero + 双列封面卡网格（封面在 `public/covers/`，无封面作品用点阵排版占位）；作品配置 `introUrl` 后「查看详情」新标签页打开 `public/intro/` 下的静态介绍页（如 weibo-monitor，含 screenshots/ 资源）
 - 作品三 =「樱花山谷 Sakura River Valley」（id `sakura-valley`）：Three.js 实时 3D 场景静态子站，整包放在 `public/boat/`（线上 `/boat/`），`introUrl: "/boat/"` 直接新标签打开场景本身。注意：`boat/assets/*.gz` 是应用层 gzip、由场景 JS 自行解压，**服务端不能对这些文件设 `Content-Encoding: gzip`**（现 Nginx 无 gzip_static、gzip_types 不含 octet-stream，天然安全，改 Nginx 时勿破坏）；`public/` 已加入 oxlint 忽略（`--ignore-pattern public/`），子站文件勿被格式化/改写
 - 首页 Hero：主标题「KnowAI」+ 副标题「驾驭大模型，构建智能体」TrueFocus 逐词聚焦动画（纯 CSS）

@@ -1,7 +1,5 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-// 思源黑体可变字重：按 unicode-range 分片自托管，浏览器只下载页面用到的分片
-import '@fontsource-variable/noto-sans-sc'
 import './index.css'
 import App from './App'
 import { clearChunkReloadFlag } from './utils/chunk'
@@ -14,3 +12,10 @@ createRoot(document.getElementById('root')!).render(
     <App />
   </StrictMode>,
 )
+
+// 先用系统字体显示内容，再加载自托管的思源黑体分片。
+requestAnimationFrame(() => {
+  setTimeout(() => {
+    void import('@fontsource-variable/noto-sans-sc').catch(() => {})
+  }, 0)
+})

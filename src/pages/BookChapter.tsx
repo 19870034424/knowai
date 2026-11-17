@@ -143,7 +143,7 @@ export default function BookChapter() {
         {body ? (
           <MarkdownProse body={body} />
         ) : (
-          <p className="text-sm text-muted py-16 text-center">正文加载中…</p>
+          <p className="text-sm text-muted py-16 text-center" role="status">正文加载中…</p>
         )}
       </div>
 

@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { GitHubIcon, MailIcon } from "./Icons";
-import { preloadLanyard } from "../utils/preload";
 
 const links = [
   { to: "/", label: "首页" },
@@ -61,8 +60,6 @@ export default function Nav() {
                 <Link
                   to={to}
                   aria-current={active ? "page" : undefined}
-                  onMouseEnter={to === "/docs" ? preloadLanyard : undefined}
-                  onFocus={to === "/docs" ? preloadLanyard : undefined}
                   className={`no-underline rounded-full px-3.5 py-1.5 transition-colors ${
                     active ? "bg-charcoal text-offwhite btn-inset" : "text-muted hover:text-charcoal hover:bg-border-light"
                   }`}
