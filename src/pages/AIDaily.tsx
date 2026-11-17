@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import DailyHeadlines from "../components/DailyHeadlines";
 import PillFilter from "../components/PillFilter";
 import { dailyCategories, dailyEntries } from "../data/daily";
 import type { DailyEntry } from "../data/types";
@@ -32,8 +33,9 @@ export default function AIDaily() {
       <h1 className="text-[40px] font-semibold leading-tight tracking-[-0.02em] md:text-[52px]">
         AI 日报
       </h1>
-      <p className="mt-2 text-sm text-muted">历史归档</p>
-      <div className="my-8 flex flex-wrap items-center gap-4">
+      <DailyHeadlines />
+      <h2 className="text-xl font-semibold">历史归档</h2>
+      <div className="mt-4 mb-8 flex flex-wrap items-center gap-4">
         <PillFilter options={categories} active={activeCategory} onChange={setActiveCategory} />
         <input
           type="search"
