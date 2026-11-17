@@ -24,6 +24,8 @@ const urls: { path: string; priority: string }[] = [
   { path: "/", priority: "1.0" },
   { path: "/docs", priority: "0.9" },
   { path: "/panorama", priority: "0.8" },
+  { path: "/prompts", priority: "0.8" },
+  { path: "/ai-daily", priority: "0.8" },
   { path: "/works", priority: "0.8" },
   ...chapters,
   ...projectIds.map((id) => ({ path: `/works/${id}`, priority: "0.6" })),

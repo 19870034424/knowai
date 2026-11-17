@@ -6,6 +6,8 @@ import { preloadLanyard } from "../utils/preload";
 const links = [
   { to: "/", label: "首页" },
   { to: "/docs", label: "文档" },
+  { to: "/prompts", label: "提示词" },
+  { to: "/ai-daily", label: "AI 日报" },
   { to: "/works", label: "作品" },
 ];
 
@@ -49,7 +51,7 @@ export default function Nav() {
 
         {/* Desktop links — centered。显式占第 2 列：手机上 display:none 后右侧区域才不会掉进中列 */}
         <ul
-          className="hidden md:flex items-center gap-8 list-none"
+          className="hidden md:flex items-center gap-4 lg:gap-8 list-none whitespace-nowrap"
           style={{ margin: 0, gridColumn: "2" }}
         >
           {links.map(({ to, label }) => {
@@ -58,6 +60,7 @@ export default function Nav() {
               <li key={to}>
                 <Link
                   to={to}
+                  aria-current={active ? "page" : undefined}
                   onMouseEnter={to === "/docs" ? preloadLanyard : undefined}
                   onFocus={to === "/docs" ? preloadLanyard : undefined}
                   className={`no-underline rounded-full px-3.5 py-1.5 transition-colors ${
@@ -101,7 +104,8 @@ export default function Nav() {
               border: "1px solid rgba(28,28,28,0.4)",
             }}
             onClick={() => setOpen(!open)}
-            aria-label="Toggle menu"
+            aria-label="导航菜单"
+            aria-expanded={open}
           >
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5">
               {open ? (
@@ -122,6 +126,7 @@ export default function Nav() {
               key={to}
               to={to}
               onClick={() => setOpen(false)}
+              aria-current={isActive(to) ? "page" : undefined}
               className={`block py-3 no-underline ${
                 isActive(to) ? "text-charcoal font-semibold" : "text-muted"
               }`}

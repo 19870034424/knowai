@@ -19,6 +19,9 @@ const BookChapter = lazy(
   reloadOnStaleChunk(() => import("./pages/BookChapter"))
 );
 const Panorama = lazy(() => import("./pages/Panorama"));
+const Prompts = lazy(reloadOnStaleChunk(() => import("./pages/Prompts")));
+const AIDaily = lazy(reloadOnStaleChunk(() => import("./pages/AIDaily")));
+const AIDailyDetail = lazy(reloadOnStaleChunk(() => import("./pages/AIDailyDetail")));
 
 /**
  * 第一方访问统计信标：路由变化时发一个空图片请求（无 cookie、无第三方脚本），
@@ -85,6 +88,30 @@ export default function App() {
               />
               <Route path="/works" element={<Works />} />
               <Route path="/works/:id" element={<WorkDetail />} />
+              <Route
+                path="/prompts"
+                element={
+                  <Suspense fallback={<div className="min-h-[60vh]" />}>
+                    <Prompts />
+                  </Suspense>
+                }
+              />
+              <Route
+                path="/ai-daily"
+                element={
+                  <Suspense fallback={<div className="min-h-[60vh]" />}>
+                    <AIDaily />
+                  </Suspense>
+                }
+              />
+              <Route
+                path="/ai-daily/:id"
+                element={
+                  <Suspense fallback={<div className="min-h-[60vh]" />}>
+                    <AIDailyDetail />
+                  </Suspense>
+                }
+              />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </ErrorBoundary>

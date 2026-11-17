@@ -61,4 +61,4 @@ npm run dev
 - 访问统计（第一方、无 cookie）：前端路由变化时向 `/_/pv<路径>.gif` 发空请求（`App.tsx` 的 PageViewBeacon），Nginx 记入独立 `pv.log`，服务器每小时用 GoAccess 生成报表，地址存于本地 `D:\桌面\服务器\knowai-stats-url.txt`
 - Nginx 配置在服务器 `/etc/nginx/conf.d/default.conf`（本地副本 `D:\桌面\服务器\nginx-default.conf.*`）：index.html 已设 no-cache、`/assets/` 长期缓存、gzip 静态压缩 + HTTP/2 已开启，发布后访客无需强刷即可拿到新版
 - 公安备案已提交（beian.mps.gov.cn），待审核确认
-- AI 日报功能已于 2026-09-12 下线：路由、数据文件、入口与相关组件全部移除（如需恢复，从 git 历史找回 `src/data/ai-daily/` 与 AIDaily 页面）
+- 提示词（`/prompts`）提供可复制的提示词模板。AI 日报（`/ai-daily`）收录 `src/data/ai-daily/` 中的历史条目，提供分类、搜索与详情页。

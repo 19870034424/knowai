@@ -1,3 +1,18 @@
+export interface DailyEntry {
+  id: string;
+  issue: number;
+  date: string;
+  title: string;
+  excerpt: string;
+  tags: string[];
+  body: string;
+  category: "model" | "product" | "industry" | "safety" | "research" | "tools";
+  isHot: boolean;
+  hotScore?: number;
+  sources?: { name: string; url: string }[];
+  editorComment?: string;
+}
+
 export interface Project {
   id: string;
   title: string;
