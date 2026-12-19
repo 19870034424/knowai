@@ -311,7 +311,7 @@ const BASE_SLIDES: SlideData[] = [
             </p>
             <div className="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 rounded-lg group-hover:bg-blue-500 group-hover:scale-105 transition-all text-white font-semibold cursor-pointer shadow-lg group-hover:shadow-blue-500/50">
                <BookOpen size={18} />
-               <span>github.com/19870034424/knowai</span>
+               <span>github.com/knowai-qiqi/knowai</span>
             </div>
          </div>
       </div>

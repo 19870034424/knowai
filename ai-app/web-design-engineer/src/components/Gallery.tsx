@@ -27,7 +27,7 @@ export function Gallery() {
           <div className="gallery-hero-top-right">
             <a
               className="gallery-hero-gh"
-              href="https://github.com/19870034424/knowai"
+              href="https://github.com/knowai-qiqi/knowai"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="KnowAI on GitHub"
