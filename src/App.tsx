@@ -1,10 +1,10 @@
 /**
  * 应用主组件
- * 路由级代码拆分（React.lazy + Suspense）—— 首屏仅加载 Home，子页面按需加载 + 导航悬停预取
+ * 首页、知视目录和作品随入口加载，其余栏目按路由加载。
  * 适配 LeiBox 固定 56px 顶栏：首页自带通顶 Hero 留白，子页面自动补齐 pt-14 避免遮挡
  */
 
-import React, { Suspense, useEffect } from "react";
+import React, { useEffect } from "react";
 import {
   HashRouter as Router,
   Navigate,
@@ -15,27 +15,19 @@ import {
 import Header from "./components/Header";
 import { CommandPalette } from "./components/CommandPalette";
 import Home from "./pages/Home";
+import AIKnowledge from "./pages/AIKnowledge";
+import Works from "./pages/Works";
+import { RouteBoundary } from "./routes/RouteBoundary";
 import {
-  AIKnowledge,
   AIKnowledgeDetail,
   AIArticles,
   AIArticleDetail,
-  Works,
   AIDaily,
   DailyDetail,
   AIPrompts,
   PromptMethodology,
   AIPromptDetail,
 } from "./routes/lazyPages";
-
-const RouteFallback: React.FC = () => (
-  <div
-    className="fixed inset-x-0 top-14 z-40 h-[2px] overflow-hidden bg-transparent pointer-events-none"
-    aria-hidden="true"
-  >
-    <div className="h-full w-1/3 bg-ink/70 animate-route-progress" />
-  </div>
-);
 
 // 方案选择保留在 # 之前，进入站内详情再返回时仍是同一版首页。
 const edition = new URLSearchParams(window.location.search).get("design");
@@ -58,7 +50,8 @@ const AppShell: React.FC = () => {
       <Header />
       <CommandPalette />
       <main className={`flex flex-1 flex-col ${isHome ? "" : "pt-14"}`}>
-        <Suspense fallback={<RouteFallback />}>
+        {/* 切换路径时卸载旧页面，避免隐藏的首页继续触发白色导航样式。 */}
+        <RouteBoundary key={location.pathname}>
           <Routes>
             <Route path="/" element={<StartPage />} />
             <Route path="/ai-knowledge" element={<AIKnowledge />} />
@@ -77,7 +70,7 @@ const AppShell: React.FC = () => {
             <Route path="/ai-daily/:date" element={<DailyDetail />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
-        </Suspense>
+        </RouteBoundary>
       </main>
     </div>
   );

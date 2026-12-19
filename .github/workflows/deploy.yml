@@ -1,0 +1,58 @@
+name: Deploy to knowai.site
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/master' && github.repository == '19870034424/knowai'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: node --test scripts/site.test.js scripts/daily/daily.test.js
+      - run: npm run build
+
+      # 每小时采集由服务器独立运行。保留历史日报及旧页面仍在引用的带哈希资源。
+      - name: Publish assets, then switch the entry page
+        env:
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+        run: |
+          set -euo pipefail
+          if curl -fsS --max-time 15 https://knowai.site/ | cmp -s - dist/index.html; then
+            echo "This build is already live."
+            exit 0
+          fi
+          umask 077
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_KEY" | tr -d '\r' > ~/.ssh/knowai
+          unset SSH_KEY
+          trap 'rm -f ~/.ssh/knowai' EXIT
+          printf '%s\n' 'knowai.site ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGScXgoGZ/kPal4iBmIO+JhRmMxnzA9p4PMQZQzO8Ir3' > ~/.ssh/known_hosts
+          export RSYNC_RSH="ssh -i $HOME/.ssh/knowai -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=15 -o StrictHostKeyChecking=yes -o HostKeyAlias=knowai.site"
+          dest="${DEPLOY_USER}@${DEPLOY_HOST}:/var/www/knowai/"
+          rsync -rltz --exclude='/index.html' --exclude='/data/daily/' --exclude='/_stats/' dist/ "$dest"
+          rsync -rtz dist/index.html "$dest"
+
+      - name: Verify live entry and daily index
+        run: |
+          curl -fsS --retry 3 --max-time 20 "https://knowai.site/?build=$GITHUB_SHA" | cmp - dist/index.html
+          curl -fsS --retry 3 --max-time 20 https://knowai.site/data/daily/index.json | node -e 'if (!JSON.parse(require("fs").readFileSync(0, "utf8"))[0]?.date) process.exit(1)'

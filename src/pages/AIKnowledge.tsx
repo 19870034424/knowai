@@ -9,7 +9,8 @@ import { useListPosition, useListState } from "../hooks/useListHistory";
 import { SITE_MAILTO } from "../site";
 import { aiKnowledgeConceptData as concepts, conceptShortLabel, LEARNING_LINES } from "../data/aiKnowledgeConceptData";
 import { aiKnowledgeVideoData as lessons } from "../data/aiKnowledgeVideoData";
-import { COVER_MAP } from "../components/KnowledgeCovers";
+import { loadKnowledgeCovers } from "../routes/lazyPages";
+import { RouteLoading } from "../routes/RouteBoundary";
 import { useLearning } from "../hooks/useLearning";
 import "./AIKnowledge.css";
 
@@ -53,6 +54,16 @@ export default function AIKnowledge() {
   useListPosition();
   const [params, setParams] = useSearchParams();
   const view = tabs.find(tab => tab.id === params.get("view"))?.id ?? "catalog";
+  const [covers, setCovers] = useState<typeof import("../components/KnowledgeCovers").COVER_MAP>();
+  useEffect(() => {
+    if (view !== "catalog" || covers) return;
+    let current = true;
+    loadKnowledgeCovers().then(
+      data => { if (current) setCovers(data.COVER_MAP); },
+      () => { /* 图解资源不可用时保留概念短名，目录与详情入口仍可使用。 */ },
+    );
+    return () => { current = false; };
+  }, [view, covers]);
   const [line, setLine] = useListState("line", "all");
   const [query, setQuery] = useListState("query", "");
   const [filter, setFilter] = useListState<Filter>("filter", "all");
@@ -100,7 +111,7 @@ export default function AIKnowledge() {
       </div>
       <div className="knowledge-wrap">
         {view === "map" ? (
-          <Suspense fallback={<p className="py-16 text-center">正在加载知识图谱…</p>}>
+          <Suspense fallback={<RouteLoading label="知识图谱" />}>
             <KnowledgeMap />
           </Suspense>
         ) : view === "lessons" ? (
@@ -161,14 +172,18 @@ export default function AIKnowledge() {
                   </header>
                   <div className={compact ? "knowledge-list" : "knowledge-grid"}>
                     {visible.map(item => {
-                      const Cover = COVER_MAP[item.id];
+                      const Cover = covers?.[item.id];
                       const title = item.title.replace(/^轻松理解\s*/, "");
                       const completed = done.has(item.id);
                       const bookmarked = saved.has(item.id);
                       return <article key={item.id}>
                         <Link to={"/ai-knowledge/" + item.id} state={{ fromList: true }} data-list-item={item.id}>
                           <div className="knowledge-art" aria-hidden="true">
-                            {Cover ? <LazyCover Cover={Cover} /> : <img src={item.imageUrl} alt="" loading="lazy" />}
+                            {Cover ? <LazyCover Cover={Cover} /> : (
+                              <span className="absolute inset-0 grid place-items-center p-3 text-center text-lg font-semibold tracking-tight text-ink-secondary">
+                                {conceptShortLabel(item)}
+                              </span>
+                            )}
                           </div>
                           <div className="knowledge-text"><h3>{title}</h3><p>{item.description}</p></div>
                         </Link>

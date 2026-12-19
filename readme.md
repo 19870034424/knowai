@@ -26,6 +26,8 @@ macOS 和 Linux 可用 `KNOWAI_DAILY_DISABLED=1 npm run dev`。需要恢复采�
 
 改动架构、接口、运行方式或验证流程时，同步更新本节、[架构与维护](docs/architecture.md)或[日报维护说明](scripts/daily/README.md)中的相应章节。
 
+推送到 `master` 会触发[生产发布](.github/workflows/deploy.yml)。服务器单独管理日报归档和热点，站点发布保留这些文件。验证栏目切换时可在浏览器开发者工具中延迟异步脚本，确认知视目录和作品可直接访问、其他栏目超时后显示重新加载入口。
+
 ## 功能模块
 
 | 模块 | 说明 |

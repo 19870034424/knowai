@@ -4,7 +4,7 @@
 
 ## 页面与数据
 
-`src/entry.tsx` 处理旧路径并初始化主题。`src/App.tsx` 挂载顶栏、命令面板和路由，未知地址通过通配路由返回首页。`src/routes/lazyPages.ts` 让路由与悬停预取共用加载函数，失败后可重试。
+`src/entry.tsx` 处理旧路径并初始化主题。`src/App.tsx` 挂载顶栏、命令面板和路由，未知地址通过通配路由返回首页。首页、知视目录和作品随入口加载。知视封面与其他栏目通过 `src/routes/lazyPages.ts` 按需加载。切换路径时重建 `RouteBoundary`，等待超过 8 秒或加载失败时可刷新当前页面。
 
 | 改动位置 | 数据与页面 |
 | --- | --- |
@@ -17,6 +17,7 @@
 
 ## 更新与发布边界
 
+- `master` 的推送由 `.github/workflows/deploy.yml` 构建并部署。发布先同步静态资源，最后切换根目录的 `index.html`，保留 `data/daily/` 与旧版带哈希资源。更换服务器时需核对 SSH 主机公钥并同步更新工作流。
 - 调整栏目需核对路由和加载表、`Header`、`CommandPalette`、首页卡片及 `CtaFooter`。详情页、交互课件和分享链接有各自的入口，不能仅凭顶栏判断是否在用。
 - `scripts/index.js` 调度 `scripts/daily/` 中的订阅解析、事件聚合、出刊及热点快照。热点至少两家独立机构，日报另允许核验过的官方首发。规则与命令见[日报维护说明](../scripts/daily/README.md)。
 - `src/hooks/useDailyData.ts` 在可见时刷新热点和索引，间隔分别为 5 和 15 分钟。正文按日期加载。`src/utils/dailyHot.ts` 处理快照校验、动态排序与过期。索引更新和正文渲染相互独立。

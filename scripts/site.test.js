@@ -21,5 +21,22 @@ test("栏目及详情页均有路由，预加载表不保留孤立入口", () =>
   for (const route of [...sections, ...details, ...loaders, "*"]) {
     assert.ok(routes.has(route), route);
   }
-  for (const route of [...sections.slice(1), ...details]) assert.ok(loaders.includes(route), route);
+  const immediate = { "/ai-knowledge": "AIKnowledge", "/ai-application": "Works" };
+  for (const route of [...sections.slice(1), ...details]) {
+    const page = immediate[route];
+    if (!page) assert.ok(loaders.includes(route), route);
+    else {
+      assert.ok(app.includes(`import ${page} from "./pages/${page}"`), route);
+      assert.ok(app.includes(`path="${route}" element={<${page} />}`), route);
+    }
+  }
+});
+
+test("知视目录不依赖封面下载，站内 GitHub 入口指向仓库首页", () => {
+  assert.doesNotMatch(read("pages/AIKnowledge.tsx"), /from ["'].*\/KnowledgeCovers["']/);
+  assert.match(read("routes/lazyPages.ts"), /import\("\.\.\/components\/KnowledgeCovers"\)/);
+  assert.ok(read("site.ts").includes('SITE_REPO = "https://github.com/19870034424/knowai"'));
+  for (const file of ["Header.tsx", "CommandPalette.tsx", "landing/CtaFooter.tsx"]) {
+    assert.match(read("components/" + file), /(?:href=\{|href: |path: )SITE_REPO/);
+  }
 });
