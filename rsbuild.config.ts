@@ -1,4 +1,4 @@
-import { cpSync, existsSync, readFileSync } from "node:fs";
+import { cpSync, existsSync, readFile, readFileSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import { execFile } from "node:child_process";
 import { defineConfig, type RsbuildPlugin } from "@rsbuild/core";
@@ -73,6 +73,27 @@ const publishAssets: RsbuildPlugin = {
 
 export default defineConfig({
   server: { publicDir: { name: "public", copyOnBuild: false } },
+  dev: {
+    // 采集器独立于编译器写入快照。仅为这三类公开资源绕过开发服务器的内存副本。
+    setupMiddlewares: [({ unshift }) => {
+      unshift((req, res, next) => {
+        const path = req.url?.split("?")[0] ?? "";
+        if (!/^\/data\/daily\/(?:index\.json|hot\.json|md\/\d{4}-\d{2}-\d{2}\.md)$/.test(path) ||
+            (req.method !== "GET" && req.method !== "HEAD")) return next();
+        const file = path === "/data/daily/index.json" ? "src/utils/dailyData.json" : path.slice(1);
+        readFile(join(process.cwd(), file), (error, data) => {
+          res.setHeader("Cache-Control", "no-store");
+          if (error) {
+            res.statusCode = error.code === "ENOENT" ? 404 : 500;
+            res.end();
+            return;
+          }
+          res.setHeader("Content-Type", (file.endsWith(".md") ? "text/markdown" : "application/json") + "; charset=utf-8");
+          res.end(req.method === "HEAD" ? undefined : data);
+        });
+      });
+    }],
+  },
   plugins: [pluginReact(), daily, publishAssets],
   source: {
     entry: {

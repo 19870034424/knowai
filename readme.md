@@ -16,7 +16,7 @@ $env:KNOWAI_DAILY_DISABLED = "1"
 npm run dev
 ```
 
-macOS 和 Linux 可用 `KNOWAI_DAILY_DISABLED=1 npm run dev`。需要恢复采集时，在未设置该变量的新终端运行 `npm run dev`。
+macOS 和 Linux 可用 `KNOWAI_DAILY_DISABLED=1 npm run dev`。需要恢复采集时，在未设置该变量的新终端运行 `npm run dev`。开发服务直接读取本地日报索引、热点和按日期保存的正文。采集后刷新页面即可查看，无需重新编译。
 
 | 操作 | 命令 |
 | --- | --- |

@@ -20,7 +20,7 @@
 - 调整栏目需核对路由和加载表、`Header`、`CommandPalette`、首页卡片及 `CtaFooter`。详情页、交互课件和分享链接有各自的入口，不能仅凭顶栏判断是否在用。
 - `scripts/index.js` 调度 `scripts/daily/` 中的订阅解析、事件聚合、出刊及热点快照。热点至少两家独立机构，日报另允许核验过的官方首发。规则与命令见[日报维护说明](../scripts/daily/README.md)。
 - `src/hooks/useDailyData.ts` 在可见时刷新热点和索引，间隔分别为 5 和 15 分钟。正文按日期加载。`src/utils/dailyHot.ts` 处理快照校验、动态排序与过期。索引更新和正文渲染相互独立。
-- `rsbuild.config.ts` 的 `publishAssets` 按入口 HTML 和图片格式筛选静态文件。`output.copy` 复制日报索引、可选热点快照、Markdown 和其他静态数据。检查发布内容应以新构建的 `dist/` 为准。开发服务器会启动采集，纯前端调试请按入口文档关闭。
+- `rsbuild.config.ts` 的 `publishAssets` 按入口 HTML 和图片格式筛选静态文件。`output.copy` 复制日报索引、可选热点快照、Markdown 和其他静态数据。检查发布内容应以新构建的 `dist/` 为准。开发服务器用 `dev.setupMiddlewares` 直接读取日报索引、热点快照和按日期命名的正文，避免返回过期的编译副本。纯前端调试可按入口文档关闭采集。
 
 ## 变更验证
 
