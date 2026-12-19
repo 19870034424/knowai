@@ -1,227 +1,62 @@
-import { useState, useMemo } from "react";
-import { useNavigate } from "react-router-dom";
-import Button from "../components/Button";
-import PillFilter from "../components/PillFilter";
-import { projects } from "../data/content";
-import usePageTitle from "../hooks/usePageTitle";
-import type { Project } from "../data/types";
+import React from "react";
+import { ArrowUpRight, AppWindow, Code2, MousePointer2 } from "lucide-react";
 
-// 分类直接从作品数据派生，新增分类自动出现在筛选器里
-const categories = ["全部", ...Array.from(new Set(projects.map((p) => p.category)))];
-
-// 分类徽标：统一暖灰底（中性色，不引入彩色点缀）
-const BADGE_CLS = "bg-[#e5e2d9] text-charcoal";
-
-// 作品在全集中的序号（稳定编号，不随筛选变化）："01"、"02"…
-const workNumber = (id: string) =>
-  String(projects.findIndex((p) => p.id === id) + 1).padStart(2, "0");
-
-// 无封面作品的占位封面：点阵底 + 编号 + 标题排版
-function PlaceholderCover({ project }: { project: Project }) {
-  return (
-    <div
-      className="w-full h-full flex flex-col items-center justify-center gap-2 px-8 text-center"
-      style={{
-        backgroundImage: "radial-gradient(rgba(28,28,28,0.07) 1px, transparent 1px)",
-        backgroundSize: "18px 18px",
-      }}
-    >
-      <span className="text-[12px] text-muted tabular-nums">{workNumber(project.id)}</span>
-      <span className="text-[20px] font-semibold text-charcoal/60 leading-snug">{project.title}</span>
-    </div>
-  );
-}
-
-interface WorkCardProps {
-  project: Project;
-  onOpen: () => void;
-  onLink: (url: string) => void;
-}
-
-function WorkCard({ project, onOpen, onLink }: WorkCardProps) {
-  // 配置了 introUrl 的作品，「查看详情」直接新标签页打开介绍页
-  const openDetail = () => {
-    if (project.introUrl) window.open(project.introUrl, "_blank", "noopener,noreferrer");
-    else onOpen();
-  };
-
-  return (
-    <article
-      onClick={openDetail}
-      className="group bg-cream border border-border-light rounded-[16px] overflow-hidden cursor-pointer hover:border-charcoal/40 transition-colors flex flex-col"
-    >
-      {/* 封面区：内嵌圆角画框 + 分类徽标 + 序号 */}
-      <div className="p-2.5 pb-0">
-        <div className="relative rounded-[10px] overflow-hidden border border-border-light aspect-[40/21] bg-cream">
-          {project.image ? (
-            <img
-              src={project.image}
-              alt={project.title}
-              className="w-full h-full object-cover"
-              loading="lazy"
-            />
-          ) : (
-            <PlaceholderCover project={project} />
-          )}
-          <span className={`absolute top-3 right-3 text-[11px] px-2.5 py-1 rounded-full ${BADGE_CLS}`}>
-            {project.category}
-          </span>
-          <span className="absolute bottom-3 left-3 text-[11px] tabular-nums text-offwhite bg-charcoal btn-inset rounded-[8px] px-2 py-1 leading-none">
-            {workNumber(project.id)}
-          </span>
-        </div>
-      </div>
-
-      {/* 正文：标题 / 简介 / 标签 / 操作 */}
-      <div className="p-6 pt-5 flex flex-col flex-1">
-        <h3 className="text-[20px] font-semibold text-charcoal m-0 mb-2 leading-snug">
-          {project.title}
-        </h3>
-        <p className="text-[14px] text-muted leading-relaxed m-0 mb-4 line-clamp-2">
-          {project.description}
-        </p>
-        <div className="flex gap-2 flex-wrap mb-5">
-          {project.tags.map((tag) => (
-            <span
-              key={tag}
-              className="text-[12px] text-muted px-2.5 py-1 border border-border-light rounded-full"
-            >
-              {tag}
-            </span>
-          ))}
-        </div>
-        <div className="flex gap-2.5 mt-auto">
-          <Button
-            variant="primary"
-            className="flex-1 justify-center"
-            onClick={(e) => {
-              e.stopPropagation();
-              openDetail();
-            }}
-          >
-            查看详情
-          </Button>
-          {project.links?.demo && (
-            <Button
-              variant="ghost"
-              onClick={(e) => {
-                e.stopPropagation();
-                onLink(project.links!.demo!);
-              }}
-            >
-              查看成品
-            </Button>
-          )}
-          {project.links?.source && (
-            <Button
-              variant="ghost"
-              onClick={(e) => {
-                e.stopPropagation();
-                onLink(project.links!.source!);
-              }}
-            >
-              查看源码
-            </Button>
-          )}
-        </div>
-      </div>
-    </article>
-  );
-}
+const project = {
+  name: "LeiBox",
+  url: "/leibox/",
+  sections: [
+    { path: "react-bits", label: "React Bits", icon: MousePointer2 },
+    { path: "prototypes", label: "网页原型", icon: AppWindow },
+    { path: "templates", label: "HTML 模板", icon: Code2 },
+  ],
+};
 
 export default function Works() {
-  usePageTitle("作品");
-  const [activeCategory, setActiveCategory] = useState("全部");
-  const navigate = useNavigate();
-
-  const filtered = useMemo(() => {
-    if (activeCategory === "全部") return projects;
-    return projects.filter((p) => p.category === activeCategory);
-  }, [activeCategory]);
-
-  const counts = useMemo(() => {
-    const map: Record<string, number> = { 全部: projects.length };
-    for (const cat of categories.slice(1)) {
-      map[cat] = projects.filter((p) => p.category === cat).length;
-    }
-    return map;
-  }, []);
-
-  const openLink = (url: string) => {
-    if (url.startsWith("/")) navigate(url);
-    else window.open(url, "_blank", "noopener,noreferrer");
-  };
-
-  const total = projects.length;
-
   return (
-    <div>
-      {/* Hero：奶油色横幅 + 底部细线，左文案右卡堆装饰 */}
-      <section className="bg-cream border-b border-border-light overflow-x-clip">
-        <div className="max-w-[1200px] mx-auto px-6 pt-[100px] pb-14 relative">
-          {/* 右上：作品数卡堆装饰（纯装饰，桌面端显示） */}
-          <div className="hidden lg:block absolute right-6 top-[110px] w-[150px] h-[112px]" aria-hidden="true">
-            <div className="absolute inset-0 rotate-[9deg] translate-x-2 -translate-y-1 bg-charcoal border border-charcoal rounded-[16px]" />
-            <div className="absolute inset-0 rotate-[2deg] -translate-x-1.5 translate-y-1 bg-[#e5e2d9] border border-charcoal/40 rounded-[16px]" />
-            <div className="absolute inset-0 -rotate-[3deg] bg-cream border border-charcoal/40 rounded-[16px] flex flex-col items-center justify-center gap-1.5">
-              <span className="text-[10px] tracking-[0.3em] text-muted">
-                {total} WORKS
-              </span>
-              <span className="text-[30px] font-semibold tabular-nums text-charcoal leading-none">
-                {String(total).padStart(2, "0")}
-              </span>
-            </div>
+    <section aria-labelledby="works-title" className="page-enter mx-auto w-full max-w-6xl px-5 pb-20 pt-10 sm:px-8 sm:pt-16 lg:pt-20">
+      <div className="mb-6 flex items-baseline gap-4 border-b border-lb-border pb-5 sm:mb-9">
+        <h1 id="works-title" className="text-3xl font-medium tracking-tight sm:text-4xl">AI 作品</h1>
+        <span className="font-mono text-xs uppercase tracking-[0.16em] text-ink-secondary">Works</span>
+      </div>
+
+      <article aria-labelledby="leibox-title" className="grid items-center gap-7 lg:grid-cols-[1.45fr_1fr] lg:gap-14">
+        <a href={project.url} target="_blank" rel="noopener noreferrer" aria-label="打开 LeiBox（新窗口）"
+          className="group relative isolate grid aspect-[16/10] w-full place-items-center overflow-hidden rounded-2xl bg-lb-muted sm:aspect-[2/1] lg:aspect-[1.45/1]">
+          <img src="/imgs/works/leibox.webp" alt="" width="960" height="717"
+            className="absolute inset-0 -z-20 h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-105" />
+          <div className="absolute inset-0 -z-10 bg-gradient-to-b from-black/5 via-black/25 to-black/10" />
+          <img src="/imgs/works/leibox.svg" alt="" width="604" height="208" className="w-[43%] max-w-[255px] drop-shadow-md" />
+        </a>
+        <div>
+          <div className="flex items-center gap-3 text-xs text-ink-secondary">
+            <span className="font-mono tracking-wider">01</span>
+            <span className="h-px w-7 bg-lb-border-strong" />
+            前端设计
           </div>
-
-          <div className="max-w-[640px]">
-            {/* 栏目标签 */}
-            <div className="flex items-center gap-3 mb-6">
-              <span className="text-[11px] tracking-[0.22em] text-muted">WORKS · 作品陈列</span>
-              <span className="h-px w-20 bg-border-light" aria-hidden="true" />
-            </div>
-
-            <h1 className="text-[44px] sm:text-[56px] font-semibold text-charcoal leading-[1.15] tracking-[-0.02em] m-0 mb-4">
-              我做过的<span className="marker">东西</span>。
-            </h1>
-            <p className="text-base sm:text-lg text-muted leading-relaxed m-0 mb-8">
-              开源的 Agent、工具与设计，都在这里啦。
-            </p>
-
-            <div className="flex items-center gap-2 text-[13px] text-muted mb-6">
-              <span>
-                共 <span className="text-charcoal font-semibold">{total}</span> 作品
-              </span>
-              <span aria-hidden="true">&middot;</span>
-              <span>持续在做</span>
-            </div>
-
-            <PillFilter
-              options={categories}
-              active={activeCategory}
-              onChange={setActiveCategory}
-              counts={counts}
-            />
+          <h2 id="leibox-title" className="mt-4 text-4xl font-medium tracking-[-0.055em] sm:text-5xl">{project.name}</h2>
+          <p className="mt-4 max-w-md text-[15px] leading-7 text-ink-secondary sm:text-base sm:leading-7">
+            在线试用交互动效，拆解网页原型，挑选适合项目的 HTML 模板。选好组件后，可以把接入说明交给 AI 编程助手。
+          </p>
+          <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-medium">
+            <a href={project.url} target="_blank" rel="noopener noreferrer"
+              className="inline-flex h-11 items-center gap-2 rounded-full bg-ink px-5 text-cream transition-opacity hover:opacity-80">
+              打开项目 <ArrowUpRight className="h-4 w-4" />
+            </a>
+            <a href={project.url + "components"} target="_blank" rel="noopener noreferrer"
+              className="inline-flex h-11 items-center gap-1 hover:underline underline-offset-4">
+              浏览组件 <ArrowUpRight className="h-4 w-4" />
+            </a>
           </div>
-        </div>
-      </section>
-
-      {/* 作品卡网格 */}
-      <section className="max-w-[1200px] mx-auto px-6 py-14">
-        {filtered.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {filtered.map((project) => (
-              <WorkCard
-                key={project.id}
-                project={project}
-                onOpen={() => navigate(`/works/${project.id}`)}
-                onLink={openLink}
-              />
+          <nav aria-label="LeiBox 快捷入口" className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-lb-border pt-4">
+            {project.sections.map(({ path, label, icon: Icon }) => (
+              <a key={path} href={project.url + path} target="_blank" rel="noopener noreferrer"
+                className="inline-flex min-h-9 items-center gap-1.5 text-[13px] text-ink-secondary transition-colors hover:text-ink">
+                <Icon aria-hidden className="h-4 w-4" strokeWidth={1.6} />{label}
+              </a>
             ))}
-          </div>
-        ) : (
-          <p className="text-center text-muted text-sm py-16 m-0">这个分类下暂时还没有作品。</p>
-        )}
-      </section>
-    </div>
+          </nav>
+        </div>
+      </article>
+    </section>
   );
 }

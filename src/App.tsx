@@ -1,73 +1,94 @@
-import { lazy, Suspense, useEffect } from "react";
-import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
-import Nav from "./components/Nav";
-import Footer from "./components/Footer";
-import ScrollToTop from "./components/ScrollToTop";
-import ErrorBoundary from "./components/ErrorBoundary";
-import { reloadOnStaleChunk } from "./utils/chunk";
-import Home from "./pages/Home";
-import Prompts from "./pages/Prompts";
-import Works from "./pages/Works";
-import WorkDetail from "./pages/WorkDetail";
-import NotFound from "./pages/NotFound";
-
-const Docs = lazy(reloadOnStaleChunk(() => import("./pages/Docs")));
-const BookChapter = lazy(
-  reloadOnStaleChunk(() => import("./pages/BookChapter"))
-);
-const Panorama = lazy(() => import("./pages/Panorama"));
-const AIDaily = lazy(reloadOnStaleChunk(() => import("./pages/AIDaily")));
-const AIDailyDetail = lazy(reloadOnStaleChunk(() => import("./pages/AIDailyDetail")));
-
 /**
- * 第一方访问统计信标：路由变化时发一个空图片请求（无 cookie、无第三方脚本），
- * Nginx 把 /_/pv/ 记入独立 pv.log，服务器上用 GoAccess 定期生成报表。
+ * 应用主组件
+ * 路由级代码拆分（React.lazy + Suspense）—— 首屏仅加载 Home，子页面按需加载 + 导航悬停预取
+ * 适配 LeiBox 固定 56px 顶栏：首页自带通顶 Hero 留白，子页面自动补齐 pt-14 避免遮挡
  */
-function PageViewBeacon() {
-  const { pathname } = useLocation();
+
+import React, { Suspense, useEffect } from "react";
+import {
+  HashRouter as Router,
+  Navigate,
+  Routes,
+  Route,
+  useLocation,
+} from "react-router-dom";
+import Header from "./components/Header";
+import { CommandPalette } from "./components/CommandPalette";
+import Home from "./pages/Home";
+import {
+  AIKnowledge,
+  AIKnowledgeDetail,
+  AIArticles,
+  AIArticleDetail,
+  Works,
+  AIDaily,
+  DailyDetail,
+  AIPrompts,
+  PromptMethodology,
+  AIPromptDetail,
+} from "./routes/lazyPages";
+
+const RouteFallback: React.FC = () => (
+  <div
+    className="fixed inset-x-0 top-14 z-40 h-[2px] overflow-hidden bg-transparent pointer-events-none"
+    aria-hidden="true"
+  >
+    <div className="h-full w-1/3 bg-ink/70 animate-route-progress" />
+  </div>
+);
+
+// 方案选择保留在 # 之前，进入站内详情再返回时仍是同一版首页。
+const edition = new URLSearchParams(window.location.search).get("design");
+const StartPage = edition === "a" ? React.lazy(() => import("./pages/editions/Journal"))
+  : edition === "b" ? React.lazy(() => import("./pages/editions/Studio"))
+  : edition === "c" ? React.lazy(() => import("./pages/editions/Index"))
+  : Home;
+
+const AppShell: React.FC = () => {
+  const location = useLocation();
+  const isHome = location.pathname === "/";
+
+  // 路由切换时回到顶部，保证阅读连贯
   useEffect(() => {
-    if (import.meta.env.PROD) {
-      new Image().src = `/_/pv${pathname.replace(/\/$/, "")}.gif`;
-    }
-  }, [pathname]);
-  return null;
-}
+    window.scrollTo(0, 0);
+  }, [location.pathname]);
 
-function PageLoading() {
   return (
-    <p className="mx-auto max-w-[880px] px-6 pt-24 pb-20 text-sm text-muted md:pt-28" role="status">
-      页面加载中…
-    </p>
+    <div className="flex min-h-screen flex-col bg-cream text-ink" data-edition={isHome && StartPage !== Home ? edition : undefined}>
+      <Header />
+      <CommandPalette />
+      <main className={`flex flex-1 flex-col ${isHome ? "" : "pt-14"}`}>
+        <Suspense fallback={<RouteFallback />}>
+          <Routes>
+            <Route path="/" element={<StartPage />} />
+            <Route path="/ai-knowledge" element={<AIKnowledge />} />
+            <Route path="/ai-knowledge/:id" element={<AIKnowledgeDetail />} />
+            <Route path="/ai-article" element={<AIArticles />} />
+            <Route path="/ai-article/:id" element={<AIArticleDetail />} />
+            <Route path="/ai-prompts" element={<AIPrompts />} />
+            <Route
+              path="/ai-prompts/methodology"
+              element={<PromptMethodology />}
+            />
+            <Route path="/ai-prompts/:id" element={<AIPromptDetail />} />
+            <Route path="/ai-application" element={<Works />} />
+            <Route path="/ai-application/*" element={<Navigate to="/ai-application" replace />} />
+            <Route path="/ai-daily" element={<AIDaily />} />
+            <Route path="/ai-daily/:date" element={<DailyDetail />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </Suspense>
+      </main>
+    </div>
   );
-}
+};
 
-export default function App() {
+const App: React.FC = () => {
   return (
-    <BrowserRouter>
-      <ScrollToTop />
-      <PageViewBeacon />
-      <div className="min-h-screen bg-cream flex flex-col">
-        <Nav />
-        <main className="flex-1">
-          <ErrorBoundary>
-            <Suspense fallback={<PageLoading />}>
-              <Routes>
-                <Route path="/" element={<Home />} />
-                <Route path="/docs" element={<Docs />} />
-                <Route path="/docs/:id" element={<BookChapter />} />
-                <Route path="/panorama" element={<Panorama />} />
-                <Route path="/works" element={<Works />} />
-                <Route path="/works/:id" element={<WorkDetail />} />
-                <Route path="/prompts" element={<Prompts />} />
-                <Route path="/ai-daily" element={<AIDaily />} />
-                <Route path="/ai-daily/:id" element={<AIDailyDetail />} />
-                <Route path="*" element={<NotFound />} />
-              </Routes>
-            </Suspense>
-          </ErrorBoundary>
-        </main>
-        <Footer />
-      </div>
-    </BrowserRouter>
+    <Router>
+      <AppShell />
+    </Router>
   );
-}
+};
+
+export default App;

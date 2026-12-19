@@ -1,106 +1,179 @@
-import { useNavigate } from "react-router-dom";
-import Button from "../components/Button";
-import DriftWall, { type DriftWallItem } from "../components/DriftWall";
-import FeedbackSection from "../components/FeedbackSection";
-import SectionCards from "../components/SectionCards";
-import SkillsSection from "../components/SkillsSection";
-import TermTicker from "../components/TermTicker";
-import TrueFocus from "../components/TrueFocus";
-import { siteConfig } from "../data/content";
-import usePageTitle from "../hooks/usePageTitle";
+/**
+ * 首页 · Bold（精简版）
+ *
+ * 只保留五段，每段只说一件事：
+ *   1. Hero：开场动画 → 弧线短片与学习入口，按需打开协作演示
+ *   2. 模块：五个栏目共用文字目录
+ *   3. Attention 实验室：悬停词元，看懂 Transformer
+ *   4. FAQ
+ *   5. 悬浮黑卡 CTA + Footer
+ */
 
-// 首页 Hero 右侧漂移墙的图块：用站内真实作品封面与指南章节截图填充（自包含，无外部图源）
-const heroWallTiles: DriftWallItem[] = [
-  { image: "/covers/zhixueban.webp", title: "智学伴 DocMind · RAG 智能教学辅助平台", href: "/intro/zhixueban.html" },
-  { image: "/covers/weibo-monitor.webp", title: "微博热搜实时监控系统", href: "/works" },
-  { image: "/covers/guide-01.webp", title: "AI Agent 构建指南 · 拆解 Agent 的核心公式", href: "/docs/01" },
-  { image: "/covers/guide-02.webp", title: "AI Agent 构建指南 · 让 Agent 可靠地跑起来", href: "/docs/02" },
+import React, { useState } from "react";
+import { Link } from "react-router-dom";
+import { ArrowUpRight, Plus } from "lucide-react";
+import { prefetchRoute } from "../routes/lazyPages";
+import { Reveal } from "../components/landing/Reveal";
+import { Stitches } from "../components/landing/Stitches";
+import { HorizonHero } from "../components/landing/HorizonHero";
+import { AttentionPlayground } from "../components/landing/AttentionPlayground";
+import { CtaFooter } from "../components/landing/CtaFooter";
+import { IntroSplash } from "../components/landing/IntroSplash";
+import { OPEN_PALETTE_EVENT } from "../components/CommandPalette";
+
+const MODULES = [
+  { title: "知视", path: "/ai-knowledge", description: "从图解和互动示例看懂 AI 概念" },
+  { title: "文章", path: "/ai-article", description: "读懂论文、工程实践与技术观察" },
+  { title: "提示词", path: "/ai-prompts", description: "填写变量，试用实战指令和编程方法" },
+  { title: "作品", path: "/ai-application", description: "在 LeiBox 探索交互组件与动效" },
+  { title: "日报", path: "/ai-daily", description: "追踪近期热点，回看每日进展与来源" },
 ];
-const heroWallItems = Array.from({ length: 15 }, (_, i) => heroWallTiles[i % heroWallTiles.length]);
 
-export default function Home() {
-  usePageTitle();
-  const navigate = useNavigate();
+const FAQ_ITEMS = [
+  {
+    q: "KnowAI 里的内容全部免费吗？",
+    a: "全部免费开源：AI 知视、深度文章、实战提示词、AI 编程方法、系统源码拆解与每日 AI 日报，不收邮箱、不弹窗，点开即读。",
+  },
+  {
+    q: "什么是 Agent Harness？和 Agent Cast 有什么关系？",
+    a: "Harness 是包在模型外面的那层「工作台」：上下文、工具调用、会话与权限。Agent Cast 不重造 Harness，而是在 Claude Code、Codex、Antigravity 等原生客户端之上加一层薄薄的调度，让它们互相派活、交叉审查。",
+  },
+  {
+    q: "实战提示词和普通模板库有什么区别？",
+    a: "每条指令都可以填变量、一键加只读护栏，并写明什么时候用、为什么有效；还完整收录了三模型协同与两轮代码审查的工作流。",
+  },
+  {
+    q: "有哪些快捷键？",
+    a: "任意页面按 ⌘K / Ctrl+K 打开搜索；在非输入区域按 D 切换深浅色；向下阅读时顶栏自动收起，回滑立即出现。",
+  },
+];
 
-  const scrollToSections = () => {
-    document.getElementById("sections")?.scrollIntoView({ behavior: "smooth" });
-  };
+const Home: React.FC = () => {
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   return (
-    <div>
-      {/* Hero */}
-      <section
-        className="pt-[120px] pb-20 overflow-x-clip"
-        style={{ background: "var(--color-cream)" }}
-      >
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          {/* 左：文案 */}
-          <div className="px-6 lg:pl-16 lg:pr-0 text-center lg:text-left">
-            <h1 className="m-0 mb-8">
-              <span className="block text-[48px] sm:text-[56px] md:text-[64px] lg:text-[72px] font-semibold text-charcoal leading-[1.1] tracking-[-0.015em]">
-                {siteConfig.name}
-              </span>
-              <TrueFocus
-                sentence={siteConfig.tagline}
-                separator="，"
-                manualMode={false}
-                blurAmount={2.5}
-                borderColor="#1c1c1c"
-                glowColor="rgba(28, 28, 28, 0.4)"
-                animationDuration={2}
-                pauseBetweenAnimations={1.5}
-                className="mt-3 justify-center lg:justify-start text-[32px] sm:text-[36px] md:text-[44px] lg:text-[52px] font-semibold leading-tight"
-              />
-            </h1>
-            <p className="text-lg text-muted leading-relaxed max-w-[560px] mx-auto lg:mx-0 mb-12">
-              {siteConfig.subtitle}
-            </p>
-            <div className="flex gap-3 justify-center lg:justify-start">
-              <Button variant="primary" onClick={scrollToSections}>
-                了解更多
-              </Button>
-              <Button variant="ghost" onClick={() => navigate("/works")}>
-                查看作品
-              </Button>
+    <div className="page-enter flex flex-1 flex-col overflow-x-clip bg-cream text-ink">
+      <IntroSplash />
+
+      <HorizonHero />
+
+      <div className="relative mx-auto w-full max-w-6xl">
+        <div aria-hidden="true" className="landing-rail absolute inset-y-0 left-0" />
+        <div aria-hidden="true" className="landing-rail absolute inset-y-0 right-0" />
+
+        {/* ═══════════════════════════ MODULES ═══════════════════════════ */}
+        <section aria-labelledby="modules-heading" className="relative border-t border-dashed border-lb-border/60 py-14 sm:py-20">
+          <Stitches />
+          <div className="px-5 sm:px-8">
+            <Reveal className="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <p className="font-mono text-xs tracking-widest text-ink-secondary uppercase">The modules</p>
+                <h2 id="modules-heading" tabIndex={-1} className="mt-3 text-3xl font-medium tracking-tighter text-balance text-ink sm:text-4xl">
+                  探索 KnowAI
+                </h2>
+              </div>
+              <button
+                type="button"
+                onClick={() => window.dispatchEvent(new Event(OPEN_PALETTE_EVENT))}
+                className="group inline-flex items-center gap-1.5 text-[15px] font-medium text-ink transition-colors duration-150 hover:text-ink-secondary"
+              >
+                <span>查找栏目</span>
+                <kbd className="rounded-md border border-lb-border px-1.5 py-0.5 font-mono text-[10.5px] text-ink-tertiary">⌘K</kbd>
+              </button>
+            </Reveal>
+
+            <Reveal delay={80} className="mt-8 border-t border-lb-border">
+              {MODULES.map((item, index) => (
+                <Link key={item.path} to={item.path}
+                  onMouseEnter={() => prefetchRoute(item.path)}
+                  onFocus={() => prefetchRoute(item.path)}
+                  className="group grid grid-cols-[24px_minmax(0,1fr)_22px] items-center gap-x-3 gap-y-1 border-b border-lb-border py-5 transition-colors hover:bg-lb-muted/50 focus-visible:outline-offset-[-2px] sm:grid-cols-[52px_24%_1fr_32px] sm:py-7">
+                  <span aria-hidden="true" className="font-mono text-xs text-ink-secondary sm:pl-3">0{index + 1}</span>
+                  <h3 className="text-xl font-medium tracking-tight sm:text-2xl">{item.title}</h3>
+                  <span className="col-start-2 row-start-2 text-sm leading-6 text-ink-secondary sm:col-start-3 sm:row-start-1 sm:text-[15px]">{item.description}</span>
+                  <ArrowUpRight aria-hidden="true" className="col-start-3 row-start-1 h-5 w-5 transition-transform group-hover:rotate-45 group-focus-visible:rotate-45 motion-reduce:transition-none sm:col-start-4" />
+                </Link>
+              ))}
+            </Reveal>
+          </div>
+        </section>
+
+        {/* ═══════════════════════════ ATTENTION LAB ═══════════════════════════ */}
+        <section aria-labelledby="attn-heading" className="relative border-t border-dashed border-lb-border/60 py-24 sm:py-32">
+          <Stitches />
+          <div className="px-5 sm:px-8">
+            <Reveal className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_1fr] lg:items-end">
+              <div>
+                <p className="font-mono text-xs tracking-widest text-ink-secondary uppercase">Attention lab</p>
+                <h2 id="attn-heading" className="mt-3 text-3xl font-medium tracking-tighter text-balance text-ink sm:text-4xl">
+                  Transformer 的秘密，
+                  <br className="hidden sm:block" />
+                  一次悬停就看懂。
+                </h2>
+              </div>
+              <p className="max-w-md text-sm leading-6 text-ink-secondary lg:justify-self-end">
+                句子里每个词都会「回头看」其它词。把鼠标停在任意一个词上，切换不同的注意力头，看模型如何同时捕捉指代、语法和局部搭配。
+              </p>
+            </Reveal>
+            <Reveal delay={80} className="mt-12">
+              <AttentionPlayground />
+            </Reveal>
+          </div>
+        </section>
+
+        {/* ═══════════════════════════ FAQ ═══════════════════════════ */}
+        <section aria-labelledby="faq-heading" className="relative border-t border-dashed border-lb-border/60">
+          <Stitches />
+          <div className="w-full px-5 py-24 sm:px-8 sm:py-32">
+            <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
+              <Reveal>
+                <p className="font-mono text-xs tracking-widest text-ink-secondary uppercase">FAQ</p>
+                <h2 id="faq-heading" className="mt-3 text-3xl font-medium tracking-tighter text-balance text-ink sm:text-4xl">
+                  你可能想问的。
+                </h2>
+              </Reveal>
+              <Reveal delay={100}>
+                <div className="-mt-5">
+                  {FAQ_ITEMS.map((item, index) => {
+                    const open = openFaq === index;
+                    return (
+                      <div key={item.q} className="border-b border-dashed border-lb-border/60">
+                        <button
+                          type="button"
+                          aria-expanded={open}
+                          onClick={() => setOpenFaq(open ? null : index)}
+                          className="flex w-full items-center justify-between gap-4 py-5 text-left"
+                        >
+                          <span className="text-[15px] font-medium tracking-tight text-ink sm:text-base">{item.q}</span>
+                          <Plus
+                            aria-hidden="true"
+                            strokeWidth={2}
+                            className={`h-4 w-4 shrink-0 text-ink-secondary transition-transform duration-200 ease-out ${open ? "rotate-45" : ""}`}
+                          />
+                        </button>
+                        <div
+                          className={`grid transition-[grid-template-rows] duration-300 ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
+                          style={{ transitionTimingFunction: "cubic-bezier(0.23, 1, 0.32, 1)" }}
+                        >
+                          <div className="overflow-hidden">
+                            <p className={`max-w-2xl pb-5 text-sm leading-6 text-ink-secondary transition-opacity duration-200 ${open ? "opacity-100" : "opacity-0"}`}>
+                              {item.a}
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </Reveal>
             </div>
           </div>
+        </section>
+      </div>
 
-          {/* 右：漂移墙 */}
-          <div className="h-[440px] sm:h-[520px] lg:h-[600px] lg:pr-16">
-            <DriftWall
-              items={heroWallItems}
-              columns={5}
-              tileWidth={200}
-              tileHeight={132}
-              gap={18}
-              tilt={16}
-              turn={-14}
-              perspective={1200}
-              depth={120}
-              speed={42}
-              direction="up"
-              variance={0.45}
-              parallax={0.6}
-              lift={64}
-              fade={0.6}
-              dim={0.55}
-              overlayColor="#060010"
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* AI 行业名词滚条 */}
-      <TermTicker />
-
-      {/* 章节入口卡片 */}
-      <SectionCards />
-
-      {/* 技能标签 */}
-      <SkillsSection />
-
-      {/* 提意见 */}
-      <FeedbackSection />
+      <CtaFooter />
     </div>
   );
-}
+};
+
+export default Home;

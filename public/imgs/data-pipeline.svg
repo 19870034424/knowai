@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 450" role="img" aria-labelledby="title">
+  <title id="title">Easy Dataset 数据处理流程</title>
+  <defs>
+    <pattern id="paper" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1.6" fill="#302a26" opacity=".16"/>
+    </pattern>
+    <g id="arrow" stroke="#282422" stroke-width="5" fill="none" stroke-linecap="round">
+      <path d="M0 0h86" stroke-dasharray="9 12"/>
+      <path d="M72-13 87 0 72 13"/>
+    </g>
+  </defs>
+  <rect width="1000" height="450" fill="#f9f5e9"/>
+  <rect width="1000" height="450" fill="url(#paper)"/>
+  <g font-family="Arial, sans-serif" text-anchor="middle" fill="#282422">
+    <text x="500" y="95" font-size="58" font-weight="700" letter-spacing="-2">Easy Dataset</text>
+    <g stroke="#282422" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+      <g transform="translate(204 232)">
+        <rect x="-61" y="-72" width="113" height="138" rx="10" fill="#ff9973" transform="rotate(-13)"/>
+        <path fill="#fff" d="M-39-72H35L72-35v98a10 10 0 0 1-10 10H-39a10 10 0 0 1-10-10V-62a10 10 0 0 1 10-10Z"/>
+        <path fill="#ffc858" d="M35-72v28a9 9 0 0 0 9 9h28Z"/>
+        <path d="M-24-18h43M-24 4h70M-24 26h70M-24 48h38"/>
+      </g>
+      <use href="#arrow" x="313" y="232"/>
+      <g transform="translate(500 232)">
+        <circle cx="-46" cy="-55" r="16" fill="#ff9973"/>
+        <rect x="-13" y="-71" width="30" height="30" rx="5" fill="#b4a8f5"/>
+        <path fill="#8ed7bb" d="M52-76l18 33H34Z"/>
+        <path fill="#ffce58" d="M-73-17H73L18 39v31l-36 12V39Z"/>
+        <rect x="-82" y="-25" width="164" height="19" rx="8" fill="#ffe79f"/>
+        <path d="m-40 9 20 21" stroke="#fff"/>
+      </g>
+      <use href="#arrow" x="606" y="232"/>
+      <g transform="translate(795 232)">
+        <path fill="#85cbb0" d="M-76-47h152v98c0 34-152 34-152 0Z"/>
+        <ellipse cy="-47" rx="76" ry="26" fill="#b9efdb"/>
+        <path fill="none" d="M-76-15c0 34 152 34 152 0M-76 18c0 34 152 34 152 0"/>
+        <circle cx="61" cy="49" r="32" fill="white"/>
+        <path d="m46 49 10 10 21-22" fill="none" stroke-width="7"/>
+      </g>
+    </g>
+    <g font-size="26" font-weight="600" font-family="Microsoft YaHei, sans-serif" letter-spacing="2">
+      <text x="205" y="359">原始文档</text>
+      <text x="500" y="359">解析与清洗</text>
+      <text x="795" y="359">训练数据集</text>
+    </g>
+  </g>
+</svg>

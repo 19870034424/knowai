@@ -1,0 +1,63 @@
+/* 由 scripts/prepare-concepts.js 从主站主题和字体配置生成。 */
+:root {
+  color-scheme: light;
+  --bg-rgb: 255 255 255;
+  --card-rgb: 255 255 255;
+  --muted-rgb: 245 245 245;
+  --well-rgb: 244 244 244;
+  --surface-subtle-rgb: 250 250 250;
+  --accent-hover-rgb: 235 235 235;
+  --fg-rgb: 10 10 10;
+  --muted-fg-rgb: 115 115 115;
+  --subtle-fg-rgb: 138 138 138;
+  --primary-rgb: 23 23 23;
+  --destructive-rgb: 228 0 20;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --muted: oklch(0.97 0 0);
+  --well: #f4f4f4;
+  --muted-foreground: oklch(0.556 0 0);
+  --border: oklch(0.922 0 0);
+  --border-strong: oklch(0.84 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.03);
+  --shadow-card-hover: 0 8px 28px -8px rgba(0, 0, 0, 0.08);
+  --shadow-elevated: 0 4px 16px rgba(0, 0, 0, 0.06);
+  --shadow-pop: 0 16px 40px rgba(0, 0, 0, 0.12);
+  --ease-expo: cubic-bezier(0.23, 1, 0.32, 1);
+  --reader-sans: "Geist", "MiSans VF", "MiSans", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  --reader-mono: "Geist Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas, monospace;
+}
+.dark,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-rgb: 10 10 10;
+  --card-rgb: 23 23 23;
+  --muted-rgb: 38 38 38;
+  --well-rgb: 23 23 23;
+  --surface-subtle-rgb: 16 16 16;
+  --accent-hover-rgb: 46 46 46;
+  --fg-rgb: 250 250 250;
+  --muted-fg-rgb: 161 161 161;
+  --subtle-fg-rgb: 136 136 136;
+  --primary-rgb: 229 229 229;
+  --destructive-rgb: 255 101 104;
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --muted: oklch(0.269 0 0);
+  --well: #171717;
+  --muted-foreground: oklch(0.708 0 0);
+  --border: oklch(1 0 0 / 10%);
+  --border-strong: oklch(1 0 0 / 20%);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --shadow-card: none;
+  --shadow-card-hover: 0 12px 32px -12px rgba(0, 0, 0, 0.5);
+  --shadow-elevated: 0 6px 20px rgba(0, 0, 0, 0.4);
+  --shadow-pop: 0 20px 48px rgba(0, 0, 0, 0.6);
+}

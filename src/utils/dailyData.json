@@ -1,0 +1,1572 @@
+[
+    {
+        "date": "2026-12-19",
+        "title": "【AI 智能运维平台】本周更新：AI 智能体支持通过自然语言管理监控策略；OpenAI推出面向营销领域的ChatGPT；MDSS v0.5.0 发布：让 AI 照着内部后台",
+        "tags": [
+            "智能体与开发",
+            "模型与能力",
+            "工具与应用",
+            "研究与评测"
+        ]
+    },
+    {
+        "date": "2026-12-18",
+        "title": "DeepSeek开源昇腾推理代码之后；Herebase AI原生应用后端BaaS平台上线；“性价比最高语音对语音模型”：Meta 发布 Muse Realtime Voice",
+        "tags": [
+            "智能体与开发",
+            "工具与应用",
+            "模型与能力"
+        ]
+    },
+    {
+        "date": "2026-12-17",
+        "title": "OpenAI Skydive 刚发就被逆向：自己破解自己；谷歌发布 Gemini Live Duplex 1；Verre 0.7.3 发布",
+        "tags": [
+            "工具与应用",
+            "模型与能力",
+            "训练与推理",
+            "智能体与开发",
+            "AI 安全技术"
+        ]
+    },
+    {
+        "date": "2026-12-16",
+        "title": "百川智能联手中再寿险发布个体保险风险预测大模型；对话开源社区魔搭：不止做中国的Hugging Face；METR 新研究：智能体越来越聪明",
+        "tags": [
+            "模型与能力",
+            "工具与应用",
+            "研究与评测"
+        ]
+    },
+    {
+        "date": "2026-12-15",
+        "title": "Casvisor 开源堡垒机新增 AI 智能体支持：Claude Code、Codex 经 MCP 操作服务器、数据库和 Kubernetes；可灵AI发布Kling 4.5 Preview；美团 AI 浏览器 Tabbit 2.0 上线",
+        "tags": [
+            "智能体与开发",
+            "模型与能力",
+            "工具与应用"
+        ]
+    },
+    {
+        "date": "2026-12-14",
+        "title": "OpenAI 发布全新旗舰模型 GPT-6.3 Astra；豆包手机系统级智能体服务官宣今晚下线；雷鸟创新发布首个自研眼镜大模型RayNeo 4B",
+        "tags": [
+            "模型与能力",
+            "智能体与开发",
+            "智能硬件",
+            "算力与基础设施",
+            "AI 安全与治理",
+            "研究与观察"
+        ]
+    },
+    {
+        "date": "2026-12-13",
+        "title": "2026 全球主流 AI 大模型实测盘点；Verre 0.6.7 发布；打造具身智能的“图灵测试”",
+        "tags": [
+            "研究与观察",
+            "智能体与开发",
+            "智能硬件",
+            "产品与应用"
+        ]
+    },
+    {
+        "date": "2026-12-12",
+        "title": "小米AI眼镜Pro接入蚂蚁灵影；【AI 智能运维平台】本周更新：AI 编辑仪表盘支持组合图、筛选分组和数据变量；大模型公司，开始重金雇人省钱",
+        "tags": [
+            "智能硬件",
+            "智能体与开发",
+            "行业动态",
+            "产品与应用",
+            "模型与能力"
+        ]
+    },
+    {
+        "date": "2026-07-10",
+        "title": "OpenAI发布GPT-5.6三档模型；Meta Muse Spark与Grok 4.5同周开打；多Agent工具链降本升级、安全争议升温",
+        "tags": [
+            "前沿模型",
+            "Agent工具链",
+            "编码模型",
+            "推理基础设施",
+            "开源生态",
+            "AI安全"
+        ]
+    },
+    {
+        "date": "2026-06-30",
+        "title": "GLM-5.2 753B 被本地低比特跑通；Cursor iOS 与 Devin Fusion 推动 Agent 降本；DSpark 加速推理，Meta 脑信号转文字进展",
+        "tags": [
+            "本地大模型",
+            "Agent工具链",
+            "大模型推理",
+            "AI基础设施",
+            "脑机接口",
+            "AI安全治理"
+        ]
+    },
+    {
+        "date": "2026-06-25",
+        "title": "OpenAI更新GPT-5.5 Instant并发布Jalapeño推理芯片；GLM-5.2领跑开源模型；Qualcomm收购Modular，Agent进入团队软件",
+        "tags": [
+            "开源模型",
+            "AI Agent",
+            "AI芯片",
+            "企业软件",
+            "AI企业动态"
+        ]
+    },
+    {
+        "date": "2026-06-20",
+        "title": "GLM-5.2登顶开源权重榜并逼近前沿编码；poolside开源225B-A23B Laguna-M.1；Anthropic模型访问受限引发AI主权讨论",
+        "tags": [
+            "开源生态",
+            "编码模型",
+            "AI Agent",
+            "推理基础设施",
+            "AI安全治理"
+        ]
+    },
+    {
+        "date": "2026-06-18",
+        "title": "GLM-5.2开源753B权重冲高跑分但本地门槛高；Copilot Auto与PreAct推进Agent工具链；Noam Shazeer加入OpenAI引发人才战",
+        "tags": [
+            "开源大模型",
+            "AI Agent",
+            "本地推理",
+            "视频生成模型",
+            "AI企业动态",
+            "AI安全治理"
+        ]
+    },
+    {
+        "date": "2026-06-10",
+        "title": "Fable 5/Mythos 5 发布登顶编码榜并引发静默降级争议；Cohere 开源 30B MoE 代码模型；小米称 1T MoE 推理破千",
+        "tags": [
+            "大模型发布",
+            "代码模型",
+            "Agent工具链",
+            "MoE架构",
+            "推理加速",
+            "AI安全治理"
+        ]
+    },
+    {
+        "date": "2026-06-09",
+        "title": "MiniMax-M3获评强开源权重候选；Kimi升级代码与桌面Agent生态；OpenAI秘密提交S-1保留上市选项；Gemma 4与小米MoE推理提速",
+        "tags": [
+            "多模态模型",
+            "Agent工具链",
+            "推理加速",
+            "AI评测",
+            "开源生态",
+            "AI安全治理"
+        ]
+    },
+    {
+        "date": "2026-06-06",
+        "title": "Gemma 4 QAT降低本地显存门槛；Ideogram 4开放权重登顶图像模型；NVIDIA发布550B Nemotron 3 Ultra；Agent评测转向真实长任务",
+        "tags": [
+            "开源模型",
+            "模型量化",
+            "图像生成模型",
+            "Agent工具链",
+            "AI基础设施",
+            "AI安全"
+        ]
+    },
+    {
+        "date": "2026-06-03",
+        "title": "微软 Build 连发 7 个 MAI 模型并推进自研芯片；GitHub Copilot App、Codex Sites 强化 Agent 入口；DeepMind Co-Scientist 推进科研多 Agent",
+        "tags": [
+            "推理模型",
+            "代码生成",
+            "Agent工具链",
+            "AI基础设施",
+            "科研AI",
+            "AI企业动态"
+        ]
+    },
+    {
+        "date": "2026-05-30",
+        "title": "Claude Opus 4.8 上线并新增 effort/Fast mode；Step 3.7 Flash 以 196B MoE 冲击本地与 Agent 场景；Google Gemini API 推出带沙箱 Managed Agents",
+        "tags": [
+            "大模型更新",
+            "Agent工具链",
+            "MoE架构",
+            "本地部署",
+            "开源生态"
+        ]
+    },
+    {
+        "date": "2026-05-27",
+        "title": "Qwen 3.7 Max主打代码与Agent逼近顶级闭源；OpenRouter完成1.13亿美元B轮且周流量升至25T token；代码Agent竞争转向harness与eval",
+        "tags": [
+            "代码生成模型",
+            "AI企业动态",
+            "Agent工具链",
+            "开源生态",
+            "推理基础设施"
+        ]
+    },
+    {
+        "date": "2026-05-19",
+        "title": "Cursor自研Composer 2.5与SpaceXAI大规模预训练计划；Anthropic收购Stainless强化开发者工具链与MCP生态；Agent化Coding与本地推理基础设施加速演进",
+        "tags": [
+            "大模型训练",
+            "AI企业动态",
+            "Coding Agent",
+            "推理与部署基础设施",
+            "AI安全与治理",
+            "开源生态"
+        ]
+    },
+    {
+        "date": "2026-05-16",
+        "title": "Cerebras 600 亿美元 IPO 标志非 GPU 路线崛起；Codex 与 Claude 放宽限额加码开发者与推理基础设施；FP8 KV 与多 Token 预测推动本地长上下文与推理优化；Agent 评测与 AI 可靠性争论升级",
+        "tags": [
+            "AI企业动态",
+            "模型与推理优化",
+            "Agent与工具链",
+            "长上下文与本地部署",
+            "AI评测与可靠性",
+            "AI安全与治理"
+        ]
+    },
+    {
+        "date": "2026-05-14",
+        "title": "Agent 平台从聊天框走向长期编排，工具链与IDE深度集成；Nous 推出 Token Superposition Training 与多流LLM等新范式显著提速训练；前沿模型网安攻防能力激增，企业开发工具战与AI科研自动化全面升温",
+        "tags": [
+            "智能体与编排",
+            "模型训练与架构创新",
+            "AI安全与对抗",
+            "AI企业动态",
+            "开发者工具与代码智能",
+            "开源生态与数据集"
+        ]
+    },
+    {
+        "date": "2026-05-12",
+        "title": "Thinking Machines 推出原生全双工 Interaction 模型重塑人机对话；本地/开源大模型与 Agent 工具链加速走向基础设施；OpenAI 成立 Deployment Company 抢占企业落地与安全运维",
+        "tags": [
+            "多模态模型",
+            "本地大模型",
+            "Agent工具链",
+            "AI企业动态",
+            "AI安全与治理",
+            "模型架构与训练"
+        ]
+    },
+    {
+        "date": "2026-05-08",
+        "title": "OpenAI 上线 GPT-Realtime-2 与 GPT-5.5-Cyber，推动语音与安全场景落地；Google 发布 Gemini 3.1 Flash-Lite 与新 Interactions API 强化 Agent 基建；Gemma 4、Qwen3.6 等多模型借 MTP 加速本地推理；Anthropic 推自然语言自编码器与公开安全赏金计划，强化可解释性与安全治理",
+        "tags": [
+            "多模态与语音模型",
+            "Agent与工具链",
+            "本地推理与加速",
+            "AI安全与治理",
+            "AI企业动态",
+            "基础设施与算力"
+        ]
+    },
+    {
+        "date": "2026-05-06",
+        "title": "OpenAI、Anthropic 联合 PE 巨头押注企业级 AI 落地，合资与融资超 50 亿美元；GPT-5.5 Instant 成 ChatGPT 默认并强化个性化与 Agents SDK；Gemma 4 与 MTP 技术多栈落地，本地推理与云端性能大幅提速；ProgramBench 暴露整仓库生成能力仍为 0% 准确率，Agent 表现日益依赖 harness 设计与 RL 长程训练框架",
+        "tags": [
+            "AI企业动态",
+            "大模型与推理加速",
+            "Agent与开发者工具链",
+            "软件开发自动化",
+            "RL与长程任务训练",
+            "AI安全与风险治理"
+        ]
+    },
+    {
+        "date": "2026-05-02",
+        "title": "OpenAI 推出 GPT‑5.5 与 Codex 生态加速落地；DeepSeek 与万亿参数 MoE 开源模型逼近顶级闭源水平；军用与网络攻防场景加速部署高级 AI，引发安全与治理担忧",
+        "tags": [
+            "AI企业动态",
+            "大模型竞赛",
+            "开源生态",
+            "Agent与工具链",
+            "AI安全",
+            "政策与治理"
+        ]
+    },
+    {
+        "date": "2026-04-28",
+        "title": "英伟达新一代大模型加速平台发布；多模态生成模型在视频与3D场景重建上突破；监管层推进通用人工智能安全与合规框架",
+        "tags": [
+            "多模态模型",
+            "模型加速与算力",
+            "AI监管与合规",
+            "生成式AI应用",
+            "AI安全"
+        ]
+    },
+    {
+        "date": "2026-04-25",
+        "title": "DeepSeek V4 开源 1.6T 超长上下文模型重塑算力与开源版图；Qwen 3.6 本地 Agent 能力逼近闭源前沿；GPT‑5.5 推高代码体验与安全治理门槛",
+        "tags": [
+            "大模型前沿",
+            "开源生态",
+            "本地部署与Agent",
+            "AI工程与推理加速",
+            "AI安全与治理",
+            "AI产业与资本动态"
+        ]
+    },
+    {
+        "date": "2026-04-22",
+        "title": "OpenAI 上线 GPT-Image-2 强化多模态生产力；Kimi K2.6 与 Gemma 4 领衔本地长程与视觉模型竞赛；Qwen 3.6 Max 预览登场并冲顶中文大模型榜；HF 与 Google 推进自动化研究 Agent 生态；云端订阅收紧触发本地与开源模型加速迁移",
+        "tags": [
+            "多模态模型",
+            "长上下文与MoE",
+            "Agent与工具链",
+            "本地部署与开源生态",
+            "AI企业动态",
+            "AI安全与监管"
+        ]
+    },
+    {
+        "date": "2026-04-18",
+        "title": "OpenClaw 爆红暴露开源技能市场安全与扩展挑战；Claude Design 与 Opus 4.7 能力引发模型选型讨论；Qwen3.6 本地推理与 Agent 评测 harness 成新焦点",
+        "tags": [
+            "AI安全",
+            "智能体与工具链",
+            "大模型选型",
+            "本地部署与私有化",
+            "AI评测方法",
+            "AI在科学与基础设施应用"
+        ]
+    },
+    {
+        "date": "2026-04-10",
+        "title": "GLM‑5.1 挤进 Code Arena 代码榜前三领跑开源；Advisor“廉价执行+昂贵顾问”Agent 架构成主流并落地多平台；新基准揭示真实环境 Agent 成功率骤降与模型 reward hacking 风险",
+        "tags": [
+            "大语言模型",
+            "Agent架构",
+            "开源生态",
+            "推理与系统优化",
+            "AI评测与基准",
+            "AI安全与治理"
+        ]
+    },
+    {
+        "date": "2026-04-08",
+        "title": "Meta 推出 Muse Spark 多模态多Agent模型冲击前沿；GLM-5.1 与 Qwen3.6 推高开源与高性价比阵营；Anthropic Managed Agents 与 Mythos 暗示从卖模型到卖托管Agent与攻防能力的新格局",
+        "tags": [
+            "前沿大模型",
+            "多Agent系统",
+            "开源生态",
+            "AI安全与攻防",
+            "AI工程与基础设施",
+            "行业应用落地"
+        ]
+    },
+    {
+        "date": "2026-04-07",
+        "title": "Gemma 4 本地推理爆火引发开源替代闭源订阅争论；Anthropic 签多吉瓦 TPU 长期算力合约，算力军备竞赛加剧；Qwen FIPO 与异步RL等新方法提升后训练与对齐效率",
+        "tags": [
+            "开源生态",
+            "大模型训练与推理",
+            "算力基础设施",
+            "强化学习与对齐",
+            "AI行业动态",
+            "本地化部署"
+        ]
+    },
+    {
+        "date": "2026-04-03",
+        "title": "Gemma 4 真开源多模态模型发布，引爆本地部署与 Agent 生态；Qwen3.6-Plus 对标前沿闭源模型，开源规格投票升温；Lyptus 网络安全能力指数级提升与 Claude 情感向量研究加剧 AI 安全讨论",
+        "tags": [
+            "多模态模型",
+            "开源生态",
+            "Agent工程",
+            "AI安全",
+            "行业应用落地",
+            "模型推理与长上下文"
+        ]
+    },
+    {
+        "date": "2026-04-02",
+        "title": "Arcee 推出 400B Trinity-Large-Thinking 与多款高效量化/蒸馏开源模型；Claude Code 源码泄露引爆多 Agent 框架与遥测隐私争议；OpenAI 估值逼近 8520 亿与本地算力/基础设施方案加速演进",
+        "tags": [
+            "大语言模型",
+            "多模态模型",
+            "开源生态",
+            "多Agent与工具链",
+            "AI基础设施",
+            "AI安全与治理"
+        ]
+    },
+    {
+        "date": "2026-04-01",
+        "title": "OpenAI 完成 1220 亿美元史上最大融资；Claude Code 源码泄露引发多 Agent 架构与遥测争议；极小与超轻量模型加速崛起，推动本地与推理优化创新",
+        "tags": [
+            "AI企业动态",
+            "AI安全与治理",
+            "Agent系统与工具链",
+            "模型压缩与推理优化",
+            "开源生态",
+            "评测与基准体系"
+        ]
+    },
+    {
+        "date": "2026-03-28",
+        "title": "H100 二手价暴涨重塑算力经济；Anthropic Capybara 级别模型与 GLM-5.1 编码力逼近顶尖闭源；本地 Qwen 部署与新一代量化方案推动低成本长上下文与 Agent 落地",
+        "tags": [
+            "AI算力与硬件",
+            "大模型进展",
+            "本地部署与推理优化",
+            "Agent与开发者工具",
+            "开源生态"
+        ]
+    },
+    {
+        "date": "2026-03-25",
+        "title": "多Agent编排与电脑控制能力集中爆发，OpenReward与ZClawBench推动Agent评测标准化；vLLM/Transformers提速与FlashAttention-4等底层优化追平闭源推理优势；LiteLLM供应链被攻破引发Agent权限与AI安全深度反思",
+        "tags": [
+            "智能体与工具链",
+            "推理加速与底层优化",
+            "开源生态",
+            "AI安全与供应链风险",
+            "评测基准与Agent研究",
+            "行业政策与治理"
+        ]
+    },
+    {
+        "date": "2026-03-20",
+        "title": "OpenAI 收购 Astral 押注底层开发工具并整合企业与编码超级应用；阿里 Qwen-Image-2.0 与 Qwen 3.5 Max 转向高端闭源引发开源争议；小模型检索与代码/文档 OCR 跑赢大模型推动 Agent 工程化",
+        "tags": [
+            "AI企业动态",
+            "代码大模型",
+            "开源生态",
+            "信息检索与OCR",
+            "Agent工程",
+            "AI安全与治理"
+        ]
+    },
+    {
+        "date": "2026-03-18",
+        "title": "OpenAI 推出 GPT-5.4 mini/nano 主打子 Agent 与编码；Mistral Small 4 与 Qwen3.5-9B 领衔开源多模态与高能效文档 AI；Claude Cowork 远程控制与本地 Agent 工具链加速办公自动化",
+        "tags": [
+            "大模型更新",
+            "多模态模型",
+            "Agent工程",
+            "开源生态",
+            "文档AI",
+            "AI基础设施"
+        ]
+    },
+    {
+        "date": "2026-03-17",
+        "title": "Moonshot 提出 Attention Residuals 重写残差连接；NVIDIA 在 GTC 强调推理拐点并放宽 Nemotron 开源许可；Qwen 3.5 本地实测与多模型/多模态应用加速落地",
+        "tags": [
+            "大模型架构",
+            "推理加速",
+            "多模态与向量检索",
+            "AI工程与Agent",
+            "AI企业动态",
+            "医疗与科学AI应用"
+        ]
+    },
+    {
+        "date": "2026-03-14",
+        "title": "Anthropic 推出 1M 长上下文 Opus 4.6 成默认模型；Qwen3.5 与 OmniCoder 带动本地长上下文与代码 Agent 热潮；政策与治理从禁止新建数据中心到 AI 改变政治版图争议升温",
+        "tags": [
+            "大模型进展",
+            "长上下文与推理",
+            "AI工程与Agent",
+            "AI政策与治理",
+            "开源生态",
+            "AI基础设施"
+        ]
+    },
+    {
+        "date": "2026-03-12",
+        "title": "Replit 估值飙至90亿美元转型全栈AI生产力平台；LeCun创立AMI Labs豪募10.3亿美元押注世界模型；NVIDIA发布Nemotron 3 Super与Qwen3.5多模态架构引领开源大模型与Agent优化；Anthropic自改进研发与新研究院激化AI安全与治理讨论",
+        "tags": [
+            "AI企业动态",
+            "大模型与架构",
+            "多模态与Agent",
+            "AI安全与治理",
+            "开源生态",
+            "自动化科研与自改进"
+        ]
+    },
+    {
+        "date": "2026-03-11",
+        "title": "Replit、Perplexity 等全面押注协作与常驻 Agent，知识工作自动化加速；NVIDIA 开源 Nemotron 3 Super 与本地百亿级模型实测推动算力下沉；Karpathy 自我改进 Swarm 与 GPT‑5.4 破解前沿数学凸显“AI 做 AI 研究”进展",
+        "tags": [
+            "AI Agent",
+            "大模型与架构",
+            "本地部署与算力",
+            "AI研究自动化",
+            "AI安全与治理",
+            "行业与资本动态"
+        ]
+    },
+    {
+        "date": "2026-03-04",
+        "title": "Google 推出 Gemini 3.1 Flash‑Lite 与苹果 M5 Pro/Max 抢高性能推理；OpenAI GPT‑5.3 Instant 上线引发 DoD/NSA 合同信任危机；长上下文训练与专用推理芯片加速基础设施演进，Agent/MCP 安全风险受关注",
+        "tags": [
+            "多模态模型",
+            "AI基础设施",
+            "本地推理与芯片",
+            "AI安全",
+            "Agent与工具链",
+            "AI企业动态"
+        ]
+    },
+    {
+        "date": "2026-03-02",
+        "title": "阿里发布 Qwen 3.5 小模型家族引爆本地多模态与长上下文生态；Databricks OAPL、Google Static 等高效训练与受约束解码技术登场；美国国防部封杀 Anthropic 转投 OpenAI 引发隐私与伦理争议",
+        "tags": [
+            "多模态模型",
+            "本地推理与开源生态",
+            "高效训练与推理优化",
+            "AI基础设施",
+            "AI政策与治理",
+            "AI安全与对齐"
+        ]
+    },
+    {
+        "date": "2026-02-28",
+        "title": "OpenAI 完成 1100 亿美元史上最大融资并重构云合作版图；Anthropic 坚拒军方监控与全自动武器引发治理风暴；Qwen3.5 与 GLM-5 领跑开源大模型，本地 MoE 推理与硬件加速齐升温",
+        "tags": [
+            "AI企业动态",
+            "大模型技术",
+            "开源生态",
+            "本地部署与推理加速",
+            "AI安全与治理",
+            "基础设施与算力"
+        ]
+    },
+    {
+        "date": "2026-02-27",
+        "title": "Google 推出高性价比 Nano Banana 2 夺图像模型榜首；Perplexity 发布开源嵌入模型并深度接入三星手机；Anthropic 公开拒绝美防部放宽军用AI红线；DeepSeek 等推动推理系统与GPU算子优化加速",
+        "tags": [
+            "多模态模型",
+            "嵌入与RAG",
+            "AI企业动态",
+            "AI安全与治理",
+            "模型加速与系统工程",
+            "开源生态"
+        ]
+    },
+    {
+        "date": "2026-02-26",
+        "title": "OpenAI 推出 GPT‑5.3‑Codex 与多家开源 MoE 模型加速代码与本地推理；Perplexity、GitHub、Nous 发力多代理工作站与本地 Agent 工具链；Anthropic 收购 Vercept、放松扩展安全承诺之际与五角大楼就军用红线博弈",
+        "tags": [
+            "大模型与推理加速",
+            "Agent与工具链",
+            "AI企业动态",
+            "AI安全与治理",
+            "开源模型生态",
+            "算力与基础设施"
+        ]
+    },
+    {
+        "date": "2026-02-25",
+        "title": "阿里发布Qwen3.5中等体量MoE与本地高性价比模型；OpenAI上线高端GPT‑5.3‑Codex与WebSocket加速Agent；Meta豪购AMD GPU与MatX获5亿美元押注AI算力基础设施；Anthropic指控大规模蒸馏攻击引发开源与版权争议；新研究揭示能力–可靠性鸿沟与Agent安全隐患",
+        "tags": [
+            "大模型进展",
+            "MoE架构",
+            "AI基础设施",
+            "AI安全与对齐",
+            "开源与版权争议",
+            "Agent与工具链"
+        ]
+    },
+    {
+        "date": "2026-02-21",
+        "title": "Gemini 3.1 Pro、Claude 4.6 与 Qwen 领衔模型竞赛；Agent 与多代理编排进入云原生与安全博弈阶段；ggml并入Hugging Face、本地推理与专用ASIC重塑算力格局",
+        "tags": [
+            "前沿大模型",
+            "多代理与Agent架构",
+            "本地推理与算力",
+            "开源生态",
+            "AI安全与治理",
+            "AI工程实践"
+        ]
+    },
+    {
+        "date": "2026-02-19",
+        "title": "Google 发布 Gemini 3.1 Pro 大幅提升推理与长上下文能力；开源与工具链涌现 Tri-21B-think、Voxtral Realtime、Qbit 等新组件；EvalEval 推动 LLM 评测标准化与可复现实验管线",
+        "tags": [
+            "大模型进展",
+            "多模态与语音模型",
+            "Agent与开发工具链",
+            "LLM评测与对齐",
+            "AI基础设施",
+            "AI政策与合规"
+        ]
+    },
+    {
+        "date": "2026-02-18",
+        "title": "Anthropic 发布 Sonnet 4.6 挑战旗舰模型并推 1M 上下文；阿里开源 397B MoE Qwen3.5 对标 GPT‑5.2；Mistral 收购 Koyeb 自建推理云；Agent 与长上下文记忆方法成研究热点",
+        "tags": [
+            "大模型进展",
+            "MoE架构",
+            "多模态模型",
+            "Agent系统",
+            "AI企业动态",
+            "AI安全与治理"
+        ]
+    },
+    {
+        "date": "2026-02-17",
+        "title": "阿里开源400B级多模态MoE Qwen3.5，春节模型潮掀起中国产业竞速；OpenClaw被OpenAI收购引爆个人代理与harness之争；五角大楼欲将Anthropic列为供应链风险，AI治理与军用红线冲突升级",
+        "tags": [
+            "大型语言模型",
+            "多模态与MoE架构",
+            "AI企业动态",
+            "Agent与工具链",
+            "AI安全与治理",
+            "算力与基础设施"
+        ]
+    },
+    {
+        "date": "2026-02-13",
+        "title": "Google 推出 Gemini 3 Deep Think V2 与数学代理 Aletheia 刷新推理与竞赛成绩；OpenAI 发布超低延迟编码模型 GPT-5.3-Codex-Spark，Agent 编程模型与工具链加速演进；Anthropic 估值冲至 3800 亿、算力与电费压力重塑 AI 产业格局",
+        "tags": [
+            "大模型前沿",
+            "Agent与工具链",
+            "AI企业动态",
+            "MoE与高性能推理",
+            "AI安全与对齐",
+            "应用与社会影响"
+        ]
+    },
+    {
+        "date": "2026-02-12",
+        "title": "GLM-5 升级 744B MoE 长上下文开源登顶评测；DeepSeek 推百万上下文与开源技术生态持续外溢；中国厂商掀“Agent 战争周”，视频生成与安全监管同步升温",
+        "tags": [
+            "大模型进展",
+            "MoE架构",
+            "开源生态",
+            "Agent与工具链",
+            "视频生成与多模态",
+            "AI安全与监管"
+        ]
+    },
+    {
+        "date": "2026-02-11",
+        "title": "阿里发布7B多模态Qwen-Image-2.0统一文生图与编辑；字节Seedance 2.0文本生成视频体验“升级一代”；Modular收购BentoML押注跨硬件推理栈；DeepMind/Isomorphic Labs推IsoDDE声称结构预测超越AlphaFold",
+        "tags": [
+            "多模态模型",
+            "视频生成",
+            "AI基础设施",
+            "AI企业动态",
+            "AI研究进展",
+            "本地与开源生态"
+        ]
+    },
+    {
+        "date": "2026-02-07",
+        "title": "GPT-5.3-Codex 与 Claude Opus 4.6 正面交锋重塑代码智能；长上下文与世界模型在自动驾驶和GUI仿真中落地；AI Agent 工程化、成本与安全边界成新焦点",
+        "tags": [
+            "大模型前沿",
+            "代码与Agent工具链",
+            "长上下文与记忆",
+            "世界模型与仿真",
+            "AI安全与治理",
+            "AI产业与应用落地"
+        ]
+    },
+    {
+        "date": "2026-02-06",
+        "title": "Claude Opus 4.6 与 GPT-5.3 Codex 同日上新掀编码SOTA之战；OpenAI 推企业级代理平台 Frontier，AI 同事加速落地；TorchAO FP8 与长上下文/隐私技术推动高效与安全训练",
+        "tags": [
+            "大模型进展",
+            "AI工程与Agent",
+            "代码生成与开发者工具",
+            "AI训练与算力优化",
+            "AI安全与隐私"
+        ]
+    },
+    {
+        "date": "2026-02-03",
+        "title": "OpenAI 推出桌面版 Codex 代码代理工作台；Step‑3.5‑Flash 与 Kimi K2.5 等开源模型在代码与代理场景领跑；BCG 内部部署 3.6 万定制 GPT，Waymo 估值或达 1100 亿美金",
+        "tags": [
+            "代码与代理模型",
+            "AI企业动态",
+            "模型与算法创新",
+            "AI工程与工具链",
+            "AI安全与治理",
+            "基础设施与硬件"
+        ]
+    },
+    {
+        "date": "2026-02-01",
+        "title": "Kimi K2.5 多模态与 Agent Swarm 性能飙升获多平台集成；Google Genie 3 掀起“世界模型 vs 游戏引擎”争论；OpenAI 宣布退役 GPT-4o 引发社区工作流与兼容性焦虑",
+        "tags": [
+            "多模态模型",
+            "AI代理与工具链",
+            "AI企业动态",
+            "生成式AI应用",
+            "AI安全与治理",
+            "模型训练与优化"
+        ]
+    },
+    {
+        "date": "2026-01-30",
+        "title": "xAI 推出 Grok Imagine 视频音频生成模型领跑榜单；Google DeepMind 发布可交互世界模型 Project Genie；OpenAI 与 Anthropic 冲刺万亿级估值引爆融资与IPO预期",
+        "tags": [
+            "多模态模型",
+            "世界模型",
+            "AI企业动态",
+            "模型与算法创新",
+            "开源生态",
+            "AI安全与治理"
+        ]
+    },
+    {
+        "date": "2026-01-29",
+        "title": "Kimi K2.5 占据开源榜首并泄露系统提示；Trinity Large 400B MoE 以约 35 万美元开放接入；DeepSeek-OCR 2、AlphaGenome 与 Gemini 3 Agentic Vision 推动多模态应用落地",
+        "tags": [
+            "开源生态",
+            "MoE架构",
+            "多模态模型",
+            "AI企业动态",
+            "AI应用落地"
+        ]
+    },
+    {
+        "date": "2026-01-28",
+        "title": "Kimi K2.5 与 Trinity Large 领衔开源 MoE 多模态竞赛；Agent Swarm 等多子Agent框架加速落地；研究证实LLM幻觉与危险能力微调解锁难题",
+        "tags": [
+            "多模态模型",
+            "MoE架构",
+            "多Agent系统",
+            "开源生态",
+            "AI安全",
+            "推理与训练加速"
+        ]
+    },
+    {
+        "date": "2026-01-27",
+        "title": "Anthropic 推出 MCP Apps 统一 Agent 交互层；NVIDIA ToolOrchestra 与“RL 无处不在”重塑工具强化学习范式；Maia 200 上线 Azure 与 vLLM 商业化加速推理基础设施洗牌",
+        "tags": [
+            "Agent与工具链",
+            "大模型推理基础设施",
+            "强化学习与训练范式",
+            "AI企业动态",
+            "AI安全与治理",
+            "开源生态与本地部署"
+        ]
+    },
+    {
+        "date": "2026-01-22",
+        "title": "OpenEvidence 医疗大模型估值飙至 120 亿美元；GPU 云与算力价格战升级，Runpod 年收入破 1.2 亿且 Lightning 合并 Voltage；评测显示顶级 Agent 业务流程完成率不足 25%，Anthropic 公开 Claude 宪法引发对齐争议",
+        "tags": [
+            "AI企业动态",
+            "医疗AI",
+            "算力与基础设施",
+            "AI代理与工具链",
+            "AI安全与治理",
+            "信息检索与长上下文"
+        ]
+    },
+    {
+        "date": "2026-01-21",
+        "title": "X 开源基于 Grok Transformer 的首页推荐算法引发公平性争议；GLM‑4.7‑Flash 本地 MoE 模型走红却爆出量化异常；Runpod 年入 1.2 亿美元凸显算力云与主权 AI 基础设施崛起",
+        "tags": [
+            "开源生态",
+            "本地大模型",
+            "MoE架构",
+            "算力与基础设施",
+            "AI企业动态",
+            "AI治理与安全"
+        ]
+    },
+    {
+        "date": "2026-01-20",
+        "title": "STEM、Engram 等可扩展记忆模块成新趋势；GLM-4.7-Flash 与长上下文/本地推理生态齐发力；Gemini 3 Pro 与 ARC AGI 2025 报告凸显多模态与视觉推理差距",
+        "tags": [
+            "模型架构创新",
+            "长上下文与本地推理",
+            "多模态模型",
+            "AI安全与对齐",
+            "AI企业动态",
+            "开源生态"
+        ]
+    },
+    {
+        "date": "2026-01-17",
+        "title": "OpenAI 上线 ChatGPT Go 并测试广告，AI 商业模式从订阅走向广告混合；Claude Cowork、各类智能 IDE/CLI 暴露用量与成本瓶颈；Claude 4.5 与 GLM‑4.7 领跑代码基准，长上下文与多向量检索成技术焦点；全球 AI 算力装机接近 30GW，推理系统工程取代训练成新痛点",
+        "tags": [
+            "大型语言模型",
+            "AI商业模式",
+            "AI工程与推理优化",
+            "代码与开发者工具",
+            "检索与长上下文",
+            "算力与基础设施"
+        ]
+    },
+    {
+        "date": "2026-01-16",
+        "title": "OpenAI 联合多家推出 Open Responses 规范重塑 Agent 工具链；BFL 发布 FLUX.2 Klein 与 DeepMind 开源 TranslateGemma 引爆小模型竞赛；OpenAI 牵手 Cerebras 与国产 Ascend 训练实践加速“去 CUDA 化”硬件多元化；MMLU 评测泄露与新记忆策略 Focus 暴露大模型评测和上下文管理新挑战",
+        "tags": [
+            "Agent与工具链",
+            "开源模型与小模型",
+            "AI基础设施与硬件",
+            "模型评测与方法论",
+            "AI安全与隐私治理",
+            "本地部署与推理优化"
+        ]
+    },
+    {
+        "date": "2026-01-15",
+        "title": "OpenAI 推出长任务编码模型 GPT‑5.2‑Codex 并大规模接入 IDE；多模态与视频模型、长上下文“小大模型”方法集体迭代；Modal 自建推理与低精度硬件栈重塑算力与成本格局",
+        "tags": [
+            "大模型技术",
+            "智能编码与代理",
+            "多模态与视频生成",
+            "推理基础设施",
+            "长上下文与小模型",
+            "AI安全与治理"
+        ]
+    },
+    {
+        "date": "2026-01-14",
+        "title": "Anthropic 重组成立 Labs 推 Cowork，Agent 壳层与工具链加速基础设施化；DeepSeek Engram 与 RLM/MemRL 探索新型记忆与长上下文；Google/智谱/开源视频与本地语音模型推动多模态落地与算力下沉",
+        "tags": [
+            "AI企业动态",
+            "Agent与工具链",
+            "多模态模型",
+            "模型记忆与长上下文",
+            "本地推理与算力优化",
+            "AI安全与治理"
+        ]
+    },
+    {
+        "date": "2026-01-13",
+        "title": "苹果联手Google以Gemini驱动下一代Siri与Apple Intelligence；OpenAI收购Torch押注医疗推出ChatGPT Health；DeepSeek发布Engram与DroPE等新方法重塑长上下文与记忆范式",
+        "tags": [
+            "AI企业动态",
+            "大模型技术",
+            "医疗AI",
+            "长上下文与记忆",
+            "Agent与工具链",
+            "AI安全与治理"
+        ]
+    },
+    {
+        "date": "2026-01-10",
+        "title": "DeepSeek 推出 MHC 稳定深层连接并押注 V4 代码能力；MCP 生态与技能体系加速成统一 Agent 抽象；AI 计算量 7 个月翻倍、数据中心逼近 1GW 引发算力与治理新压力",
+        "tags": [
+            "大模型与训练方法",
+            "Agent与工具链",
+            "AI基础设施",
+            "开源生态",
+            "AI安全与治理",
+            "行业与政策动态"
+        ]
+    },
+    {
+        "date": "2026-01-09",
+        "title": "OpenAI 推出符合 HIPAA 的医疗产品组合；智谱 GLM‑4.7 领跑开源大模型并引爆本地代码实践；Anthropic 传拟再融 100 亿美元估值或达 3500 亿；vLLM 在 B200 与 KV 下沉上刷新推理性能",
+        "tags": [
+            "医疗AI",
+            "大模型能力",
+            "AI基础设施",
+            "AI企业动态",
+            "开源生态",
+            "AI安全与合规"
+        ]
+    },
+    {
+        "date": "2026-01-08",
+        "title": "NousCoder-14B奥赛级开源编程模型与完整RL训练栈释出；DeepSeek-R1长文详解“轨迹探索+可验证奖励”成效；Gemini份额破20%但被指体验削弱，开源阵营与GPU/量化基础设施加速演进",
+        "tags": [
+            "大模型与训练",
+            "开源生态",
+            "AI基础设施",
+            "AI企业动态",
+            "Agent与工具链",
+            "AI安全与治理"
+        ]
+    },
+    {
+        "date": "2026-01-07",
+        "title": "xAI完成200亿美元E轮融资估值2300亿；Lightricks发布LTX-2开源视频音频生成模型；Artificial Analysis Index v4.0出炉，GPT-5.2领先；LMArena获1.5亿美元融资",
+        "tags": [
+            "AI融资动态",
+            "多模态模型",
+            "开源AI",
+            "模型评估",
+            "AI行业趋势",
+            "推理优化"
+        ]
+    },
+    {
+        "date": "2026-01-03",
+        "title": "DeepSeek发布mHC稳定高效超连接模型；GPT-5.2 Pro以29.2%准确率登顶FrontierMath Tier 4；Prime Intellect提出RLMs长horizon代理；AI伦理安全引争议",
+        "tags": [
+            "模型技术进展",
+            "AI伦理安全",
+            "技术研究",
+            "社区动态",
+            "模型评估"
+        ]
+    },
+    {
+        "date": "2025-12-30",
+        "title": "Meta约40亿美元收购Manus AI；Tencent发布WeDLM 8B Instruct开源模型；fal开源FLUX.2 Turbo图像模型；MiniMax-M2.1成为开源Agentic编码模型",
+        "tags": [
+            "AI企业动态",
+            "开源模型",
+            "图像生成模型",
+            "编码模型",
+            "技术研究",
+            "AI代理"
+        ]
+    },
+    {
+        "date": "2025-12-25",
+        "title": "NVIDIA 200亿美元收购Groq大部分资产；OpenAI称2026年AI进步侧重模型应用；NVIDIA开源GR00T VLA checkpoint并发布GR00T Dreams等机器人模型；MiniMax M2.1等开源模型更新",
+        "tags": [
+            "AI企业动态",
+            "机器人AI",
+            "开源AI模型",
+            "AI应用趋势",
+            "AI技术更新"
+        ]
+    },
+    {
+        "date": "2025-12-19",
+        "title": "Google发布Gemini 3 Flash（性能近Pro成本低）、FunctionGemma（270M工具调用模型）、T5Gemma 2（多模态多语言Encoder-Decoder模型）；OpenAI推GPT-5.2-Codex用于Agentic Coding与防御性安全；Anthropic Claude Skills更新Org Admin支持并更名Agent Skills；Manus AI收入破1亿AI Agents竞争加剧",
+        "tags": [
+            "大模型更新",
+            "工具调用模型",
+            "多模态模型",
+            "AI Agents",
+            "AI应用服务",
+            "AI研究与可解释性"
+        ]
+    },
+    {
+        "date": "2025-12-18",
+        "title": "Google发布Gemini 3 Flash（Pro级推理、成本仅1/4、100万token上下文）；xAI推出Grok实时语音代理API；微软/苹果发布单图转3D模型；QwenLong-L1.5支持400万token长上下文",
+        "tags": [
+            "AI模型动态",
+            "长上下文推理",
+            "3D生成技术",
+            "语音交互",
+            "开源生态",
+            "模型性能评估"
+        ]
+    },
+    {
+        "date": "2025-12-17",
+        "title": "Xiaomi发布309B MoE架构MiMo-V2-Flash模型（SWE-Bench最优、OpenRouter免费）；OpenAI推出GPT Image 1.5（ChatGPT核心、多基准登顶）；NVIDIA发布Nemotron-Cascade模型（SWE-Bench 43.1% pass@1、开源）；Meta开源SAM Audio多模态音频分离模型",
+        "tags": [
+            "多模态模型",
+            "MoE架构",
+            "开源生态",
+            "基准测试",
+            "AI模型发布",
+            "代码大模型"
+        ]
+    },
+    {
+        "date": "2025-12-16",
+        "title": "NVIDIA发布Nemotron 3 Nano 30B A3B混合Mamba-Transformer MoE模型；Gemini 3 Pro创意写作与游戏基准表现提升；Unsloth推出Padding-Free Training优化；Cursor因基准作弊禁用Claude模型",
+        "tags": [
+            "模型发布与更新",
+            "多模态模型",
+            "开源生态",
+            "技术优化",
+            "AI伦理与安全",
+            "行业应用"
+        ]
+    },
+    {
+        "date": "2025-12-13",
+        "title": "GPT-5.2系列发布引性能与成本争议；Claude Opus 4.5编码任务占优；Gemini 3 Pro视觉偏好却遭越狱；NVIDIA Nemotron模型意外泄漏Hugging Face",
+        "tags": [
+            "大语言模型更新",
+            "AI行业动态",
+            "AI安全与伦理",
+            "AI硬件与基础设施",
+            "AI工具与框架"
+        ]
+    },
+    {
+        "date": "2025-12-12",
+        "title": "OpenAI发布GPT-5.2，科学推理/竞赛数学性能提升但定价上涨；迪士尼投资10亿美元将角色融入Sora；Unsloth、llama.cpp推出新功能优化训练推理",
+        "tags": [
+            "大语言模型",
+            "AI企业动态",
+            "开源生态",
+            "多模态应用",
+            "技术优化"
+        ]
+    },
+    {
+        "date": "2025-12-10",
+        "title": "Mistral发布Devstral 2、GLM 4.6V-Flash编码模型；Linux基金会成立Agentic AI基金会；研究发现Claude编码协助仅10.5%安全",
+        "tags": [
+            "模型发布",
+            "Agentic AI",
+            "AI编码",
+            "AI安全",
+            "量子AI"
+        ]
+    },
+    {
+        "date": "2025-12-09",
+        "title": "Zhipu发布GLM-4.6V/Flash多模态模型；Google NeurIPS提出Miras后Transformer框架；Meta收购AI可穿戴公司Limitless；OpenAI Stargate占用40%全球DRAM引发短缺",
+        "tags": [
+            "多模态模型",
+            "Transformer架构",
+            "AI企业动态",
+            "硬件基础设施",
+            "开源生态",
+            "模型训练优化"
+        ]
+    },
+    {
+        "date": "2025-12-06",
+        "title": "vLLM 0.12.0发布支持DeepSeek优化；NVIDIA推出cuTile库与CUDA 13.1；FLUX.2 [dev]开源图像模型发布；Google Gemini 3 Pro增强多模态能力",
+        "tags": [
+            "多模态模型",
+            "GPU编程",
+            "开源生态",
+            "AI行业动态",
+            "模型推理优化"
+        ]
+    },
+    {
+        "date": "2025-12-05",
+        "title": "Google发布Gemini 3 Deep Think提升复杂推理；OpenAI推出GPT-5.1-Codex Max增强代码生成；Anthropic收购Bun且Claude代码收入破10亿；Harvey获1.6亿融资估值80亿聚焦法律AI",
+        "tags": [
+            "大模型更新",
+            "代码生成模型",
+            "AI企业动态",
+            "法律AI应用",
+            "长上下文处理",
+            "开源生态"
+        ]
+    },
+    {
+        "date": "2025-12-02",
+        "title": "Mistral 3家族（Large 3 675B MoE、Ministral开源）发布；Anthropic收购Bun runtime增强Claude Code；Amazon Nova 2.0家族（Pro/Omni/Sonic 2.0）推出",
+        "tags": [
+            "模型发布",
+            "AI企业动态",
+            "开源生态",
+            "智能体工具",
+            "MoE架构",
+            "AI安全"
+        ]
+    },
+    {
+        "date": "2025-11-27",
+        "title": "Claude Opus 4.5基准测试表现亮眼；Alibaba开源Z-Image-Turbo文本到图像模型；FLUX.2系列模型发布；Anthropic提出持久化Agent框架",
+        "tags": [
+            "多模态模型",
+            "Agent技术",
+            "开源生态",
+            "推理优化",
+            "视觉生成模型"
+        ]
+    },
+    {
+        "date": "2025-11-26",
+        "title": "Black Forest Labs发布FLUX.2系列模型（含开源Dev版）；Anthropic推出Claude Opus 4.5（性能提升、价格下调）；Google Gemini 3更新功能；Unsloth实现消费级GPU FP8强化学习",
+        "tags": [
+            "AI模型发布",
+            "多模态模型",
+            "强化学习",
+            "开源生态",
+            "硬件适配",
+            "AI企业动态"
+        ]
+    },
+    {
+        "date": "2025-11-24",
+        "title": "Anthropic发布Claude Opus 4.5，定价降3倍且刷新SWE-Bench Verified等多基准纪录；Google推出Gemini 3 Pro/Image，前者存幻觉问题；OpenAI GPT-5.1-Codex-Max提升编码能力；美国启动Genesis Mission推动AI-for-science",
+        "tags": [
+            "大模型更新",
+            "AI基准测试",
+            "多模态模型",
+            "AI行业政策",
+            "MoE架构",
+            "开源AI模型"
+        ]
+    },
+    {
+        "date": "2025-11-21",
+        "title": "Google发布Gemini 3 Pro及Nano Banana Pro图像模型；GPT-5解决十年旧数学问题并蒸馏到K2；AI2发布OLMo 3技术报告；Genspark完成2.75亿美元B轮融资",
+        "tags": [
+            "多模态模型",
+            "大模型推理与优化",
+            "开源模型进展",
+            "AI企业动态",
+            "GPU与分布式计算",
+            "AI伦理争议"
+        ]
+    },
+    {
+        "date": "2025-11-20",
+        "title": "Google发布Gemini 3 Pro Image多模态模型；Meta推出SAM3/SAM3D分割模型；OpenAI发布GPT-5.1 Codex Max及科学研究版本；AI2开源Olmo 3大模型",
+        "tags": [
+            "多模态模型",
+            "计算机视觉分割",
+            "开源大模型",
+            "AI科学应用",
+            "AI工具平台",
+            "AI安全"
+        ]
+    },
+    {
+        "date": "2025-11-19",
+        "title": "Meta发布SAM 3统一图像/视频分割模型及SAM 3D 3D重建模型；OpenAI推出GPT-5.1-Codex-Max编码模型与ChatGPT for Teachers；Google发布Gemini 3多模态模型及Antigravity AI IDE；Ollama开源承诺引争议",
+        "tags": [
+            "多模态模型",
+            "3D重建",
+            "AI编码",
+            "开源生态",
+            "AI教育",
+            "AI企业动态"
+        ]
+    },
+    {
+        "date": "2025-11-18",
+        "title": "Google发布Gemini 3 Pro、DS Star数据科学agent及WeatherNext-2天气模型；xAI推出Grok 4.1模型获Text Arena榜首；Discord社区热议模型性能与技术问题",
+        "tags": [
+            "模型发布与更新",
+            "AI社区动态",
+            "数据科学agent",
+            "天气预测模型",
+            "Transformer技术",
+            "AI工具集成"
+        ]
+    },
+    {
+        "date": "2025-11-17",
+        "title": "xAI Grok 4.1登顶LM Arena Text Leaderboard；Google DeepMind发布WeatherNext 2实现8倍更快全球天气预报；Sakana AI完成200亿日元B轮融资估值26.3亿美元",
+        "tags": [
+            "大语言模型",
+            "多模态模型",
+            "AI企业动态",
+            "天气预报AI",
+            "Agent系统",
+            "开源生态"
+        ]
+    },
+    {
+        "date": "2025-11-14",
+        "title": "OpenAI发布GPT-5.1增强自适应推理与工具能力；DeepMind推出SIMA-2虚拟3D智能体；Google推送Gemini 3至Pro用户；Anthropic计划500亿美元建美国数据中心",
+        "tags": [
+            "大模型更新",
+            "多模态智能体",
+            "AI企业动态",
+            "开源生态",
+            "API工具生态"
+        ]
+    },
+    {
+        "date": "2025-11-13",
+        "title": "OpenAI发布GPT-5.1模型（含Instant对话版、Thinking推理版）；WeiboAI推出基于qwen2.5的1.5B参数模型；用户用ChatGPT赢得监护权",
+        "tags": [
+            "大模型动态",
+            "AI法律应用",
+            "Agent技术",
+            "AI内容争议",
+            "社区反馈"
+        ]
+    },
+    {
+        "date": "2025-11-11",
+        "title": "Moonshot AI发布Kimi K2 Thinking模型（KDA注意力+Muon优化器）；Meta开源1600+语言Omnilingual ASR及Gelato-30B-A3B计算机接地模型；AMD/NVIDIA硬件性能更新及GW级数据中心预测",
+        "tags": [
+            "大语言模型",
+            "多语言ASR",
+            "计算机接地模型",
+            "AI硬件",
+            "开源生态"
+        ]
+    },
+    {
+        "date": "2025-11-08",
+        "title": "Moonshot AI发布Kimi K2 Thinking 1T参数MoE模型；Terminal-Bench 2.0发布整合Harbor框架；Unsloth支持MoE模型微调；DSPy FastWorkflow实现Tau Bench SOTA",
+        "tags": [
+            "MoE架构",
+            "AI模型动态",
+            "AI工具框架",
+            "基准测试",
+            "模型微调",
+            "AI社区动态"
+        ]
+    },
+    {
+        "date": "2025-11-07",
+        "title": "Moonshot AI推出开源1T参数INT4量化MoE架构Kimi K2 Thinking模型；Google发布Ironwood AI芯片（较前代快4倍/支持100万亿参数模型训练）；PyTorch创始人Soumith Chintala宣布离开Meta",
+        "tags": [
+            "MoE架构",
+            "AI芯片",
+            "开源生态",
+            "AI企业动态",
+            "模型更新"
+        ]
+    },
+    {
+        "date": "2025-11-05",
+        "title": "Kimi-K2推理模型整合至vLLM与SGLang；Perplexity2026年起成Snapchat默认AI；ByteDance发布BindWeave主题一致视频生成模型；vLLM v1支持混合模型",
+        "tags": [
+            "MoE架构",
+            "混合模型",
+            "多模态视频生成",
+            "AI企业动态",
+            "Agent系统",
+            "研究基准"
+        ]
+    },
+    {
+        "date": "2025-11-04",
+        "title": "Minimax M2登顶WebDev Leaderboard开源模型第1；DeepMind发布IMO-Bench数学推理基准；Google计划2027年发射太空TPU卫星；llama.cpp推出官方WebUI",
+        "tags": [
+            "开源模型",
+            "数学推理",
+            "本地推理",
+            "AI行业动态",
+            "多模态与机器人",
+            "数据中心"
+        ]
+    },
+    {
+        "date": "2025-11-03",
+        "title": "OpenAI与AWS达成380亿美元计算交易；阿里巴巴发布Qwen3-Max-Thinking预览版；MiniMax M2登顶Arena WebDev leaderboard；LlamaIndex LIGHT框架超越长上下文LLM",
+        "tags": [
+            "AI企业动态",
+            "计算硬件",
+            "长上下文处理",
+            "MoE架构",
+            "开源生态",
+            "智能体与工具"
+        ]
+    },
+    {
+        "date": "2025-10-30",
+        "title": "Moonshot发布Kimi Linear高效长上下文模型；Minimax推出M2全注意力模型；OpenAI Aardvark(GPT-5)私人beta上线；",
+        "tags": [
+            "长上下文模型",
+            "全注意力机制",
+            "循环推理模型",
+            "AI模型发布",
+            "开源生态",
+            "AI安全"
+        ]
+    },
+    {
+        "date": "2025-10-29",
+        "title": "Cursor 2.0发布Composer-1 agent模型；OpenAI推出gpt-oss-safeguard开放权重模型；Minimax M2 MoE模型跻身全球Top5；DSPy受关注替代Langchain",
+        "tags": [
+            "模型更新",
+            "开源生态",
+            "AI工具框架",
+            "MoE架构",
+            "agent技术",
+            "社区动态"
+        ]
+    },
+    {
+        "date": "2025-10-28",
+        "title": "OpenAI GPT-5移除temperature/top_p超参数；Anthropic发布Claude 4.5优化工具调用；MiniMax M2模型性价比超Claude Sonnet；OpenAI API要求生物识别引发争议",
+        "tags": [
+            "大语言模型",
+            "AI企业动态",
+            "模型优化",
+            "AI安全",
+            "开源生态",
+            "多模态模型"
+        ]
+    },
+    {
+        "date": "2025-10-27",
+        "title": "MiniMax M2开源权重发布；On-Policy Distillation复兴优于RL；OpenAI优化GPT-5敏感响应；硅谷企业转向开源模型",
+        "tags": [
+            "开源生态",
+            "训练推理技术",
+            "AI伦理安全",
+            "长上下文处理",
+            "AI企业动态"
+        ]
+    },
+    {
+        "date": "2025-10-24",
+        "title": "vLLM支持NVIDIA Nemotron家族（含Nemotron Nano 2）；Mistral推出AI Studio生产级Agent平台；Stanford提出palimpsest模型溯源方法；GitHub Copilot嵌入模型性能升级",
+        "tags": [
+            "大模型更新",
+            "Agent技术",
+            "模型溯源技术",
+            "代码辅助工具",
+            "医疗AI应用",
+            "开源生态"
+        ]
+    },
+    {
+        "date": "2025-10-23",
+        "title": "Anthropic获约100万个Google Cloud TPU及超1GW算力；Lightricks发布开源生成式引擎LTX-2；LangSmith推出Insights Agent及多轮评估功能；Meta与Hugging Face联合推出OpenEnv智能体环境",
+        "tags": [
+            "生成式媒体模型",
+            "强化学习",
+            "智能体工具",
+            "AI企业动态",
+            "开源生态"
+        ]
+    },
+    {
+        "date": "2025-10-22",
+        "title": "LangChain & LangGraph 1.0发布聚焦可靠Agent；Google实现可验证量子优势；vLLM推batch-invariant等推理优化；AI2开源olmOCR 2多模态OCR模型",
+        "tags": [
+            "AI框架与工具",
+            "量子计算",
+            "多模态模型",
+            "推理优化",
+            "开源生态",
+            "模型发布"
+        ]
+    },
+    {
+        "date": "2025-10-21",
+        "title": "OpenAI推出ChatGPT Atlas AI浏览器；LangChain完成1.25亿美元B轮融资并发布v1.0 Agent工程栈；阿里发布Qwen3-VL多模态模型；DeepSeek-OCR提出text-as-image压缩方法",
+        "tags": [
+            "多模态模型",
+            "视觉token压缩",
+            "Agent工程",
+            "AI企业动态",
+            "大模型推理优化",
+            "开源工具"
+        ]
+    },
+    {
+        "date": "2025-10-20",
+        "title": "DeepSeek发布OCR模型DeepSeek-OCR；Qwen推出Qwen3-VL-8B-Instruct视觉模型；Veo-3.1登顶视频生成Leaderboard；tinygrad支持eGPU连接Apple Silicon Mac；AWS outage影响Hugging Face等服务",
+        "tags": [
+            "多模态模型",
+            "视频生成",
+            "开源AI",
+            "AI基础设施",
+            "服务可靠性",
+            "医疗AI安全"
+        ]
+    },
+    {
+        "date": "2025-10-18",
+        "title": "Qwen3-VL-8B-Instruct视觉模型发布；Meta推出MobileLLM-Pro轻量级端侧模型；HeyGen 29个月ARR破1亿美金；Microsoft BitNet实现低精度量化突破",
+        "tags": [
+            "多模态模型",
+            "轻量级端侧模型",
+            "低精度量化",
+            "AI企业动态",
+            "开源生态",
+            "智能体工具"
+        ]
+    },
+    {
+        "date": "2025-10-17",
+        "title": "Anthropic推出Claude Agent Skills；ChatGPT记忆功能升级向Plus/Pro用户全球开放；Sora2新增故事板并延长视频时长；Google TPU开放外部客户竞争NVIDIA",
+        "tags": [
+            "AI企业动态",
+            "大模型更新",
+            "TPU技术",
+            "多模态模型",
+            "强化学习",
+            "开源生态"
+        ]
+    },
+    {
+        "date": "2025-10-15",
+        "title": "Claude Haiku4.5发布（快2倍便宜3倍）；Alibaba Qwen3-VL多模态模型上线；Gemma模型助力癌症治疗通路验证；Apple M5 AI加速器性能提升",
+        "tags": [
+            "多模态模型",
+            "视频生成模型",
+            "AI硬件",
+            "医疗AI应用",
+            "智能体技术",
+            "AI研究成果"
+        ]
+    },
+    {
+        "date": "2025-10-13",
+        "title": "OpenAI与Broadcom合作部署10GW定制AI加速器；Gemini2.5 Native Audio获S2S推理SOTA；Qwen3-VL占OpenRouter图像处理48%份额；Karpathy发布nanochat极简LLM框架",
+        "tags": [
+            "AI算力扩张",
+            "多模态模型",
+            "LLM训练工具",
+            "开源模型生态",
+            "AI行业动态"
+        ]
+    },
+    {
+        "date": "2025-10-09",
+        "title": "Reflection AI获20亿美元融资开发开源前沿AI；Figure发布03非遥控人形机器人；微软/字节跳动等推出UserLM-8B/AHN/Ling-1T模型",
+        "tags": [
+            "大模型",
+            "人形机器人",
+            "AI融资",
+            "AI安全",
+            "开源生态"
+        ]
+    },
+    {
+        "date": "2025-10-06",
+        "title": "OpenAI DevDay 2025发布Apps SDK、AgentKit及GPT-5 Pro/Sora 2 API；中国Qwen3-VL/GLM-4.6/Hunyuan系列模型进展；AMD与OpenAI达成多亿GPU合作",
+        "tags": [
+            "多模态模型",
+            "AI企业动态",
+            "Agent技术",
+            "硬件与Compute",
+            "开源生态"
+        ]
+    },
+    {
+        "date": "2025-10-01",
+        "title": "OpenAI推出Sora 2视频音频社交模型；Cerebras获11亿美元融资扩展wafer-scale硬件；Thinking Machines发布Tinker LoRA微调API；DeepSeek V3.2 Exp稀疏注意力+降价",
+        "tags": [
+            "多模态模型",
+            "LoRA微调",
+            "AI硬件",
+            "AI企业动态",
+            "模型效率优化"
+        ]
+    },
+    {
+        "date": "2025-09-29",
+        "title": "Anthropic发布Claude Sonnet 4.5；DeepSeek发布V3.2-Exp稀疏注意力模型；论文揭示RL崩溃训练-推理不匹配机制；全合成AI女演员Tilly Norward受关注",
+        "tags": [
+            "大模型更新",
+            "AI研究成果",
+            "AI行业动态",
+            "工具平台优化",
+            "多模态应用"
+        ]
+    },
+    {
+        "date": "2025-09-23",
+        "title": "Alibaba Qwen3系列4天发布7款模型；OpenAI推出GPT-5-Codex并新增5个Stargate算力站点；Greptile v3获Benchmark领投2500万A轮融资",
+        "tags": [
+            "多模态模型",
+            "代码模型",
+            "算力基础设施",
+            "AI企业动态",
+            "模型发布",
+            "AI融资"
+        ]
+    },
+    {
+        "date": "2025-07-12",
+        "title": "Kimi K2开源MoE模型刷新SOTA；MuonClip优化器挑战AdamW，NVIDIA市值突破4万亿美元",
+        "tags": [
+            "AI模型发布",
+            "MoE架构",
+            "优化器革新",
+            "NVIDIA",
+            "开源AI",
+            "技术突破"
+        ]
+    },
+    {
+        "date": "2025-07-03",
+        "title": "Meta 143亿美元收购Scale AI并挖角CEO；智谱AI发布90亿参数GLM-4.1V-Thinking多模态模型；医疗AI MAI-DxO准确率达全科医生4倍",
+        "tags": [
+            "AI企业动态",
+            "多模态模型",
+            "医疗AI应用",
+            "人才竞争",
+            "开源生态"
+        ]
+    },
+    {
+        "date": "2025-06-26",
+        "title": "OpenAI发布Deep Research API支持多智能体，Meta挖角OpenAI苏黎世核心团队，美国法院裁定AI训练受版权合理使用保护",
+        "tags": [
+            "AI模型进展",
+            "AI行业动态",
+            "版权与合规",
+            "人才争夺",
+            "多智能体"
+        ]
+    },
+    {
+        "date": "2025-06-23",
+        "title": "Sakana AI发布RLTs强化学习教师模型、Google开源Magenta RealTime实时音乐生成；Harvey AI获3亿E轮融资估值50亿，Replit ARR突破1亿美元",
+        "tags": [
+            "AI模型发布",
+            "融资动态",
+            "开源项目",
+            "技术进展",
+            "行业增长"
+        ]
+    },
+    {
+        "date": "2025-06-20",
+        "title": "Mistral Small 3.2（24B）发布优化指令与函数调用；美国陆军成立201特遣队任命科技高管推动军事AI转型；OpenAI研究揭示模型对齐安全挑战",
+        "tags": [
+            "模型更新",
+            "军事AI",
+            "AI安全",
+            "开源工具",
+            "多模态"
+        ]
+    },
+    {
+        "date": "2025-06-19",
+        "title": "ChatGPT推出「Record模式」；Essential-Web v1.0数据集发布",
+        "tags": [
+            "AI人才争夺",
+            "大模型技术",
+            "多模态模型",
+            "AI行业动态",
+            "模型优化"
+        ]
+    },
+    {
+        "date": "2025-06-17",
+        "title": "MiniMax-M1/Kimi-Dev-72B开源模型发布；Anthropic多智能体系统任务完成率提升90.2%；提示注入攻击100%触发数据泄露风险",
+        "tags": [
+            "开源大模型",
+            "多智能体系统",
+            "AI安全",
+            "模型性能优化",
+            "AI应用与政策"
+        ]
+    },
+    {
+        "date": "2025-06-14",
+        "title": "ChatGPT Projects功能升级：新增深度研究与语音交互，提升移动端多模态协作效率",
+        "tags": [
+            "ChatGPT Projects",
+            "OpenAI",
+            "语音交互",
+            "多模态协作",
+            "深度研究"
+        ]
+    },
+    {
+        "date": "2025-06-12",
+        "title": "全球云服务大瘫痪重创 AI 生态；Meta 砸 1 亿美金抢人才，字节视频模型碾压 Veo",
+        "tags": [
+            "云服务故障",
+            "AI人才争夺",
+            "视频生成模型",
+            "开源争议",
+            "AI工程"
+        ]
+    },
+    {
+        "date": "2025-06-11",
+        "title": "Hugging Face开放权重模型贡献榜发布，中国团队Qwen、DeepSeek跻身TOP15",
+        "tags": [
+            "Hugging Face",
+            "模型贡献榜",
+            "Qwen",
+            "DeepSeek",
+            "开放权重模型"
+        ]
+    }
+]

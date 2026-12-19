@@ -1,0 +1,31 @@
+[Unit]
+Description=Publish the KnowAI technical digest
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=knowai-daily
+Group=knowai-daily
+WorkingDirectory=/opt/knowai-daily
+Environment=KNOWAI_DAILY_DIR=/var/www/knowai/data/daily
+StateDirectory=knowai-daily
+StateDirectoryMode=0700
+Environment=KNOWAI_DAILY_CACHE=/var/lib/knowai-daily
+ExecStart=/opt/knowai-daily/bin/node --max-old-space-size=128 /opt/knowai-daily/scripts/index.js --poll
+TimeoutStartSec=90
+MemoryMax=256M
+CPUQuota=75%
+TasksMax=32
+Nice=10
+UMask=0022
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/var/www/knowai/data/daily
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+CapabilityBoundingSet=
+StandardOutput=append:/var/log/knowai-daily.log
+StandardError=append:/var/log/knowai-daily.log
