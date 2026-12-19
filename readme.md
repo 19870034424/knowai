@@ -204,5 +204,5 @@ macOS 和 Linux 可用 `KNOWAI_DAILY_DISABLED=1 npm run dev`。需要恢复采�
 ## 联系 KnowAI
 
 - [hello@knowai.site](mailto:hello@knowai.site)
-- [GitHub 仓库](https://github.com/19870034424/knowai)
+- [GitHub 仓库](https://github.com/knowai-qiqi/knowai)
 - [KnowAI 网站](https://knowai.site/)

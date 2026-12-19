@@ -35,7 +35,7 @@ test("栏目及详情页均有路由，预加载表不保留孤立入口", () =>
 test("知视目录不依赖封面下载，站内 GitHub 入口指向仓库首页", () => {
   assert.doesNotMatch(read("pages/AIKnowledge.tsx"), /from ["'].*\/KnowledgeCovers["']/);
   assert.match(read("routes/lazyPages.ts"), /import\("\.\.\/components\/KnowledgeCovers"\)/);
-  assert.ok(read("site.ts").includes('SITE_REPO = "https://github.com/19870034424/knowai"'));
+  assert.ok(read("site.ts").includes('SITE_REPO = "https://github.com/knowai-qiqi/knowai"'));
   for (const file of ["Header.tsx", "CommandPalette.tsx", "landing/CtaFooter.tsx"]) {
     assert.match(read("components/" + file), /(?:href=\{|href: |path: )SITE_REPO/);
   }

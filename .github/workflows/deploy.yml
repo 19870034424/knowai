@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   deploy:
-    if: github.ref == 'refs/heads/master' && github.repository == '19870034424/knowai'
+    if: github.ref == 'refs/heads/master' && github.repository == 'knowai-qiqi/knowai'
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
