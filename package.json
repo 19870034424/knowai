@@ -1,0 +1,40 @@
+{
+  "name": "knowai",
+  "version": "1.0.0",
+  "dependencies": {
+    "axios": "^1.10.0",
+    "cheerio": "^1.1.2",
+    "dotenv": "^17.2.3",
+    "github-markdown-css": "^5.8.1",
+    "lucide-react": "0.294.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-hot-toast": "^2.4.0",
+    "react-markdown": "^8.0.7",
+    "react-router-dom": "^6.8.0",
+    "react-syntax-highlighter": "^15.5.0",
+    "remark-gfm": "^3.0.1"
+  },
+  "devDependencies": {
+    "@rsbuild/core": "^0.6.5",
+    "@rsbuild/plugin-react": "^0.6.5",
+    "@types/react": "^18.2.75",
+    "@types/react-dom": "^18.2.24",
+    "autoprefixer": "^10.4.20",
+    "jiti": "^1.21.7",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.15"
+  },
+  "scripts": {
+    "daily:update": "node scripts/index.js",
+    "daily:poll": "node scripts/index.js --poll",
+    "daily:hot": "node scripts/index.js --hot-only",
+    "daily:audit": "node scripts/index.js --audit --days 1",
+    "daily:test": "node --test scripts/daily/daily.test.js",
+    "predev": "node scripts/prepare-concepts.js",
+    "dev": "rsbuild dev --open",
+    "prebuild": "node scripts/prepare-concepts.js",
+    "build": "rsbuild build",
+    "preview": "rsbuild preview"
+  }
+}

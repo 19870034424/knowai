@@ -1,0 +1,10 @@
+/var/log/knowai-daily.log {
+    su root adm
+    weekly
+    rotate 8
+    compress
+    delaycompress
+    notifempty
+    missingok
+    create 0640 root adm
+}

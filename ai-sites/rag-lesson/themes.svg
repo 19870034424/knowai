@@ -1,0 +1,215 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1330" viewBox="0 0 1440 1330" role="img" aria-labelledby="title desc">
+<title id="title">轻松理解 RAG · 课件主题配色参考</title>
+<desc id="desc">优先推荐与 Prompt Cache 相同的暗色印刷，另有粉笔花园、亮色印刷和二十种备选。配色来自本机安装的 web-video-presentation 主题库。</desc>
+<style>text{font-family:"Microsoft YaHei","PingFang SC",sans-serif}.serif{font-family:Georgia,"Songti SC",SimSun,serif}.mono{font-family:Consolas,monospace;letter-spacing:.4px}</style>
+<rect width="1440" height="1330" fill="#f8f7f3"/>
+<g fill="#1c1b18">
+<text x="56" y="61" class="mono" font-size="17" letter-spacing="2">KNOWAI  /  RAG</text>
+<text x="1384" y="61" class="mono" text-anchor="end" font-size="17">23 THEMES</text>
+<path stroke="#1c1b18" d="M56 79H1384"/>
+<text x="56" y="148" font-size="42" font-weight="bold">轻松理解 RAG</text>
+<text x="1384" y="145" font-size="20" text-anchor="end">推荐配色 · 同一条证据的三种标注方式</text>
+<g transform="translate(56 185)">
+<rect width="432" height="245" fill="#1a1714"/>
+<g fill="#f5f0e5"><text x="30" y="41" class="mono" font-size="17">HR-04   /   01</text>
+<text x="402" y="41" text-anchor="end" font-size="16">假期制度</text>
+<path d="M30 58H402" stroke="#f5f0e5" opacity=".36"/>
+<text x="29" y="169" class="serif" font-weight="bold" font-style="italic" font-size="123" fill="#ff4a2b">5</text>
+<text x="111" y="155" font-size="41" class="serif" font-weight="bold">天</text>
+<text x="402" y="148" text-anchor="end" font-size="28" font-weight="bold">全年额度</text>
+<text x="31" y="210" font-size="19">新员工首年按月折算。</text>
+<path d="M125 219H201" stroke="#ff4a2b" stroke-width="3" fill="none"/></g>
+<text x="0" y="289" font-size="25" font-weight="bold">暗色印刷</text>
+<text x="427" y="288" text-anchor="end" font-size="17" class="mono">midnight-press</text>
+<text x="0" y="325" font-size="18" fill="#514d49">暖黑底和热橙批注，沿用 Prompt Cache 的风格。</text>
+</g>
+<g transform="translate(504 185)">
+<rect width="432" height="245" fill="#1e1e24"/>
+<g fill="#f4f4f5"><text x="30" y="41" class="mono" font-size="17">HR-04   /   02</text>
+<text x="402" y="41" text-anchor="end" font-size="16">假期制度</text>
+<path d="M30 58H402" stroke="#f4f4f5" opacity=".36"/>
+<text x="29" y="169" class="serif" font-weight="bold" font-style="italic" font-size="123" fill="#fde047">5</text>
+<text x="111" y="155" font-size="41" class="serif" font-weight="bold">天</text>
+<text x="402" y="148" text-anchor="end" font-size="28" font-weight="bold">全年额度</text>
+<text x="31" y="210" font-size="19">新员工首年按月折算。</text>
+<path d="M124 218Q154 212 205 219L127 221" stroke="#fde047" stroke-width="2" fill="none"/></g>
+<text x="0" y="289" font-size="25" font-weight="bold">粉笔花园</text>
+<text x="427" y="288" text-anchor="end" font-size="17" class="mono">chalk-garden</text>
+<text x="0" y="325" font-size="18" fill="#514d49">用粉笔黄圈出关键条件，适合边讲边练。</text>
+</g>
+<g transform="translate(952 185)">
+<rect width="432" height="245" fill="#efe7d6"/>
+<g fill="#1a1714"><text x="30" y="41" class="mono" font-size="17">HR-04   /   03</text>
+<text x="402" y="41" text-anchor="end" font-size="16">假期制度</text>
+<path d="M30 58H402" stroke="#1a1714" opacity=".36"/>
+<text x="29" y="169" class="serif" font-weight="bold" font-style="italic" font-size="123" fill="#ff4a2b">5</text>
+<text x="111" y="155" font-size="41" class="serif" font-weight="bold">天</text>
+<text x="402" y="148" text-anchor="end" font-size="28" font-weight="bold">全年额度</text>
+<text x="31" y="210" font-size="19">新员工首年按月折算。</text>
+<path d="M125 219H201" stroke="#ff4a2b" stroke-width="3" fill="none"/></g>
+<text x="0" y="289" font-size="25" font-weight="bold">亮色印刷</text>
+<text x="427" y="288" text-anchor="end" font-size="17" class="mono">paper-press</text>
+<text x="0" y="325" font-size="18" fill="#514d49">浅色纸张配橙色下划线，方便细读原文。</text>
+</g>
+<path stroke="#1c1b18" d="M56 554H1384"/><text x="56" y="608" font-size="26" font-weight="bold">其余 20 套配色</text><text x="1384" y="607" font-size="17" text-anchor="end" fill="#514d49">色样展示背景、文字与强调色</text>
+<g transform="translate(56 644)">
+<title>净色底 + 主色蓝强调色 + Archivo Black 黑体. 包豪斯 / 布鲁塔利风格, 适合观点鲜明的演讲与产品发布.</title>
+<rect width="94" height="88" fill="#fafaf7"/>
+<text x="14" y="54" font-size="41" class="serif" fill="#0a0a0a">Aa</text>
+<path d="M15 69H79" stroke-width="6" stroke="#1a4cdb"/>
+<text x="111" y="22" font-size="20" font-weight="bold">包豪斯</text>
+<text x="111" y="50" class="mono" font-size="15">bauhaus-bold</text>
+<text x="111" y="78" fill="#514d49" font-size="16">大色块与几何构图</text></g>
+<g transform="translate(392 644)">
+<title>深藏青底 + 青色强调色 + IBM Plex Mono. 工程蓝图 / 工业图纸气质, 适合系统架构与技术拆解.</title>
+<rect width="94" height="88" fill="#0e1830"/>
+<text x="14" y="54" font-size="41" class="serif" fill="#e6f0ff">Aa</text>
+<path d="M15 69H79" stroke-width="6" stroke="#5fc7e8"/>
+<text x="111" y="22" font-size="20" font-weight="bold">蓝图</text>
+<text x="111" y="50" class="mono" font-size="15">blueprint</text>
+<text x="111" y="78" fill="#514d49" font-size="16">深蓝工程图纸</text></g>
+<g transform="translate(728 644)">
+<title>暗渐变底 + 大橙色焦点色卡 + Archivo Black / Space Grotesk 字体。签名：占位主角色卡 + 大编号制表数。适合 pitch deck、产品发布、宣言型章节。</title>
+<rect width="94" height="88" fill="#1a1a1a"/>
+<text x="14" y="54" font-size="41" class="serif" fill="#f5f5f5">Aa</text>
+<path d="M15 69H79" stroke-width="6" stroke="#ff5722"/>
+<text x="111" y="22" font-size="20" font-weight="bold">焦点信号</text>
+<text x="111" y="50" class="mono" font-size="15">bold-signal</text>
+<text x="111" y="78" fill="#514d49" font-size="16">橙色大字海报</text></g>
+<g transform="translate(1064 644)">
+<title>饱和电光蓝底 + 霓虹黄强调 + Syne 几何衬线 / Space Mono 等宽。签名：halftone 网点纹理（复古朋克工作室感）。适合设计周、创意工作室、视觉文化话题。</title>
+<rect width="94" height="88" fill="#0033b8"/>
+<text x="14" y="54" font-size="41" class="serif" fill="#ffffff">Aa</text>
+<path d="M15 69H79" stroke-width="6" stroke="#d4ff00"/>
+<text x="111" y="22" font-size="20" font-weight="bold">电压创意</text>
+<text x="111" y="50" class="mono" font-size="15">creative-voltage</text>
+<text x="111" y="78" fill="#514d49" font-size="16">电蓝与荧光黄</text></g>
+<g transform="translate(56 772)">
+<title>高级感暗底 + Cormorant 斜体衬线 + 暖陶 / 玫粉 / 鎏金叠层。签名：柔光晕染 (blurred light pool)。气质介于时尚刊物封面与博物馆图录之间。</title>
+<rect width="94" height="88" fill="#141312"/>
+<text x="14" y="54" font-size="41" class="serif" fill="#e8e4df">Aa</text>
+<path d="M15 69H79" stroke-width="6" stroke="#d4a574"/>
+<text x="111" y="22" font-size="20" font-weight="bold">暗夜植物</text>
+<text x="111" y="50" class="mono" font-size="15">dark-botanical</text>
+<text x="111" y="78" fill="#514d49" font-size="16">黑底与暖金色</text></g>
+<g transform="translate(392 772)">
+<title>炭褐当墨 + 沙底，几乎不用 accent —— 克制、高级。Inter 显示 + Source Serif 正文。像建筑作品集、画廊手册、沙漠黄昏的色温。</title>
+<rect width="94" height="88" fill="#f0e6d2"/>
+<text x="14" y="54" font-size="41" class="serif" fill="#1f1a14">Aa</text>
+<path d="M15 69H79" stroke-width="6" stroke="#8c6a48"/>
+<text x="111" y="22" font-size="20" font-weight="bold">沙丘</text>
+<text x="111" y="50" class="mono" font-size="15">dune</text>
+<text x="111" y="78" fill="#514d49" font-size="16">低饱和沙色</text></g>
+<g transform="translate(728 772)">
+<title>净白底 + 单一电光蓝 + Manrope 全场。签名：贴底 4px 电蓝色块。企业感、清晰、自信，不冷漠，适合 B2B 与投资人场景。</title>
+<rect width="94" height="88" fill="#ffffff"/>
+<text x="14" y="54" font-size="41" class="serif" fill="#0a0a0a">Aa</text>
+<path d="M15 69H79" stroke-width="6" stroke="#4361ee"/>
+<text x="111" y="22" font-size="20" font-weight="bold">电光企业</text>
+<text x="111" y="50" class="mono" font-size="15">electric-studio</text>
+<text x="111" y="78" fill="#514d49" font-size="16">白底与电光蓝</text></g>
+<g transform="translate(1064 772)">
+<title>深森林绿当墨（绿就是字色本身）+ 象牙暖纸。Source Serif 正文 + Playfair Display + Noto Serif SC。像旧版《国家地理》，沉稳、有呼吸感、克制。</title>
+<rect width="94" height="88" fill="#f5f1e8"/>
+<text x="14" y="54" font-size="41" class="serif" fill="#1a2e1f">Aa</text>
+<path d="M15 69H79" stroke-width="6" stroke="#4d7a4d"/>
+<text x="111" y="22" font-size="20" font-weight="bold">森林墨</text>
+<text x="111" y="50" class="mono" font-size="15">forest-ink</text>
+<text x="111" y="78" fill="#514d49" font-size="16">象牙纸与森林绿</text></g>
+<g transform="translate(56 900)">
+<title>深靛蓝当墨（靛蓝就是字色本身，而非 accent）+ 瓷白纸。Playfair Display + Noto Serif SC + IBM Plex Sans。学术、有深度，像蓝印花瓷器或一本当代思想期刊。</title>
+<rect width="94" height="88" fill="#f1f3f5"/>
+<text x="14" y="54" font-size="41" class="serif" fill="#0a1f3d">Aa</text>
+<path d="M15 69H79" stroke-width="6" stroke="#1e3a8a"/>
+<text x="111" y="22" font-size="20" font-weight="bold">靛蓝瓷</text>
+<text x="111" y="50" class="mono" font-size="15">indigo-porcelain</text>
+<text x="111" y="78" fill="#514d49" font-size="16">瓷白与深靛蓝</text></g>
+<g transform="translate(392 900)">
+<title>深棕当墨 + 牛皮米。像老笔记本或手戳信封：暖、有年代感、手作味。Fraunces + Noto Serif SC + Source Serif 正文 + 紫铜色 accent。</title>
+<rect width="94" height="88" fill="#eedfc7"/>
+<text x="14" y="54" font-size="41" class="serif" fill="#2a1e13">Aa</text>
+<path d="M15 69H79" stroke-width="6" stroke="#a35b2a"/>
+<text x="111" y="22" font-size="20" font-weight="bold">牛皮纸</text>
+<text x="111" y="50" class="mono" font-size="15">kraft-paper</text>
+<text x="111" y="78" fill="#514d49" font-size="16">复古棕色信笺</text></g>
+<g transform="translate(728 900)">
+<title>微暖白底 + 墨黑 serif + 单一墙墨蓝强调色. 高对比印刷杂志气质, Monocle / Wallpaper / MIT Press 那种沉静讲究.</title>
+<rect width="94" height="88" fill="#fbfaf6"/>
+<text x="14" y="54" font-size="41" class="serif" fill="#0a0a0a">Aa</text>
+<path d="M15 69H79" stroke-width="6" stroke="#1d4ed8"/>
+<text x="111" y="22" font-size="20" font-weight="bold">黑白印刷</text>
+<text x="111" y="50" class="mono" font-size="15">monochrome-print</text>
+<text x="111" y="78" fill="#514d49" font-size="16">黑白杂志版式</text></g>
+<g transform="translate(1064 900)">
+<title>深海军底 + 电光青 + 玫红双霓虹 + Clash Display / Satoshi 字体。签名：青色发光网格 + 双色霓虹描边。赛博朋克未来派审美。</title>
+<rect width="94" height="88" fill="#0a0f1c"/>
+<text x="14" y="54" font-size="41" class="serif" fill="#e8f4ff">Aa</text>
+<path d="M15 69H79" stroke-width="6" stroke="#00ffcc"/>
+<text x="111" y="22" font-size="20" font-weight="bold">霓虹赛博</text>
+<text x="111" y="50" class="mono" font-size="15">neon-cyber</text>
+<text x="111" y="78" fill="#514d49" font-size="16">深蓝底与霓虹色</text></g>
+<g transform="translate(56 1028)">
+<title>报纸奶油底 + 墨黑 serif + 报头红强调色. 老派大报 / 纪录片气质, 像一篇 NYT 特稿.</title>
+<rect width="94" height="88" fill="#f4ede0"/>
+<text x="14" y="54" font-size="41" class="serif" fill="#1a1a1a">Aa</text>
+<path d="M15 69H79" stroke-width="6" stroke="#c9302c"/>
+<text x="111" y="22" font-size="20" font-weight="bold">报社</text>
+<text x="111" y="50" class="mono" font-size="15">newsroom</text>
+<text x="111" y="78" fill="#514d49" font-size="16">红黑报纸排版</text></g>
+<g transform="translate(392 1028)">
+<title>柔粉蓝灰底 + 奶油卡 + 单一鼠尾草绿强调色 + Plus Jakarta Sans。签名：单边多色 pill 色条。友好但不腻，适合女性向 / 教学 / onboarding。</title>
+<rect width="94" height="88" fill="#faf9f7"/>
+<text x="14" y="54" font-size="41" class="serif" fill="#1f2429">Aa</text>
+<path d="M15 69H79" stroke-width="6" stroke="#5a7c6a"/>
+<text x="111" y="22" font-size="20" font-weight="bold">柔光梦</text>
+<text x="111" y="50" class="mono" font-size="15">pastel-dream</text>
+<text x="111" y="78" fill="#514d49" font-size="16">柔和灰蓝与鼠尾草绿</text></g>
+<g transform="translate(728 1028)">
+<title>双色画布：暖蜜桃 + 冷薰衣草作为成对底色 + Outfit 几何无衬线 + 玫红强调。签名：双调底色（左桃 / 右紫），适合做对照与对话型章节。</title>
+<rect width="94" height="88" fill="#f5e6dc"/>
+<text x="14" y="54" font-size="41" class="serif" fill="#1a1410">Aa</text>
+<path d="M15 69H79" stroke-width="6" stroke="#d24a78"/>
+<text x="111" y="22" font-size="20" font-weight="bold">双拼画布</text>
+<text x="111" y="50" class="mono" font-size="15">split-canvas</text>
+<text x="111" y="78" fill="#514d49" font-size="16">冷暖双拼对照</text></g>
+<g transform="translate(1064 1028)">
+<title>暖蜗色纸底 + 玫红强调色 + 厚体 Fraunces serif. 独立杂志 / 丝网印 zine 风, 俏皮有人情味.</title>
+<rect width="94" height="88" fill="#fbe8d3"/>
+<text x="14" y="54" font-size="41" class="serif" fill="#2a1c12">Aa</text>
+<path d="M15 69H79" stroke-width="6" stroke="#e6386b"/>
+<text x="111" y="22" font-size="20" font-weight="bold">日落 Zine</text>
+<text x="111" y="50" class="mono" font-size="15">sunset-zine</text>
+<text x="111" y="78" fill="#514d49" font-size="16">玫红独立杂志</text></g>
+<g transform="translate(56 1156)">
+<title>瑞士国际主义风。**极细 200 weight** Inter / Helvetica + 净暖白底 + 克莱因蓝（IKB）单一锚点色。签名：1px 发丝网格 + 200 重字 hero 数字。Massimo Vignelli / Helvetica Forever 那种克制冷静。</title>
+<rect width="94" height="88" fill="#fafaf8"/>
+<text x="14" y="54" font-size="41" class="serif" fill="#0a0a0a">Aa</text>
+<path d="M15 69H79" stroke-width="6" stroke="#002fa7"/>
+<text x="111" y="22" font-size="20" font-weight="bold">瑞士克莱因蓝</text>
+<text x="111" y="50" class="mono" font-size="15">swiss-ikb</text>
+<text x="111" y="78" fill="#514d49" font-size="16">细网格与克莱因蓝</text></g>
+<g transform="translate(392 1156)">
+<title>纯黑底 + 磷光绿强调色, 全程等宽字体. Matrix 黑客 / 80 年代终端感, 最适合技术演示与 CLI 教程.</title>
+<rect width="94" height="88" fill="#0a0f0a"/>
+<text x="14" y="54" font-size="41" class="serif" fill="#d3f0d3">Aa</text>
+<path d="M15 69H79" stroke-width="6" stroke="#00ff88"/>
+<text x="111" y="22" font-size="20" font-weight="bold">终端绿</text>
+<text x="111" y="50" class="mono" font-size="15">terminal-green</text>
+<text x="111" y="78" fill="#514d49" font-size="16">黑底绿色终端</text></g>
+<g transform="translate(728 1156)">
+<title>奶油底 + 厚体 Fraunces 斜体 + 暖陶强调色，有性格、会说话。签名：细线几何叠层（圆 + 线 + 点）。介于杂志专栏与艺术评论之间，俏皮、自信、有声音。</title>
+<rect width="94" height="88" fill="#f5f3ee"/>
+<text x="14" y="54" font-size="41" class="serif" fill="#1a1a1a">Aa</text>
+<path d="M15 69H79" stroke-width="6" stroke="#c25e3a"/>
+<text x="111" y="22" font-size="20" font-weight="bold">复古编辑</text>
+<text x="111" y="50" class="mono" font-size="15">vintage-editorial</text>
+<text x="111" y="78" fill="#514d49" font-size="16">暖陶色杂志专栏</text></g>
+<g transform="translate(1064 1156)">
+<title>奶油纸底 + 单一青色强调色 + 舞台上的暖色网格. SaaS Keynote 与编辑器气质.</title>
+<rect width="94" height="88" fill="#FFFFFF"/>
+<text x="14" y="54" font-size="41" class="serif" fill="#43302B">Aa</text>
+<path d="M15 69H79" stroke-width="6" stroke="#14B8A6"/>
+<text x="111" y="22" font-size="20" font-weight="bold">暖色 Keynote</text>
+<text x="111" y="50" class="mono" font-size="15">warm-keynote</text>
+<text x="111" y="78" fill="#514d49" font-size="16">暖色网格与青色重点</text></g>
+<path stroke="#bbb6a8" d="M56 1278H1384"/><text x="56" y="1310" fill="#514d49" font-size="15">配色取自 web-video-presentation 主题库。字体按本机环境显示。</text></g></svg>

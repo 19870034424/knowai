@@ -1,0 +1,937 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------------------------------------------------
+   LeiBox Authentic Monochrome Gallery Theme
+   Directly aligned with LeiBox's oklch neutral tokens, soft-focus GPU
+   compositor View Transitions, fading dashed landing rails, clip-path hero
+   unveil, scroll reveals, and smooth dual-direction marquee.
+   --------------------------------------------------------------------------- */
+
+:root {
+  color-scheme: light;
+
+  /* RGB triplets for Tailwind opacity utilities */
+  --bg-rgb: 255 255 255;            /* #ffffff */
+  --card-rgb: 255 255 255;          /* #ffffff */
+  --muted-rgb: 245 245 245;         /* oklch(0.97 0 0) */
+  --well-rgb: 244 244 244;          /* #f4f4f4 */
+  --surface-subtle-rgb: 250 250 250;/* #fafafa */
+  --accent-hover-rgb: 235 235 235;  /* #ebebeb */
+
+  --fg-rgb: 10 10 10;               /* oklch(0.145 0 0) */
+  --muted-fg-rgb: 115 115 115;      /* oklch(0.556 0 0) */
+  --subtle-fg-rgb: 138 138 138;     /* #8a8a8a */
+
+  --primary-rgb: 23 23 23;          /* oklch(0.205 0 0) */
+  --destructive-rgb: 228 0 20;      /* #e40014 */
+
+  /* Exact LeiBox CSS variables */
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --muted: oklch(0.97 0 0);
+  --well: #f4f4f4;
+  --muted-foreground: oklch(0.556 0 0);
+  --border: oklch(0.922 0 0);
+  --border-strong: oklch(0.84 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.03);
+  --shadow-card-hover: 0 8px 28px -8px rgba(0, 0, 0, 0.08);
+  --shadow-elevated: 0 4px 16px rgba(0, 0, 0, 0.06);
+  --shadow-pop: 0 16px 40px rgba(0, 0, 0, 0.12);
+  --ease-expo: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.dark,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-rgb: 10 10 10;               /* oklch(0.145 0 0) */
+  --card-rgb: 23 23 23;             /* oklch(0.205 0 0) */
+  --muted-rgb: 38 38 38;            /* oklch(0.269 0 0) */
+  --well-rgb: 23 23 23;             /* #171717 */
+  --surface-subtle-rgb: 16 16 16;   /* #101010 */
+  --accent-hover-rgb: 46 46 46;     /* #2e2e2e */
+
+  --fg-rgb: 250 250 250;            /* oklch(0.985 0 0) */
+  --muted-fg-rgb: 161 161 161;      /* oklch(0.708 0 0) */
+  --subtle-fg-rgb: 136 136 136;     /* #888888 */
+
+  --primary-rgb: 229 229 229;       /* oklch(0.922 0 0) */
+  --destructive-rgb: 255 101 104;   /* #ff6568 */
+
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --muted: oklch(0.269 0 0);
+  --well: #171717;
+  --muted-foreground: oklch(0.708 0 0);
+  --border: oklch(1 0 0 / 10%);
+  --border-strong: oklch(1 0 0 / 20%);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+
+  --shadow-card: none;
+  --shadow-card-hover: 0 12px 32px -12px rgba(0, 0, 0, 0.5);
+  --shadow-elevated: 0 6px 20px rgba(0, 0, 0, 0.4);
+  --shadow-pop: 0 20px 48px rgba(0, 0, 0, 0.6);
+}
+
+/* ---------------------------------------------------------------------------
+   LeiBox Original Soft-Focus Radial Mask View Transition
+   - Pure GPU compositor scale/counter-scale on image-pair + new snapshot.
+   - 250px radial-gradient feathered soft edge, ZERO full-screen blur shader.
+   --------------------------------------------------------------------------- */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 250ms;
+  animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+html[data-theme-transition="soft-focus"]::view-transition {
+  pointer-events: none;
+}
+
+html[data-theme-transition="soft-focus"]::view-transition-group(*),
+html[data-theme-transition="soft-focus"]::view-transition-old(*),
+html[data-theme-transition="soft-focus"]::view-transition-new(*) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html[data-theme-transition="soft-focus"]::view-transition-group(theme-outgoing) {
+  z-index: 1;
+}
+
+html[data-theme-transition="soft-focus"]::view-transition-group(theme-incoming) {
+  z-index: 2;
+}
+
+html[data-theme-transition="soft-focus"]::view-transition-image-pair(theme-incoming),
+html[data-theme-transition="soft-focus"]::view-transition-new(theme-incoming) {
+  right: auto;
+  bottom: auto;
+  will-change: transform;
+}
+
+html[data-theme-transition="soft-focus"]::view-transition-image-pair(theme-incoming) {
+  mask-image: radial-gradient(closest-side, black calc(100% - 250px), transparent 100%);
+  -webkit-mask-image: radial-gradient(closest-side, black calc(100% - 250px), transparent 100%);
+  mask-repeat: no-repeat;
+  -webkit-mask-repeat: no-repeat;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   LeiBox Landing Motion System: Hero Enter, Panel Clip Unveil, Scroll Reveal,
+   Page Enter, Fading Dashed Rails, and Dual-Direction Marquee
+   --------------------------------------------------------------------------- */
+@keyframes route-progress {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(320%);
+  }
+}
+
+.animate-route-progress {
+  animation: route-progress 900ms var(--ease-expo) infinite;
+}
+
+/* 长列表卡片离屏渲染跳过工具类 */
+.cv-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 260px;
+  contain: layout style;
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.page-enter {
+  animation: page-in 240ms var(--ease-expo) both;
+}
+
+@keyframes hero-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-enter,
+.lb-enter {
+  animation: hero-enter 600ms var(--ease-expo) both;
+  animation-delay: calc(var(--enter-index, 0) * 60ms);
+}
+
+@keyframes hero-panel-enter {
+  from {
+    clip-path: inset(0 0 98% 0 round 1rem);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 1rem);
+  }
+}
+
+.hero-panel-enter,
+.lb-panel-reveal {
+  animation: hero-panel-enter 1000ms var(--ease-expo) both;
+  animation-delay: 60ms;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 700ms var(--ease-expo),
+    transform 700ms var(--ease-expo);
+}
+
+.reveal[data-in-view="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+/* LeiBox 标志性渐变消隐虚线导轨（底部平滑淡出至深色悬浮 CTA） */
+.landing-rail {
+  z-index: 10;
+  pointer-events: none;
+  width: 1px;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    color-mix(in oklab, var(--border) 65%, transparent) 0 4px,
+    transparent 4px 9px
+  );
+  mask-image: linear-gradient(to bottom, black calc(100% - 18rem), transparent);
+  -webkit-mask-image: linear-gradient(to bottom, black calc(100% - 18rem), transparent);
+}
+
+/* LeiBox 双行反方向画廊跑马灯 */
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 8%,
+    black 92%,
+    transparent
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 8%,
+    black 92%,
+    transparent
+  );
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee-scroll var(--marquee-duration, 56s) linear infinite;
+}
+
+.marquee-track[data-direction="reverse"] {
+  animation-direction: reverse;
+}
+
+@media (hover: hover) {
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+.marquee-track:focus-within {
+  animation-play-state: paused;
+}
+
+/* LeiBox 极简展示面板（极轻柔阴影，不靠重边框） */
+.lb-panel {
+  background: var(--card);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.04),
+    0 12px 36px -14px rgba(0, 0, 0, 0.08);
+  border-radius: 16px;
+}
+
+.dark .lb-panel {
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.07),
+    0 12px 36px -14px rgba(0, 0, 0, 0.45);
+}
+
+/* ---------------------------------------------------------------------------
+   Gallery Artworks & Living Micro-Animations (GPU Compositor Only)
+   - hero-ken-burns: slow atmospheric breathing drift like an ambient video loop
+   - flow-beam: animated optical light pulse connecting multi-agent nodes
+   - card-sheen: subtle specular reflection glide on hover
+   --------------------------------------------------------------------------- */
+@keyframes hero-ken-burns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.075) translate3d(-0.8%, -0.6%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.hero-ken-burns {
+  will-change: transform;
+  animation: hero-ken-burns 26s ease-in-out infinite;
+}
+
+@keyframes flow-beam {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(260%);
+    opacity: 0;
+  }
+}
+
+.animate-flow-beam {
+  animation: flow-beam 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 2.2s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+}
+
+@keyframes card-ambient-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-ambient-float {
+  animation: card-ambient-float 5.5s ease-in-out infinite;
+}
+
+.glass-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-sheen::after {
+  content: "";
+  position: absolute;
+  inset: -40% -80%;
+  background: linear-gradient(
+    112deg,
+    transparent 38%,
+    rgba(255, 255, 255, 0.14) 50%,
+    transparent 62%
+  );
+  transform: translateX(-55%);
+  transition: transform 750ms var(--ease-expo);
+  pointer-events: none;
+}
+
+.glass-sheen:hover::after {
+  transform: translateX(55%);
+}
+
+/* ---------------------------------------------------------------------------
+   Hero Intro Splash（开场动画）
+   --------------------------------------------------------------------------- */
+html.intro-playing { overflow-anchor: none; }
+html.intro-playing body { overflow: hidden; }
+html.intro-playing .header-logo { visibility: hidden; }
+
+html.intro-hold .hero-enter,
+html.intro-hold .hero-panel-enter,
+html.intro-hold .hero-ken-burns {
+  animation-play-state: paused !important;
+}
+
+.intro-stage {
+  --dock-delay: 1670ms;
+  --dock-time: 630ms;
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  color: var(--foreground);
+  background: transparent;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.intro-backdrop {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 40% 54% at 34% 40%, rgb(99 199 255 / 9%), transparent 100%),
+    radial-gradient(ellipse 36% 45% at 66% 63%, rgb(164 143 255 / 10%), transparent 100%),
+    var(--background);
+  /* 窄屏上先让字标越过标题所在区域，再显露首页。 */
+  animation: intro-open var(--dock-time) ease-in-out var(--dock-delay) both;
+}
+
+.intro-brand {
+  position: relative;
+  width: min(73vw, 80vh, clamp(20rem, 31vw, 29rem));
+  height: auto;
+  overflow: visible;
+  transform-origin: center;
+  animation: intro-dock var(--dock-time) cubic-bezier(.68, 0, .17, 1) var(--dock-delay) both;
+}
+
+/* K 的中心从整组字标的中心回到左端，移动量为 (1446 - 313) / 2。 */
+.intro-symbol {
+  transform-origin: 156.5px 161.5px;
+  animation: intro-unfold 510ms cubic-bezier(.74, 0, .15, 1) 735ms both;
+}
+
+.intro-symbol > path {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: intro-assemble 505ms cubic-bezier(.16, .85, .23, 1) both;
+}
+
+.intro-symbol > path:nth-child(1) {
+  --start: translate(-195px, -195px) rotate(-18deg) scale(.6);
+  animation-delay: 95ms;
+}
+
+.intro-symbol > path:nth-child(2) {
+  --start: translate(-315px, 315px) scale(.42);
+}
+
+.intro-symbol > path:nth-child(3) {
+  --start: translate(195px, 195px) rotate(18deg) scale(.6);
+  animation-delay: 155ms;
+}
+
+.intro-glint {
+  animation: intro-sweep 490ms cubic-bezier(.25, .45, .34, 1) 550ms both;
+}
+
+.dark .intro-glint { filter: brightness(.5); }
+
+.intro-letter {
+  animation: intro-type 340ms var(--ease-expo) both;
+}
+
+.intro-skip {
+  position: absolute;
+  right: max(24px, env(safe-area-inset-right));
+  bottom: max(22px, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--muted-foreground);
+  animation: intro-open 180ms ease var(--dock-delay) both;
+}
+
+.intro-stage:focus-visible .intro-skip,
+.intro-skip:hover { color: var(--foreground); }
+
+@keyframes intro-assemble {
+  from { transform: var(--start); opacity: 0; }
+  45% { opacity: 1; }
+  to { transform: none; }
+}
+
+@keyframes intro-sweep {
+  from { transform: rotate(35deg) translateX(-190px); }
+  to { transform: rotate(35deg) translateX(445px); }
+}
+
+@keyframes intro-unfold {
+  from { transform: translateX(566.5px) scale(1.65); }
+  to { transform: translateX(0) scale(1); }
+}
+
+@keyframes intro-type {
+  from { opacity: 0; transform: translateY(45px) skewX(-10deg); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes intro-dock {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: var(--dock, scale(.8)); opacity: var(--dock-opacity, 1); }
+}
+
+.intro-no-target { --dock-opacity: 0; }
+
+@keyframes intro-open {
+  0%, 53% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-stage { display: none; }
+}
+
+/* ---------------------------------------------------------------------------
+   Bold 100x Layer: aurora glow, shimmer headline, dotted hero field,
+   live console caret, attention arc drawing, command palette motion.
+   --------------------------------------------------------------------------- */
+@keyframes aurora-drift-a {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(8%, -6%, 0) scale(1.15); }
+}
+@keyframes aurora-drift-b {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1.05); }
+  50% { transform: translate3d(-9%, 6%, 0) scale(0.9); }
+}
+.aurora-a { will-change: transform; animation: aurora-drift-a 18s ease-in-out infinite; }
+.aurora-b { will-change: transform; animation: aurora-drift-b 23s ease-in-out infinite; }
+
+.hero-dots {
+  background-image: radial-gradient(
+    color-mix(in oklab, var(--foreground) 16%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse 62% 58% at 50% 32%, black, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 62% 58% at 50% 32%, black, transparent 78%);
+}
+
+@keyframes text-shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: -150% 0; }
+}
+.text-shimmer {
+  background-image: linear-gradient(
+    100deg,
+    var(--foreground) 0%,
+    var(--foreground) 36%,
+    #5b8cff 44%,
+    #b67cff 50%,
+    #ff9f5a 56%,
+    var(--foreground) 64%,
+    var(--foreground) 100%
+  );
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: text-shimmer 7.5s cubic-bezier(0.45, 0, 0.2, 1) infinite;
+}
+
+@keyframes caret-blink { 50% { opacity: 0; } }
+
+@keyframes hiw-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.hiw-fill { animation: hiw-fill linear both; }
+.console-caret {
+  display: inline-block;
+  width: 7px;
+  height: 14px;
+  margin-left: 2px;
+  vertical-align: -2px;
+  background: currentColor;
+  animation: caret-blink 1s steps(1) infinite;
+}
+
+@keyframes line-in {
+  from { opacity: 0; transform: translateY(4px); }
+}
+.line-in { animation: line-in 280ms var(--ease-expo) both; }
+
+@keyframes arc-draw { to { stroke-dashoffset: 0; } }
+.attn-arc {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: arc-draw 760ms var(--ease-expo) forwards;
+}
+
+@keyframes palette-in {
+  from { opacity: 0; transform: translateY(-10px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+.palette-in { animation: palette-in 240ms var(--ease-expo) both; }
+
+@keyframes fade-in { from { opacity: 0; } }
+.fade-in { animation: fade-in 180ms ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .page-enter,
+  .hero-enter,
+  .lb-enter,
+  .hero-panel-enter,
+  .lb-panel-reveal,
+  .marquee-track,
+  .hero-ken-burns,
+  .animate-flow-beam,
+  .animate-pulse-ring,
+  .animate-ambient-float,
+  .aurora-a,
+  .aurora-b,
+  .text-shimmer,
+  .line-in,
+  .palette-in,
+  .fade-in {
+    animation: none !important;
+  }
+  .attn-arc {
+    animation: none !important;
+    stroke-dashoffset: 0;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+@layer base {
+  html {
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "kern", "liga";
+    text-autospace: normal;
+    scrollbar-width: none;
+  }
+
+  html::-webkit-scrollbar {
+    display: none;
+  }
+
+  input,
+  textarea,
+  code,
+  pre,
+  kbd,
+  samp {
+    text-autospace: no-autospace;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    @apply font-sans;
+    font-size: 15px;
+    line-height: 1.6;
+    font-weight: 400;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+
+  p,
+  li,
+  dd,
+  figcaption,
+  blockquote {
+    text-wrap: pretty;
+  }
+
+  /* LeiBox 招牌全反色选中态 */
+  ::selection {
+    background-color: var(--foreground);
+    color: var(--background);
+  }
+
+  a {
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--foreground);
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply font-mono text-eyebrow uppercase text-ink-tertiary;
+    font-weight: 500;
+  }
+
+  /* LeiBox 极简胶囊按钮 */
+  .btn-stamp {
+    @apply inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-sans font-medium text-[14px] transition-all duration-150 ease-editorial;
+    border: 1px solid var(--border);
+  }
+  .btn-stamp:hover {
+    border-color: var(--border-strong);
+    opacity: 0.9;
+  }
+  .btn-stamp:active {
+    transform: scale(0.98);
+  }
+
+  /* LeiBox 画廊卡片 */
+  .card-stamp {
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow-card);
+    @apply transition-all duration-200 ease-editorial;
+  }
+  .card-stamp:hover {
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  /* LeiBox 始终深色容器：强制纯白文字/细边，避免暗色模式卡片变量反转 */
+  .lb-always-dark,
+  .lb-starfield {
+    --card-rgb: 255 255 255;
+    --fg-rgb: 250 250 250;
+    --muted-fg-rgb: 161 161 161;
+    color: #fafafa;
+  }
+
+  .lb-starfield {
+    background-color: #0a0a0a;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   LeiBox Cross-Page Refinement Layer
+   Converts legacy heavy typography/borders/shadows on subpages into LeiBox's
+   refined monochrome gallery aesthetic with restrained font weights.
+   --------------------------------------------------------------------------- */
+
+/* 1. Soften heavy 800 headings on subpages into LeiBox's crisp 500/600 weights */
+h1.font-display,
+h2.font-display {
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+h3.font-display,
+h4.font-display {
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+/* 2. Soften 2px borders into 1px crisp hairlines */
+.border-2 {
+  border-width: 1px;
+}
+.border-t-2 {
+  border-top-width: 1px;
+}
+.border-b-2 {
+  border-bottom-width: 1px;
+}
+.border-l-2 {
+  border-left-width: 1px;
+}
+.border-r-2 {
+  border-right-width: 1px;
+}
+
+.border-ink {
+  border-color: var(--border);
+}
+.hover\:border-ink:hover {
+  border-color: var(--border-strong);
+}
+.focus\:border-ink:focus {
+  border-color: var(--foreground);
+}
+.bg-ink.border-ink,
+.bg-coral.border-ink,
+.bg-teal.border-ink {
+  border-color: transparent;
+}
+
+/* 3. Neutralize hardcoded offset shadows */
+[class*="shadow-[1.5px_1.5px_"],
+[class*="shadow-[2px_2px_"],
+[class*="shadow-[3px_3px_"],
+[class*="shadow-[4px_4px_"],
+[class*="shadow-[6px_6px_"],
+[class*="shadow-[8px_8px_"] {
+  box-shadow: var(--shadow-card) !important;
+}
+[class*="hover:[box-shadow:"]:hover {
+  box-shadow: var(--shadow-card-hover) !important;
+}
+[class*="active:[box-shadow:"]:active {
+  box-shadow: none !important;
+}
+
+a.group:hover,
+button.group:hover {
+  --tw-translate-x: 0px;
+}
+
+/* 4. Keep editorial dark sections & code blocks deep obsidian in BOTH modes */
+section.bg-ink,
+pre.bg-ink {
+  background-color: #0a0a0a;
+  color: #fafafa;
+  --card-rgb: 250 250 250;
+  --bg-rgb: 250 250 250;
+  --muted-rgb: 250 250 250;
+  --border: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.25);
+}
+
+section.bg-ink a.bg-butter,
+section.bg-ink button.bg-butter {
+  background-color: #fafafa;
+  color: #0a0a0a;
+  border-color: #fafafa;
+}
+section.bg-ink a.bg-butter:hover,
+section.bg-ink button.bg-butter:hover {
+  opacity: 0.88;
+}
+section.bg-ink .fill-ink {
+  fill: #0a0a0a;
+}
+
+pre.bg-ink {
+  background-color: #111111;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* 5. Dark mode fallbacks for legacy gray utilities & markdown */
+.dark .bg-gray-50,
+.dark .bg-gray-100 {
+  background-color: var(--well);
+}
+.dark .bg-gray-200 {
+  background-color: var(--muted);
+}
+.dark .border-gray-100,
+.dark .border-gray-200,
+.dark .border-gray-300 {
+  border-color: var(--border);
+}
+.dark .text-gray-900,
+.dark .text-gray-800 {
+  color: var(--foreground);
+}
+.dark .text-gray-700,
+.dark .text-gray-600,
+.dark .text-gray-500,
+.dark .text-gray-400 {
+  color: var(--muted-foreground);
+}
+.dark .markdown-body {
+  background-color: transparent !important;
+  color: #d4d4d4 !important;
+}
+.dark .markdown-body h1,
+.dark .markdown-body h2,
+.dark .markdown-body h3,
+.dark .markdown-body h4 {
+  color: #fafafa !important;
+  border-color: var(--border) !important;
+}
+.dark .markdown-body code,
+.dark .markdown-body pre {
+  background-color: #141414 !important;
+  color: #fafafa !important;
+}
+.dark .markdown-body blockquote {
+  color: #a1a1a1 !important;
+  border-left-color: rgba(255, 255, 255, 0.24) !important;
+}
+.dark .markdown-body table tr {
+  background-color: #141414 !important;
+  border-color: var(--border) !important;
+}
+.dark .markdown-body table tr:nth-child(2n) {
+  background-color: #1a1a1a !important;
+}
+.dark .markdown-body table th,
+.dark .markdown-body table td {
+  border-color: var(--border) !important;
+}
+
+/* 6. LeiBox /components style: keep SVG concept cover wells crisp #f4f4f4 in both modes */
+.dark [data-cover-shell] {
+  background-color: #f4f4f4 !important;
+}
+.dark [data-cover-shell] [fill="var(--foreground)"] {
+  fill: #0a0a0a;
+}
