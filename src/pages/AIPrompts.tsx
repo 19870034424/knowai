@@ -1,16 +1,7 @@
-/**
- * KnowAI · AI 编程实战与提示词中心（LeiBox 经典黑白灰画廊风）
- *
- * 四个统一视图：
- *   1. 实战指令（默认） —— 16 条高杠杆实战 Prompt + 实时 {{变量}} 填空 + 只读护栏 + 本地收藏/自定义
- *   2. AI 编程方法     —— 6 套工程化 AI 编程工作流（多模型接力、Plan First、上下文工程、验证闭环、Git 安全网、复利 Skill）
- *   3. 系统源码 (40)   —— 完整保留原有 40 份主流 AI 工具系统提示词源码拆解（翻新为黑白灰画廊卡片）
- *   4. 12 条设计法则   —— 直达 Agent 提示词设计方法论专栏
- */
-
+import { BookCard, systemBook } from "../components/prompts/BookCover";
 import { useListPosition, useListState } from "../hooks/useListHistory";
-import React, { useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import React, { useMemo } from "react";
+import { Link, useParams, useSearchParams } from "react-router-dom";
 import {
   ArrowUpRight,
   BookOpen,
@@ -22,13 +13,9 @@ import {
 } from "lucide-react";
 import {
   aiPromptIndex,
-  AIPromptIndexItem,
   AIPromptLearningModule,
 } from "../data/aiPromptIndex";
-import {
-  practicalPromptsData,
-  PracticalPromptItem,
-} from "../data/practicalPromptsData";
+import { practicalPromptsData } from "../data/practicalPromptsData";
 import { aiCodingMethodsData } from "../data/aiCodingMethodsData";
 import { PracticalPromptWorkbench } from "../components/prompts/PracticalPromptWorkbench";
 import { AICodingMethodsView } from "../components/prompts/AICodingMethodsView";
@@ -53,22 +40,28 @@ const SectionDivider: React.FC = () => (
 );
 
 const AIPrompts: React.FC = () => {
+  const { collection, bookId } = useParams();
+  if (collection === "practical") {
+    return <PracticalPromptWorkbench builtInPrompts={practicalPromptsData} activePromptId={bookId} />;
+  }
+  if (collection === "method") {
+    return <AICodingMethodsView methods={aiCodingMethodsData} activeId={bookId} />;
+  }
+  return <PromptsHub />;
+};
+
+function PromptsHub() {
   useListPosition();
-  const [activeTab, setActiveTab] = useListState<PromptsHubTab>("tab", "practical");
-  const [activePromptId, setActivePromptId] = useState<string | null>(null);
+  const [params] = useSearchParams();
+  const tab = params.get("tab");
+  const [activeTab, setActiveTab] = useListState<PromptsHubTab>(
+    "tab", tab === "methods" || tab === "system" ? tab : "practical"
+  );
 
   // 系统提示词源码（原有 40 份）筛选状态
   const [sysQuery, setSysQuery] = useListState("query", "");
   const [sysCategory, setSysCategory] = useListState("category", "全部");
   const [sysModule, setSysModule] = useListState("module", "全部");
-
-  const promptById = useMemo(() => {
-    const map: Record<string, PracticalPromptItem> = {};
-    for (const p of practicalPromptsData) {
-      map[p.id] = p;
-    }
-    return map;
-  }, []);
 
   const sysCategories = useMemo(
     () => [
@@ -112,12 +105,6 @@ const AIPrompts: React.FC = () => {
       return text.includes(q);
     });
   }, [sysQuery, sysCategory, sysModule]);
-
-  /** 从「AI 编程方法」点击配套指令时，无缝切到实战指令台并直接打开该指令弹窗 */
-  const handleJumpToPrompt = (promptId: string) => {
-    setActiveTab("practical");
-    setActivePromptId(promptId);
-  };
 
   return (
     <div className="relative bg-cream text-ink min-h-screen overflow-x-clip">
@@ -215,19 +202,11 @@ const AIPrompts: React.FC = () => {
         {/* ═══════════════════════ MAIN WORKSPACE ═══════════════════════ */}
         <section className="px-5 sm:px-10 py-12 sm:py-16">
           {activeTab === "practical" && (
-            <PracticalPromptWorkbench
-              builtInPrompts={practicalPromptsData}
-              activePromptId={activePromptId}
-              onOpenPrompt={setActivePromptId}
-            />
+            <PracticalPromptWorkbench builtInPrompts={practicalPromptsData} />
           )}
 
           {activeTab === "methods" && (
-            <AICodingMethodsView
-              methods={aiCodingMethodsData}
-              promptById={promptById}
-              onSelectPrompt={handleJumpToPrompt}
-            />
+            <AICodingMethodsView methods={aiCodingMethodsData} />
           )}
 
           {activeTab === "system" && (
@@ -328,10 +307,10 @@ const AIPrompts: React.FC = () => {
                   </button>
                 </div>
               ) : (
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                  {filteredSystemPrompts.map((item) => (
-                    <SystemPromptCard key={item.id} item={item} />
-                  ))}
+                  <div className="book-shelf">
+                    {filteredSystemPrompts.map((item) => (
+                      <BookCard key={item.id} book={systemBook(item, aiPromptIndex.indexOf(item))} />
+                    ))}
                 </div>
               )}
             </div>
@@ -368,47 +347,5 @@ const TabButton: React.FC<{
     </span>
   </button>
 );
-
-const SystemPromptCard: React.FC<{ item: AIPromptIndexItem }> = React.memo(
-  ({ item }) => (
-    <Link
-      to={`/ai-prompts/${item.id}`}
-      data-list-item={item.id}
-      state={{ fromList: true }}
-      className="cv-card group flex flex-col rounded-2xl border border-lb-border bg-white p-5 shadow-stamp transition-all duration-200 ease-editorial hover:border-lb-border-strong hover:shadow-stamp-hover"
-    >
-      <div className="flex items-center justify-between gap-2 mb-3">
-        <div className="flex items-center gap-2 min-w-0">
-          <span className="px-2 py-0.5 rounded-full border border-lb-border bg-lb-well font-sans text-[11px] font-medium text-ink truncate">
-            {item.product}
-          </span>
-          <span className="font-mono text-[10.5px] text-ink-tertiary truncate">
-            {item.vendor}
-          </span>
-        </div>
-        <ArrowUpRight className="w-4 h-4 text-ink-tertiary group-hover:text-ink group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0" />
-      </div>
-
-      <h3 className="font-sans font-medium text-[15.5px] tracking-[-0.015em] text-ink leading-snug line-clamp-2">
-        {item.title}
-      </h3>
-      <p className="font-sans text-[13px] leading-[1.65] text-ink-secondary mt-2 line-clamp-3 flex-1">
-        {item.summary}
-      </p>
-
-      <div className="mt-4 pt-3.5 border-t border-dashed border-lb-border/80 flex flex-wrap items-center gap-1.5">
-        {item.learningModules.slice(0, 3).map((mod) => (
-          <span
-            key={mod}
-            className="px-2 py-0.5 rounded-full bg-lb-well border border-lb-border/70 text-[11px] text-ink-tertiary"
-          >
-            {mod}
-          </span>
-        ))}
-      </div>
-    </Link>
-  )
-);
-SystemPromptCard.displayName = "SystemPromptCard";
 
 export default AIPrompts;

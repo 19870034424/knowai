@@ -1,4 +1,8 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useMemo, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { useBackToList, useListState } from "../../hooks/useListHistory";
+import { BookCard, practicalBook } from "./BookCover";
+import { BookReader } from "./BookReader";
 import { useModalFocus } from "../../hooks/useModalFocus";
 import {
   Bookmark,
@@ -8,7 +12,6 @@ import {
   Plus,
   Search,
   ShieldCheck,
-  SlidersHorizontal,
   Sparkles,
   Trash2,
   X,
@@ -79,24 +82,22 @@ export function renderPromptText(
 
 interface WorkbenchProps {
   builtInPrompts: PracticalPromptItem[];
-  activePromptId: string | null;
-  onOpenPrompt: (id: string | null) => void;
+  activePromptId?: string;
 }
 
 export const PracticalPromptWorkbench: React.FC<WorkbenchProps> = ({
   builtInPrompts,
   activePromptId,
-  onOpenPrompt,
 }) => {
-  const [searchQuery, setSearchQuery] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState<
-    "全部" | PracticalPromptCategory
-  >("全部");
-  const [onlyFavorites, setOnlyFavorites] = useState(false);
+  const navigate = useNavigate();
+  const back = useBackToList("/ai-prompts");
+  const [searchQuery, setSearchQuery] = useListState("promptSearch", "");
+  const [selectedCategory, setSelectedCategory] = useListState<"全部" | PracticalPromptCategory>("promptCategory", "全部");
+  const [onlyFavorites, setOnlyFavorites] = useListState("onlyFavorites", false);
   const [favorites, setFavorites] = useState<string[]>(() =>
     readStorage<string[]>(FAVORITES_KEY, ["100x-first-principles", "align-then-3-options"])
   );
-  const [customPrompts, setCustomPrompts] = useState<PracticalPromptItem[]>(() =>
+  const [customPrompts] = useState<PracticalPromptItem[]>(() =>
     readStorage<PracticalPromptItem[]>(CUSTOM_PROMPTS_KEY, [])
   );
   const [copiedId, setCopiedId] = useState<string | null>(null);
@@ -135,19 +136,13 @@ export const PracticalPromptWorkbench: React.FC<WorkbenchProps> = ({
     });
   }, [allPrompts, onlyFavorites, favorites, selectedCategory, searchQuery]);
 
-  const toggleFavorite = (id: string, e?: React.MouseEvent) => {
-    e?.stopPropagation();
-    setFavorites((prev) => {
-      const next = prev.includes(id)
-        ? prev.filter((x) => x !== id)
-        : [id, ...prev];
-      writeStorage(FAVORITES_KEY, next);
-      return next;
-    });
+  const toggleFavorite = (id: string) => {
+    const next = favorites.includes(id) ? favorites.filter(x => x !== id) : [id, ...favorites];
+    setFavorites(next);
+    writeStorage(FAVORITES_KEY, next);
   };
 
-  const quickCopy = async (item: PracticalPromptItem, e: React.MouseEvent) => {
-    e.stopPropagation();
+  const quickCopy = async (item: PracticalPromptItem) => {
     const text = renderPromptText(item, {}, item.supportsGuardrail);
     try {
       await navigator.clipboard.writeText(text);
@@ -159,22 +154,15 @@ export const PracticalPromptWorkbench: React.FC<WorkbenchProps> = ({
   };
 
   const handleAddCustomPrompt = (item: PracticalPromptItem) => {
-    setCustomPrompts((prev) => {
-      const next = [item, ...prev];
-      writeStorage(CUSTOM_PROMPTS_KEY, next);
-      return next;
-    });
+    writeStorage(CUSTOM_PROMPTS_KEY, [item, ...customPrompts]);
     setShowCreateModal(false);
-    onOpenPrompt(item.id);
+    navigate(practicalBook(item).to, { state: { fromList: true } });
   };
 
   const handleDeleteCustomPrompt = (id: string) => {
-    setCustomPrompts((prev) => {
-      const next = prev.filter((p) => p.id !== id);
-      writeStorage(CUSTOM_PROMPTS_KEY, next);
-      return next;
-    });
-    if (activePromptId === id) onOpenPrompt(null);
+    writeStorage(CUSTOM_PROMPTS_KEY, customPrompts.filter(p => p.id !== id));
+    if (favorites.includes(id)) toggleFavorite(id);
+    back();
   };
 
   const handleExportCustom = () => {
@@ -193,6 +181,18 @@ export const PracticalPromptWorkbench: React.FC<WorkbenchProps> = ({
     a.click();
     URL.revokeObjectURL(url);
   };
+
+  if (activePromptId) {
+    if (!activePrompt) return <div className="p-12 text-center">找不到这条指令。<Link to="/ai-prompts" className="underline">返回书架</Link></div>;
+    return (
+      <PromptStudio
+        item={activePrompt}
+        isFavorite={favorites.includes(activePrompt.id)}
+        onToggleFavorite={() => toggleFavorite(activePrompt.id)}
+        onDelete={activePrompt.isCustom ? () => handleDeleteCustomPrompt(activePrompt.id) : undefined}
+      />
+    );
+  }
 
   return (
     <div>
@@ -295,7 +295,7 @@ export const PracticalPromptWorkbench: React.FC<WorkbenchProps> = ({
         </div>
       </div>
 
-      {/* ─── 卡片画廊网格 ─── */}
+      {/* ─── 实战指令书架 ─── */}
       {filteredPrompts.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-lb-border py-16 px-6 text-center">
           <p className="font-sans text-[15px] font-medium text-ink">
@@ -317,125 +317,24 @@ export const PracticalPromptWorkbench: React.FC<WorkbenchProps> = ({
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {filteredPrompts.map((item) => {
+        <div className="book-shelf">
+          {filteredPrompts.map(item => {
             const isFav = favorites.includes(item.id);
             const isCopied = copiedId === item.id;
             return (
-              <article
-                key={item.id}
-                onClick={(event) => {
-                  event.currentTarget.querySelector<HTMLButtonElement>("h3 button")?.focus({ preventScroll: true });
-                  onOpenPrompt(item.id);
-                }}
-                className="cv-card group cursor-pointer flex flex-col rounded-2xl border border-lb-border bg-white p-5 shadow-stamp transition-all duration-200 ease-editorial hover:border-lb-border-strong hover:shadow-stamp-hover"
-              >
-                {/* 顶栏：序号 + 分类 + 收藏 */}
-                <div className="flex items-center justify-between gap-2 mb-3.5">
-                  <div className="flex items-center gap-2 min-w-0">
-                    <span className="font-mono text-[11px] text-ink-tertiary tabular-nums">
-                      {item.isCustom ? "MY" : item.serial}
-                    </span>
-                    <span className="px-2 py-0.5 rounded-full border border-lb-border bg-lb-well font-sans text-[11px] text-ink-secondary">
-                      {item.category}
-                    </span>
-                    <span className="font-mono text-[10.5px] text-ink-tertiary">
-                      · {item.stage}
-                    </span>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={(e) => toggleFavorite(item.id, e)}
-                    aria-label={isFav ? "取消收藏" : "收藏到我的常用"}
-                    title={isFav ? "取消收藏" : "收藏到我的常用"}
-                    className={`w-7 h-7 rounded-full inline-flex items-center justify-center transition-colors ${
-                      isFav
-                        ? "text-ink bg-lb-muted"
-                        : "text-ink-tertiary hover:text-ink hover:bg-lb-well"
-                    }`}
-                  >
-                    <Bookmark
-                      className={`w-3.5 h-3.5 ${isFav ? "fill-current" : ""}`}
-                      strokeWidth={1.8}
-                    />
-                  </button>
-                </div>
-
-                {/* 标题与一句话亮点 */}
-                <h3 className="font-sans font-medium text-[16px] tracking-[-0.015em] text-ink leading-snug">
-                  <button type="button" aria-haspopup="dialog" className="text-left hover:underline"
-                    aria-label={`打开指令工作台：${item.title}`}>
-                    {item.title}
-                  </button>
-                </h3>
-                <p className="font-sans text-[13px] leading-[1.6] text-ink-secondary mt-1.5 line-clamp-2">
-                  {item.tagline}
-                </p>
-
-                {/* Prompt 原文预览井（突出 {{变量}} 占位） */}
-                <div className="mt-4 rounded-xl border border-lb-border/80 bg-lb-well p-3 font-mono text-[11.5px] leading-[1.65] text-ink-secondary line-clamp-3 flex-1">
-                  {item.template}
-                </div>
-
-                {/* 底部：变量数 + 填空/快捷复制 */}
-                <div className="mt-4 pt-3.5 border-t border-dashed border-lb-border/80 flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2 text-[11.5px] text-ink-tertiary">
-                    <span className="inline-flex items-center gap-1">
-                      <SlidersHorizontal className="w-3 h-3" />
-                      {item.variables.length > 0
-                        ? `${item.variables.length} 个可填变量`
-                        : "开箱即用"}
-                    </span>
-                    {item.supportsGuardrail && (
-                      <span
-                        className="inline-flex items-center gap-0.5 text-ink-tertiary"
-                        title="支持一键附加「先给方案、暂不改代码」护栏"
-                      >
-                        · <ShieldCheck className="w-3 h-3" />
-                      </span>
-                    )}
-                  </div>
-
-                  <div className="flex items-center gap-1.5">
-                    <button
-                      type="button"
-                      onClick={(e) => quickCopy(item, e)}
-                      className="inline-flex items-center gap-1 h-7 px-2.5 rounded-full border border-lb-border bg-white text-[11.5px] font-medium text-ink hover:bg-lb-muted transition-colors"
-                    >
-                      {isCopied ? (
-                        <>
-                          <Check className="w-3 h-3" />
-                          <span>已复制</span>
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="w-3 h-3" />
-                          <span>复制</span>
-                        </>
-                      )}
-                    </button>
-                  </div>
-                </div>
-              </article>
+              <BookCard key={item.id} book={practicalBook(item)}>
+                <button type="button" onClick={() => toggleFavorite(item.id)}
+                  aria-pressed={isFav} aria-label={isFav ? "取消收藏" : "收藏到我的常用"}
+                  title={isFav ? "取消收藏" : "收藏到我的常用"}>
+                  <Bookmark size={15} fill={isFav ? "currentColor" : "none"} />
+                </button>
+                <button type="button" onClick={() => quickCopy(item)} aria-label={isCopied ? "已复制" : "复制指令"} title="复制指令">
+                  {isCopied ? <Check size={16} /> : <Copy size={15} />}
+                </button>
+              </BookCard>
             );
           })}
         </div>
-      )}
-
-      {/* ─── 交互式指令工作台抽屉/弹窗（实时变量填空 + 护栏开关 + 原理拆解） ─── */}
-      {activePrompt && (
-        <PromptStudioModal
-          item={activePrompt}
-          isFavorite={favorites.includes(activePrompt.id)}
-          onToggleFavorite={() => toggleFavorite(activePrompt.id)}
-          onDelete={
-            activePrompt.isCustom
-              ? () => handleDeleteCustomPrompt(activePrompt.id)
-              : undefined
-          }
-          onClose={() => onOpenPrompt(null)}
-        />
       )}
 
       {/* ─── 新建自定义私房指令弹窗 ─── */}
@@ -449,25 +348,15 @@ export const PracticalPromptWorkbench: React.FC<WorkbenchProps> = ({
   );
 };
 
-/* ──────────────── 交互式 Prompt 填空工作台弹窗 ──────────────── */
-const PromptStudioModal: React.FC<{
+const PromptStudio: React.FC<{
   item: PracticalPromptItem;
   isFavorite: boolean;
   onToggleFavorite: () => void;
   onDelete?: () => void;
-  onClose: () => void;
-}> = ({ item, isFavorite, onToggleFavorite, onDelete, onClose }) => {
+}> = ({ item, isFavorite, onToggleFavorite, onDelete }) => {
   const [values, setValues] = useState<Record<string, string>>({});
   const [withGuardrail, setWithGuardrail] = useState(item.supportsGuardrail);
   const [copied, setCopied] = useState(false);
-
-  useEffect(() => {
-    setValues({});
-    setWithGuardrail(item.supportsGuardrail);
-    setCopied(false);
-  }, [item.id, item.supportsGuardrail]);
-
-  const modal = useModalFocus(true, onClose);
 
   const renderedText = useMemo(
     () => renderPromptText(item, values, withGuardrail),
@@ -492,215 +381,137 @@ const PromptStudioModal: React.FC<{
     }
   };
 
-  return (
-    <div
-      className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 bg-black/55 backdrop-blur-sm"
-      onClick={onClose}
-      ref={modal}
-      role="dialog"
-      aria-modal="true"
-      aria-label={item.title}
-    >
-      <div
-        className="w-full max-w-3xl max-h-[90vh] flex flex-col rounded-2xl border border-lb-border bg-cream shadow-soft-lg overflow-hidden"
-        onClick={(e) => e.stopPropagation()}
+  const actions = (
+    <div className="flex items-center gap-2">
+      <button
+        type="button"
+        onClick={onToggleFavorite}
+        className={`w-8 h-8 rounded-full inline-flex items-center justify-center border transition-colors ${
+          isFavorite
+            ? "bg-ink text-cream border-ink"
+            : "border-lb-border text-ink-secondary hover:text-ink"
+        }`}
+        title={isFavorite ? "取消收藏" : "收藏到我的常用"}
       >
-        {/* 顶栏 */}
-        <div className="flex items-start justify-between gap-4 px-5 sm:px-6 py-4 border-b border-lb-border bg-white">
-          <div className="min-w-0">
-            <div className="flex items-center gap-2 text-[11px] font-mono text-ink-tertiary mb-1">
-              <span>{item.isCustom ? "CUSTOM" : item.serial}</span>
-              <span>·</span>
-              <span>{item.category}</span>
-              <span>·</span>
-              <span>阶段：{item.stage}</span>
-            </div>
-            <h2 className="font-sans font-medium text-[19px] tracking-[-0.02em] text-ink">
-              {item.title}
-            </h2>
-            <p className="font-sans text-[13px] text-ink-secondary mt-0.5">
-              {item.tagline}
-            </p>
-          </div>
+        <Bookmark
+          className={`w-3.5 h-3.5 ${isFavorite ? "fill-current" : ""}`}
+        />
+      </button>
+      {onDelete && (
+        <button
+          type="button"
+          onClick={onDelete}
+          className="w-8 h-8 rounded-full inline-flex items-center justify-center border border-lb-border text-ink-secondary hover:text-pop hover:border-pop/50 transition-colors"
+          title="删除自定义指令"
+        >
+          <Trash2 className="w-3.5 h-3.5" />
+        </button>
+      )}
+    </div>
+  );
 
-          <div className="flex items-center gap-1.5 shrink-0">
-            <button
-              type="button"
-              onClick={onToggleFavorite}
-              className={`w-8 h-8 rounded-full inline-flex items-center justify-center border transition-colors ${
-                isFavorite
-                  ? "bg-ink text-cream border-ink"
-                  : "border-lb-border text-ink-secondary hover:text-ink"
-              }`}
-              title={isFavorite ? "取消收藏" : "收藏到我的常用"}
-            >
-              <Bookmark
-                className={`w-3.5 h-3.5 ${isFavorite ? "fill-current" : ""}`}
-              />
-            </button>
-            {onDelete && (
+  return (
+    <BookReader book={practicalBook(item)} actions={actions} intro={item.tagline} metadata={`阶段 · ${item.stage}`}>
+      <h2>触发时机</h2>
+      <p>{item.whenToUse}</p>
+      <h2>为什么有效</h2>
+      <p>{item.whyItWorks}</p>
+      <h2>推荐用法</h2>
+      <p>{item.modelTip}</p>
+      {item.variables.length > 0 && (
+        <>
+          <h2>实时变量填空</h2>
+          <div className="flex items-center gap-2 mb-3">
+            {item.variables.some((v) => v.example) && (
               <button
                 type="button"
-                onClick={onDelete}
-                className="w-8 h-8 rounded-full inline-flex items-center justify-center border border-lb-border text-ink-secondary hover:text-pop hover:border-pop/50 transition-colors"
-                title="删除自定义指令"
+                onClick={fillExamples}
+                className="inline-flex items-center gap-1 text-[12px] text-ink-secondary hover:text-ink transition-colors"
               >
-                <Trash2 className="w-3.5 h-3.5" />
+                <Sparkles className="w-3 h-3" />
+                填入示范
               </button>
             )}
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label="关闭"
-              className="w-8 h-8 rounded-full inline-flex items-center justify-center border border-lb-border text-ink-secondary hover:text-ink hover:bg-lb-muted transition-colors"
-            >
-              <X className="w-4 h-4" />
-            </button>
-          </div>
-        </div>
-
-        {/* 可滚动主体 */}
-        <div className="flex-1 overflow-y-auto px-5 sm:px-6 py-5 space-y-5">
-          {/* 1. 实时变量填空区 */}
-          {item.variables.length > 0 && (
-            <div className="rounded-xl border border-lb-border bg-white p-4">
-              <div className="flex items-center justify-between gap-2 mb-3">
-                <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-tertiary">
-                  VARIABLES · 实时变量填空
-                </span>
-                <div className="flex items-center gap-2">
-                  {item.variables.some((v) => v.example) && (
-                    <button
-                      type="button"
-                      onClick={fillExamples}
-                      className="inline-flex items-center gap-1 text-[12px] text-ink-secondary hover:text-ink transition-colors"
-                    >
-                      <Sparkles className="w-3 h-3" />
-                      填入示范
-                    </button>
-                  )}
-                  {Object.keys(values).length > 0 && (
-                    <button
-                      type="button"
-                      onClick={() => setValues({})}
-                      className="text-[12px] text-ink-tertiary hover:text-ink transition-colors"
-                    >
-                      清空
-                    </button>
-                  )}
-                </div>
-              </div>
-
-              <div className="space-y-3">
-                {item.variables.map((v) => (
-                  <label key={v.key} className="block">
-                    <span className="block text-[12.5px] font-medium text-ink mb-1">
-                      {v.label}
-                      <span className="ml-1.5 font-mono text-[11px] text-ink-tertiary">
-                        {`{{${v.key}}}`}
-                      </span>
-                    </span>
-                    <input
-                      type="text"
-                      value={values[v.key] ?? ""}
-                      onChange={(e) =>
-                        setValues((prev) => ({ ...prev, [v.key]: e.target.value }))
-                      }
-                      placeholder={v.placeholder}
-                      className="w-full h-9 px-3 rounded-lg border border-lb-border bg-cream text-[13.5px] text-ink placeholder:text-ink-tertiary focus:outline-none focus:border-ink transition-colors"
-                    />
-                  </label>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* 2. 成品指令实时预览 */}
-          <div className="rounded-xl border border-lb-border bg-white overflow-hidden">
-            <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 border-b border-lb-border bg-lb-well">
-              <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-tertiary">
-                PROMPT PREVIEW · 成品指令
-              </span>
-              {item.supportsGuardrail && (
-                <label className="inline-flex items-center gap-2 cursor-pointer select-none text-[12px] text-ink-secondary hover:text-ink">
-                  <input
-                    type="checkbox"
-                    checked={withGuardrail}
-                    onChange={(e) => setWithGuardrail(e.target.checked)}
-                    className="rounded border-lb-border accent-ink"
-                  />
-                  <ShieldCheck className="w-3.5 h-3.5" />
-                  <span>附加「先给方案、暂不改代码」护栏</span>
-                </label>
-              )}
-            </div>
-
-            <pre className="p-4 font-sans text-[14px] leading-[1.8] text-ink whitespace-pre-wrap break-words">
-              {renderedText}
-            </pre>
-          </div>
-
-          {/* 3. 何时用 & 为什么有效 & 多模型配合 */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div className="rounded-xl border border-lb-border bg-white p-3.5">
-              <div className="font-mono text-[10.5px] uppercase tracking-[0.08em] text-ink-tertiary mb-1.5">
-                触发时机
-              </div>
-              <p className="text-[13px] leading-[1.65] text-ink-secondary">
-                {item.whenToUse}
-              </p>
-            </div>
-            <div className="rounded-xl border border-lb-border bg-white p-3.5">
-              <div className="font-mono text-[10.5px] uppercase tracking-[0.08em] text-ink-tertiary mb-1.5">
-                杠杆原理
-              </div>
-              <p className="text-[13px] leading-[1.65] text-ink-secondary">
-                {item.whyItWorks}
-              </p>
-            </div>
-            <div className="rounded-xl border border-lb-border bg-white p-3.5">
-              <div className="font-mono text-[10.5px] uppercase tracking-[0.08em] text-ink-tertiary mb-1.5">
-                推荐用法
-              </div>
-              <p className="text-[13px] leading-[1.65] text-ink-secondary">
-                {item.modelTip}
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* 底部操作栏 */}
-        <div className="flex items-center justify-between gap-3 px-5 sm:px-6 py-3.5 border-t border-lb-border bg-white">
-          <div className="flex flex-wrap gap-1.5">
-            {item.tags.map((tag) => (
-              <span
-                key={tag}
-                className="px-2 py-0.5 rounded-full bg-lb-well border border-lb-border/70 text-[11px] text-ink-tertiary"
+            {Object.keys(values).length > 0 && (
+              <button
+                type="button"
+                onClick={() => setValues({})}
+                className="text-[12px] text-ink-tertiary hover:text-ink transition-colors"
               >
-                #{tag}
-              </span>
+                清空
+              </button>
+            )}
+          </div>
+          <div className="space-y-3">
+            {item.variables.map((v) => (
+              <label key={v.key} className="block">
+                <span className="block text-[12.5px] font-medium text-ink mb-1">
+                  {v.label}
+                  <span className="ml-1.5 font-mono text-[11px] text-ink-tertiary">
+                    {`{{${v.key}}}`}
+                  </span>
+                </span>
+                <input
+                  type="text"
+                  value={values[v.key] ?? ""}
+                  onChange={(e) =>
+                    setValues((prev) => ({ ...prev, [v.key]: e.target.value }))
+                  }
+                  placeholder={v.placeholder}
+                  className="w-full h-9 px-3 rounded-lg border border-lb-border bg-cream text-[13.5px] text-ink placeholder:text-ink-tertiary focus:outline-none focus:border-ink transition-colors"
+                />
+              </label>
             ))}
           </div>
-          <button
-            type="button"
-            onClick={handleCopy}
-            className="inline-flex items-center gap-2 h-10 px-5 rounded-full bg-ink text-cream font-sans font-medium text-[13.5px] hover:opacity-85 active:scale-[0.98] transition-all shrink-0"
-          >
-            {copied ? (
-              <>
-                <Check className="w-4 h-4" />
-                <span>已复制成品指令</span>
-              </>
-            ) : (
-              <>
-                <Copy className="w-4 h-4" />
-                <span>一键复制成品指令</span>
-              </>
-            )}
-          </button>
+        </>
+      )}
+
+      <h2>成品指令</h2>
+      {item.supportsGuardrail && (
+        <label className="inline-flex items-center gap-2 cursor-pointer select-none text-[12px] text-ink-secondary hover:text-ink">
+          <input
+            type="checkbox"
+            checked={withGuardrail}
+            onChange={(e) => setWithGuardrail(e.target.checked)}
+            className="rounded border-lb-border accent-ink"
+          />
+          <ShieldCheck className="w-3.5 h-3.5" />
+          <span>附加「先给方案、暂不改代码」护栏</span>
+        </label>
+      )}
+      <pre className="mt-4 p-5 rounded-xl border border-lb-border bg-lb-well font-sans text-[15px] leading-[1.95] whitespace-pre-wrap break-words">
+        {renderedText}
+      </pre>
+      <div className="flex flex-wrap items-center justify-between mt-4 gap-3">
+        <div className="flex flex-wrap gap-1.5">
+          {item.tags.map((tag) => (
+            <span
+              key={tag}
+              className="px-2 py-0.5 rounded-full bg-lb-well border border-lb-border/70 text-[11px] text-ink-tertiary"
+            >
+              #{tag}
+            </span>
+          ))}
         </div>
+        <button
+          type="button"
+          onClick={handleCopy}
+          className="inline-flex items-center gap-2 h-10 px-5 rounded-full bg-ink text-cream font-sans font-medium text-[13.5px] hover:opacity-85 active:scale-[0.98] transition-all shrink-0"
+        >
+          {copied ? (
+            <>
+              <Check className="w-4 h-4" />
+              <span>已复制成品指令</span>
+            </>
+          ) : (
+            <>
+              <Copy className="w-4 h-4" />
+              <span>一键复制成品指令</span>
+            </>
+          )}
+        </button>
       </div>
-    </div>
+    </BookReader>
   );
 };
 

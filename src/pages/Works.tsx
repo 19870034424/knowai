@@ -1,62 +1,104 @@
-import React from "react";
-import { ArrowUpRight, AppWindow, Code2, MousePointer2 } from "lucide-react";
+import React, { useEffect, useRef } from "react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Box, Github, Mail } from "lucide-react";
+import { SITE_EMAIL, SITE_MAILTO, SITE_REPO } from "../site";
+import "./Works.css";
 
-const project = {
-  name: "LeiBox",
-  url: "/leibox/",
-  sections: [
-    { path: "react-bits", label: "React Bits", icon: MousePointer2 },
-    { path: "prototypes", label: "网页原型", icon: AppWindow },
-    { path: "templates", label: "HTML 模板", icon: Code2 },
-  ],
-};
+const projects = [
+  {
+    name: "LeiBox",
+    icon: Box,
+    description: "一个可以动手试的前端设计工具箱。在线体验 React Bits 动效，浏览网页原型和 HTML 模板，把喜欢的设计带回自己的项目。",
+    url: "https://knowai.site/leibox/",
+    image: "/imgs/works/leibox.webp",
+    logo: "/imgs/works/leibox.svg",
+    more: { label: "浏览组件", url: "https://knowai.site/leibox/components" },
+  },
+];
+
+const contacts = [
+  { name: "GitHub", icon: Github, href: SITE_REPO, label: SITE_REPO.replace("https://github.com/", "") },
+  { name: "Email", icon: Mail, href: SITE_MAILTO, label: SITE_EMAIL },
+];
+
+function StudioDog() {
+  return (
+    <svg className="studio-dog" aria-hidden="true" viewBox="149 206 162 167" fill="var(--background)" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+      <ellipse cx="230" cy="363" rx="72" ry="5" fill="currentColor" opacity=".08" stroke="none" />
+      <g strokeWidth="2.3">
+        <path className="studio-tail" d="M241 343q34 3 39-28 3-13 12-4 12 33-43 47z"/>
+        <path d="M187 268q-5 27 4 53l-3 27q-13 5-8 13h68c31-7 5-75-28-94Z"/>
+        <path d="M195 290q30-7 35-14 24 17 28 49-23-21-42 2l-6-13z" fill="currentColor" stroke="none" opacity=".17"/>
+        <path d="M205 316l-2 32q-12 3-9 13h19l6-25m27 12q-28 0-26 13m9-13q-8-22 11-25" />
+        <path d="M182 267q-10 16 4 27l-2-6q17 18 32-2l-1 6q18-8 10-28z" fill="currentColor"/>
+        <path d="M170 236q-8 31 2 38 26 25 52 1 13-8 5-40-31-33-59 1Z"/>
+        <path d="M185 223q-17-15-26-4-4 12 4 35 7 14 13-8zM213 222q18-15 25-1 8 21-2 35-10 8-13-13Z" fill="currentColor"/>
+        <path d="M191 221q-15 1-20 23 4 16 12 18 12-9 8-41m16 0q18 4 18 29l-10 10q-12-4-8-39" stroke="none" fill="currentColor" opacity=".19"/>
+        <g fill="currentColor"><circle cx="182" cy="249" r="2"/><circle cx="213" cy="249" r="2"/><path d="M191 262q6-4 12 0-5 10-12 0Z"/></g>
+        <path d="M189 270q4 3 8-2 5 5 9 1" fill="none"/>
+      </g>
+    </svg>
+  );
+}
+
+function ReadingProgress() {
+  const meter = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    function update() {
+      const progress = Math.min(1, Math.max(0, window.scrollY / (document.documentElement.scrollHeight - innerHeight || 1)));
+      meter.current?.style.setProperty("--progress", String(progress));
+      if (meter.current) meter.current.dataset.value = String(Math.round(progress * 100)).padStart(2, "0");
+    }
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
+  return <div ref={meter} className="studio-progress" aria-hidden="true"/>;
+}
 
 export default function Works() {
   return (
-    <section aria-labelledby="works-title" className="page-enter mx-auto w-full max-w-6xl px-5 pb-20 pt-10 sm:px-8 sm:pt-16 lg:pt-20">
-      <div className="mb-6 flex items-baseline gap-4 border-b border-lb-border pb-5 sm:mb-9">
-        <h1 id="works-title" className="text-3xl font-medium tracking-tight sm:text-4xl">AI 作品</h1>
-        <span className="font-mono text-xs uppercase tracking-[0.16em] text-ink-secondary">Works</span>
-      </div>
-
-      <article aria-labelledby="leibox-title" className="grid items-center gap-7 lg:grid-cols-[1.45fr_1fr] lg:gap-14">
-        <a href={project.url} target="_blank" rel="noopener noreferrer" aria-label="打开 LeiBox（新窗口）"
-          className="group relative isolate grid aspect-[16/10] w-full place-items-center overflow-hidden rounded-2xl bg-lb-muted sm:aspect-[2/1] lg:aspect-[1.45/1]">
-          <img src="/imgs/works/leibox.webp" alt="" width="960" height="717"
-            className="absolute inset-0 -z-20 h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-105" />
-          <div className="absolute inset-0 -z-10 bg-gradient-to-b from-black/5 via-black/25 to-black/10" />
-          <img src="/imgs/works/leibox.svg" alt="" width="604" height="208" className="w-[43%] max-w-[255px] drop-shadow-md" />
-        </a>
-        <div>
-          <div className="flex items-center gap-3 text-xs text-ink-secondary">
-            <span className="font-mono tracking-wider">01</span>
-            <span className="h-px w-7 bg-lb-border-strong" />
-            前端设计
-          </div>
-          <h2 id="leibox-title" className="mt-4 text-4xl font-medium tracking-[-0.055em] sm:text-5xl">{project.name}</h2>
-          <p className="mt-4 max-w-md text-[15px] leading-7 text-ink-secondary sm:text-base sm:leading-7">
-            在线试用交互动效，拆解网页原型，挑选适合项目的 HTML 模板。选好组件后，可以把接入说明交给 AI 编程助手。
-          </p>
-          <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-medium">
-            <a href={project.url} target="_blank" rel="noopener noreferrer"
-              className="inline-flex h-11 items-center gap-2 rounded-full bg-ink px-5 text-cream transition-opacity hover:opacity-80">
-              打开项目 <ArrowUpRight className="h-4 w-4" />
-            </a>
-            <a href={project.url + "components"} target="_blank" rel="noopener noreferrer"
-              className="inline-flex h-11 items-center gap-1 hover:underline underline-offset-4">
-              浏览组件 <ArrowUpRight className="h-4 w-4" />
-            </a>
-          </div>
-          <nav aria-label="LeiBox 快捷入口" className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-lb-border pt-4">
-            {project.sections.map(({ path, label, icon: Icon }) => (
-              <a key={path} href={project.url + path} target="_blank" rel="noopener noreferrer"
-                className="inline-flex min-h-9 items-center gap-1.5 text-[13px] text-ink-secondary transition-colors hover:text-ink">
-                <Icon aria-hidden className="h-4 w-4" strokeWidth={1.6} />{label}
-              </a>
-            ))}
-          </nav>
+    <section className="studio" aria-labelledby="works-title">
+      <ReadingProgress />
+      <div className="studio-intro">
+        <div className="studio-lockup">
+          <h1 id="works-title" aria-label="KnowAI 作品"><span>KnowAI</span> <span>makes</span> <span>things.</span></h1>
+          <StudioDog />
+          <p><strong>作品</strong> DESIGN / CODE / OPEN SOURCE</p>
         </div>
-      </article>
+        <button type="button" onClick={() => document.getElementById("studio-work")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" })}>
+          <ArrowDown size={17} /> 往下滑
+        </button>
+      </div>
+      <div className="studio-index" id="studio-work">
+        <h2 data-order="01">作品 / PROJECTS</h2>
+        {projects.map(({ name, icon: Icon, description, url, image, logo, more }, index) => (
+          <article key={name} className="studio-project" data-order={String(index + 1).padStart(2, "0")}>
+            <a className="studio-art" href={url} target="_blank" rel="noopener noreferrer" aria-label={`打开 ${name}（新窗口）`}>
+              <img loading="lazy" src={image} alt="" width="960" height="717" />
+              <img loading="lazy" src={logo} alt="" width="604" height="208" />
+            </a>
+            <div className="studio-copy">
+              <h3><Icon aria-hidden strokeWidth={1.8}/>{name}</h3>
+              <p>{description}</p>
+              <div>
+                <a href={url} target="_blank" rel="noopener noreferrer">打开项目<ArrowRight size={16}/></a>
+                {more && <a href={more.url} target="_blank" rel="noopener noreferrer">{more.label}<ArrowUpRight size={15}/></a>}
+              </div>
+            </div>
+          </article>
+        ))}
+        <h2 data-order="02">联系 / ELSEWHERE</h2>
+        {contacts.map(({ name, icon: Icon, href, label }, index) => (
+          <a className="studio-contact" key={name} href={href} target={index === 0 ? "_blank" : undefined} rel="noopener noreferrer">
+            <Icon size={22}/><small>0{index + 1}</small><strong>{name}</strong><span>{label}</span><ArrowUpRight size={22}/>
+          </a>
+        ))}
+        <div className="studio-signature" aria-hidden="true">KnowAI</div>
+      </div>
     </section>
   );
 }

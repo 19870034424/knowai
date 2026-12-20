@@ -59,6 +59,7 @@ const AppShell: React.FC = () => {
             <Route path="/ai-article" element={<AIArticles />} />
             <Route path="/ai-article/:id" element={<AIArticleDetail />} />
             <Route path="/ai-prompts" element={<AIPrompts />} />
+            <Route path="/ai-prompts/:collection/:bookId" element={<AIPrompts />} />
             <Route
               path="/ai-prompts/methodology"
               element={<PromptMethodology />}

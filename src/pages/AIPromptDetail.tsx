@@ -1,3 +1,5 @@
+import { BookReader } from "../components/prompts/BookReader";
+import { systemBook } from "../components/prompts/BookCover";
 import React, { useEffect, useMemo, useState } from "react";
 import { useBackToList } from "../hooks/useListHistory";
 import { Link, useParams } from "react-router-dom";
@@ -7,7 +9,6 @@ import {
   AlertCircle,
   ArrowLeft,
   Check,
-  Code2,
   Copy,
   FileText,
   GraduationCap,
@@ -17,7 +18,6 @@ import {
 import {
   aiPromptIndex,
   aiPromptIndexById,
-  AIPromptIndexItem,
 } from "../data/aiPromptIndex";
 
 type PromptTab = "learning" | "translation" | "original";
@@ -132,194 +132,78 @@ const AIPromptDetail: React.FC = () => {
   };
 
   return (
-    <div className="bg-white min-h-screen">
-      <section className="bg-ink text-white border-b-2 border-ink">
-        <div className="max-w-[1280px] mx-auto px-6 lg:px-10 py-10 lg:py-14">
-          <button type="button"
-            onClick={backToList}
-            className="inline-flex items-center gap-2 font-sans font-bold text-[14px] text-white/70 hover:text-white transition-colors"
-          >
-            <ArrowLeft className="w-4 h-4" strokeWidth={2.5} />
-            回到提示词目录
+    <BookReader book={systemBook(item, aiPromptIndex.indexOf(item))} contentKey={activeTab + state}
+      intro={item.summary} metadata={[item.category, item.difficulty, item.promptType, item.versionLabel, item.sourceStatus].join(" · ")}
+      actions={
+        <button className="reader-button" onClick={handleCopy} disabled={state !== "ready"}>
+          {copied ? <Check size={15} /> : <Copy size={15} />}
+          {copied ? "已复制" : "复制当前内容"}
+        </button>
+      }>
+      <div className="reader-tabs">
+        {(Object.keys(tabs) as PromptTab[]).map(tab => (
+          <button key={tab} className="reader-button" title={tabs[tab].hint} aria-pressed={activeTab === tab}
+            onClick={() => { setActiveTab(tab); setCopied(false); }}>
+            {tabs[tab].icon}{tabs[tab].label}
           </button>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 mt-8 items-end">
-            <div className="lg:col-span-8">
-              <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/45">
-                {item.vendor} · {item.category} · {item.sourceStatus}
-              </div>
-              <h1 className="font-display font-extrabold text-[42px] md:text-[58px] leading-[1.04] mt-3">
-                {item.product}
-              </h1>
-              <p className="font-serif italic text-[17px] text-white/55 mt-2">
-                {item.title}
-              </p>
-              <p className="font-sans text-[16px] md:text-[17px] text-white/74 leading-[1.75] max-w-3xl mt-6">
-                {item.summary}
-              </p>
-            </div>
-            <div className="lg:col-span-4 grid grid-cols-2 gap-3">
-              <InfoCard label="难度" value={item.difficulty} />
-              <InfoCard label="类型" value={item.promptType} />
-              <InfoCard label="版本" value={item.versionLabel} wide />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-cream border-b-2 border-ink">
-        <div className="max-w-[1280px] mx-auto px-6 lg:px-10 py-5">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-            {(Object.keys(tabs) as PromptTab[]).map((tab) => {
-              const active = activeTab === tab;
-              return (
-                <button
-                  key={tab}
-                  onClick={() => setActiveTab(tab)}
-                  className={`flex items-center gap-3 px-4 py-3 border-2 border-ink rounded-2xl text-left transition-all duration-250 ease-spring ${
-                    active
-                      ? "bg-butter shadow-stamp"
-                      : "bg-white hover:bg-butter/60"
-                  }`}
-                >
-                  <span className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-white border border-ink/15">
-                    {tabs[tab].icon}
-                  </span>
-                  <span>
-                    <span className="block font-sans font-extrabold text-[15px] text-ink">
-                      {tabs[tab].label}
-                    </span>
-                    <span className="block font-sans text-[12px] text-ink/55">
-                      {tabs[tab].hint}
-                    </span>
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      <section className="max-w-[1280px] mx-auto px-6 lg:px-10 py-10 lg:py-12">
-        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_320px] gap-8 lg:gap-10 items-start">
-          <main className="min-w-0 bg-white border-2 border-ink rounded-[28px] shadow-stamp-lg overflow-hidden">
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-cream px-5 md:px-7 py-4 border-b-2 border-ink">
-              <div>
-                <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-ink/45">
-                  Reading mode
-                </div>
-                <h2 className="font-display font-extrabold text-[24px] text-ink mt-1">
-                  {tabs[activeTab].label}
-                </h2>
-              </div>
-              <button
-                onClick={handleCopy}
-                disabled={state !== "ready"}
-                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-white border-2 border-ink rounded-full font-sans font-bold text-[13px] text-ink shadow-stamp disabled:opacity-45 disabled:cursor-not-allowed transition-all duration-250 ease-spring enabled:hover:-translate-x-[2px] enabled:hover:-translate-y-[2px] enabled:hover:[box-shadow:6px_6px_0_0_#241C15]"
+        ))}
+      </div>
+      <h2>{tabs[activeTab].label}</h2>
+      <Reader state={state} content={content} activeTab={activeTab} />
+      <h2>学习模块</h2>
+      <div className="flex flex-wrap gap-2">
+        {item.learningModules.map((module) => (
+          <span
+            key={module}
+            className="inline-flex items-center px-3 py-1.5 bg-white border border-ink/15 rounded-full font-sans font-bold text-[12px] text-ink"
+          >
+            {module}
+          </span>
+        ))}
+      </div>
+      <h2>亮点</h2>
+      <ul className="space-y-3">
+        {item.highlights.map((text, index) => (
+          <li key={text} className="font-sans text-[13.5px] text-ink-secondary leading-[1.65]">
+            <span className="font-serif italic text-coral mr-2">
+              {index + 1}.
+            </span>
+            {text}
+          </li>
+        ))}
+      </ul>
+      <h2>使用注意事项</h2>
+      <ul className="space-y-2">
+        {item.cautions.map((text) => (
+          <li key={text} className="font-sans text-[13.5px] text-ink-secondary leading-[1.65]">
+            {text}
+          </li>
+        ))}
+      </ul>
+      {related.length > 0 && (
+        <>
+          <h2>继续读</h2>
+          <div className="grid sm:grid-cols-3 gap-3">
+            {related.map((prompt) => (
+              <Link
+                key={prompt.id}
+                to={`/ai-prompts/${prompt.id}`}
+                className="block bg-white border border-ink/15 rounded-2xl px-3 py-3 hover:border-ink transition-colors"
               >
-                {copied ? (
-                  <Check className="w-4 h-4 text-teal" strokeWidth={2.5} />
-                ) : (
-                  <Copy className="w-4 h-4" strokeWidth={2.5} />
-                )}
-                {copied ? "已复制" : "复制当前内容"}
-              </button>
-            </div>
-            <div className="p-5 md:p-8 lg:p-10">
-              <Reader state={state} content={content} activeTab={activeTab} />
-            </div>
-          </main>
-
-          <aside className="lg:sticky lg:top-24 space-y-5">
-            <SideBlock title="学习模块">
-              <div className="flex flex-wrap gap-2">
-                {item.learningModules.map((module) => (
-                  <span
-                    key={module}
-                    className="inline-flex items-center px-3 py-1.5 bg-white border border-ink/15 rounded-full font-sans font-bold text-[12px] text-ink"
-                  >
-                    {module}
-                  </span>
-                ))}
-              </div>
-            </SideBlock>
-            <SideBlock title="亮点">
-              <ul className="space-y-3">
-                {item.highlights.map((text, index) => (
-                  <li key={text} className="font-sans text-[13.5px] text-ink-secondary leading-[1.65]">
-                    <span className="font-serif italic text-coral mr-2">
-                      {index + 1}.
-                    </span>
-                    {text}
-                  </li>
-                ))}
-              </ul>
-            </SideBlock>
-            <SideBlock title="别直接照抄">
-              <ul className="space-y-2">
-                {item.cautions.map((text) => (
-                  <li key={text} className="font-sans text-[13.5px] text-ink-secondary leading-[1.65]">
-                    {text}
-                  </li>
-                ))}
-              </ul>
-            </SideBlock>
-            {related.length > 0 && (
-              <SideBlock title="继续读">
-                <div className="space-y-2.5">
-                  {related.map((prompt) => (
-                    <Link
-                      key={prompt.id}
-                      to={`/ai-prompts/${prompt.id}`}
-                      className="block bg-white border border-ink/15 rounded-2xl px-3 py-3 hover:border-ink transition-colors"
-                    >
-                      <div className="font-sans font-extrabold text-[14px] text-ink">
-                        {prompt.product}
-                      </div>
-                      <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-ink/45 mt-1">
-                        {prompt.category}
-                      </div>
-                    </Link>
-                  ))}
+                <div className="font-sans font-extrabold text-[14px] text-ink">
+                  {prompt.product}
                 </div>
-              </SideBlock>
-            )}
-          </aside>
-        </div>
-      </section>
-    </div>
+                <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-ink/45 mt-1">
+                  {prompt.category}
+                </div>
+              </Link>
+            ))}
+          </div>
+        </>
+      )}
+    </BookReader>
   );
 };
-
-const InfoCard: React.FC<{ label: string; value: string; wide?: boolean }> = ({
-  label,
-  value,
-  wide,
-}) => (
-  <div
-    className={`bg-white/10 border border-white/20 rounded-2xl px-4 py-3 ${
-      wide ? "col-span-2" : ""
-    }`}
-  >
-    <div className="font-mono text-[9px] uppercase tracking-[0.16em] text-white/45">
-      {label}
-    </div>
-    <div className="font-sans font-extrabold text-[13px] text-white mt-1 leading-snug">
-      {value}
-    </div>
-  </div>
-);
-
-const SideBlock: React.FC<{ title: string; children: React.ReactNode }> = ({
-  title,
-  children,
-}) => (
-  <section className="bg-cream border-2 border-ink rounded-3xl shadow-stamp p-5">
-    <h3 className="font-display font-extrabold text-[20px] text-ink mb-4 pb-3 border-b-2 border-ink/15">
-      {title}
-    </h3>
-    {children}
-  </section>
-);
 
 // 复制按钮切换状态时无需重新解析整篇 Markdown。
 const Reader = React.memo(function Reader({ state, content, activeTab }: {
@@ -369,7 +253,7 @@ const Notice: React.FC<{ title: string; body: string }> = ({ title, body }) => (
   <div className="min-h-[420px] flex items-center justify-center">
     <div className="max-w-md bg-cream border-2 border-ink rounded-3xl shadow-stamp-lg p-8 text-center">
       <AlertCircle className="w-10 h-10 text-coral mx-auto mb-4" strokeWidth={2.5} />
-      <h3 className="font-display font-extrabold text-[26px] text-ink">{title}</h3>
+      <h3>{title}</h3>
       <p className="font-sans text-[15px] text-ink-secondary leading-[1.7] mt-3">
         {body}
       </p>
@@ -386,17 +270,15 @@ type MdProps = {
 
 const mdComponents = {
   h1: ({ children }: MdProps) => (
-    <h1 className="font-display font-extrabold text-[30px] md:text-[40px] text-ink leading-[1.15] mb-8">
-      {children}
-    </h1>
+    <p className="font-bold mb-5">{children}</p>
   ),
   h2: ({ children }: MdProps) => (
-    <h2 className="font-display font-extrabold text-[24px] md:text-[29px] text-ink leading-[1.25] mt-12 mb-5 pb-3 border-b-2 border-ink">
+    <h2>
       {children}
     </h2>
   ),
   h3: ({ children }: MdProps) => (
-    <h3 className="font-display font-extrabold text-[20px] md:text-[23px] text-ink leading-[1.35] mt-9 mb-4">
+    <h3>
       {children}
     </h3>
   ),
