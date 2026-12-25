@@ -33,6 +33,8 @@ const Header: React.FC = () => {
   // LeiBox 同款 ScrollHideHeader 滚动显隐逻辑：下滑超过阈值优雅收起，轻滑回拉立即显现
   useEffect(() => {
     setNavVisible(true);
+    // 首页影片展开时保持导航可见，导语划过后恢复原有滚动显隐。
+    const lead = location.pathname === "/" ? document.querySelector<HTMLElement>("[data-nav-lead]") : null;
     const getScrollY = () =>
       Math.max(
         0,
@@ -70,7 +72,7 @@ const Header: React.FC = () => {
       const delta = currentY - previousY;
       previousY = currentY;
 
-      if (currentY <= 48 || isLocked()) {
+      if (currentY <= 48 + (lead?.offsetHeight ?? 0) || isLocked()) {
         distance = 0;
         updateVisible(true);
         return;

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowDown, ArrowRight, Pause, Play, X } from "lucide-react";
 import { prefetchRoute } from "../../routes/lazyPages";
@@ -52,7 +52,7 @@ function Demo({ onClose }: { onClose: () => void }) {
     return () => el.close();
   }, []);
   return (
-    <dialog ref={dialog} className="horizon-demo lb-always-dark" aria-label="智能体协作演示"
+    <dialog ref={dialog} className="horizon-demo" aria-label="智能体协作演示"
       onClose={onClose} onClick={e => { if (e.target === e.currentTarget) e.currentTarget.close(); }}>
       <div>
         <div className="horizon-demo-heading">
@@ -66,6 +66,49 @@ function Demo({ onClose }: { onClose: () => void }) {
 }
 
 export function HorizonHero() {
+  const opening = useRef<HTMLDivElement>(null);
+  const lead = useRef<HTMLParagraphElement>(null);
+
+  useLayoutEffect(() => {
+    const container = opening.current!;
+    const intro = lead.current!;
+    let distance = 0;
+    let last = -1;
+
+    // 导语刚好滚出顶栏时画框铺满。只调边距，保持文字大小和播放器状态。
+    const sync = () => {
+      const inset = 1 - Math.min(1, Math.max(0, window.scrollY / distance));
+      if (inset === last) return;
+      last = inset;
+      container.style.setProperty("--film-inset", String(inset));
+    };
+    const measure = () => {
+      distance = Math.max(1, intro.offsetHeight);
+      sync();
+    };
+    measure();
+    const resize = new ResizeObserver(measure);
+    resize.observe(intro, { box: "border-box" });
+    window.addEventListener("scroll", sync, { passive: true });
+    return () => {
+      resize.disconnect();
+      window.removeEventListener("scroll", sync);
+    };
+  }, []);
+
+  return (
+    <div className="horizon-opening" ref={opening}>
+      <p className="horizon-lead" data-nav-lead ref={lead}>
+        <strong>让 AI 学习变得简单。</strong>
+        <span>从注意力机制</span><span>到智能体协作，</span>KnowAI 用<span>交互图解、</span>
+        <span>论文解读</span><span>和实战案例，</span>带你一步步看懂模型如何工作。
+      </p>
+      <HorizonFilm />
+    </div>
+  );
+}
+
+function HorizonFilm() {
   const hero = useRef<HTMLElement>(null);
   const film = useRef<HTMLVideoElement>(null);
   const controls = useRef<HTMLDivElement>(null);
@@ -76,7 +119,6 @@ export function HorizonHero() {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(startsPaused);
   const [visible, setVisible] = useState(false);
-  const [top, setTop] = useState(true);
   const [demo, setDemo] = useState(false);
   const [failed, setFailed] = useState(false);
   const playing = visible && !paused && !demo && !failed;
@@ -106,10 +148,6 @@ export function HorizonHero() {
       sync();
     }, { threshold: 0.01 });
     observer.observe(hero.current!);
-    // 小屏上首屏可能比视口高，完全回到顶部时可见比例仍小于 1。
-    const syncHeader = () => setTop(window.scrollY <= 64);
-    syncHeader();
-    window.addEventListener("scroll", syncHeader, { passive: true });
     // 开场标记和命令面板分别在 html 和 body 上切换滚动锁。
     const overlays = new MutationObserver(sync);
     overlays.observe(document.documentElement, { attributeFilter: ["class"] });
@@ -119,7 +157,6 @@ export function HorizonHero() {
     format.addEventListener("change", reframe);
     return () => {
       observer.disconnect();
-      window.removeEventListener("scroll", syncHeader);
       overlays.disconnect();
       document.removeEventListener("visibilitychange", sync);
       motion.removeEventListener("change", onMotion);
@@ -203,7 +240,7 @@ export function HorizonHero() {
 
   return (
     <section ref={hero} className="horizon" aria-labelledby="hero-heading"
-      data-top={top || undefined} data-playing={playing || undefined} data-portrait={portrait || undefined}
+      data-playing={playing || undefined} data-portrait={portrait || undefined}
       onTouchStart={event => {
         const point = event.touches[0];
         touch.current = event.touches.length === 1 ? { x: point.clientX, y: point.clientY } : null;

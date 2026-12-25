@@ -1,44 +1,46 @@
-/* Keep the existing navigation and intro logo aligned, including while docking. */
+/* 首页的导航和初始画框共用左右边距，开场标志仍按导航实测位置归位。 */
+#root > div:has(.horizon) {
+  --home-gutter: max(18px, 4vw);
+  --home-bar: clamp(72px, 4.5vw, 96px);
+}
 #root > div:has(.horizon) > header > nav {
-  width: min(89%, 1520px);
+  width: calc(100% - 2 * var(--home-gutter));
   max-width: none;
-  height: 72px;
+  height: var(--home-bar);
   padding-inline: 0;
 }
-#root > div:has(.horizon[data-top]) > header {
-  --fg-rgb: 255 255 255;
-  --muted-fg-rgb: 223 228 236;
-  --subtle-fg-rgb: 205 212 221;
-  --bg-rgb: 12 17 28;
-  --muted-rgb: 255 255 255;
-  --border: #ffffff38;
-  --border-strong: #ffffff88;
-  background: transparent;
-  border-color: transparent;
+#root > div:has(.horizon) > header {
+  background: var(--background);
+  border-bottom: 0;
   backdrop-filter: none;
 }
-#root > div:has(.horizon[data-top]) > header :is(a,button,kbd) { background: transparent; }
-#root > div:has(.horizon[data-top]) > header :is(a,button):hover { color: white; }
-#root > div:has(.horizon[data-top]) > header li a[aria-current] {
-  color: white;
-  background: #ffffff1a;
+.horizon-opening { padding-top: var(--home-bar); }
+.horizon-lead {
+  padding: clamp(36px, 3.5vw, 88px) var(--home-gutter) clamp(32px, 3.15vw, 80px);
+  font-family: "Source Serif 4", "Songti SC", "STSong", "SimSun", "Noto Serif CJK SC", serif;
+  font-size: clamp(30px, 3.15vw, 84px);
+  line-height: 1.35;
+  letter-spacing: -.035em;
+  text-wrap: balance;
 }
-body:has(.horizon) .intro-stage {
-  --background: #070d1c;
-  --foreground: #fff;
-  --muted-foreground: #c9d1dc;
+.horizon-lead strong {
+  font-family: "Geist", "MiSans VF", "MiSans", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-weight: 620;
+  letter-spacing: -.045em;
 }
-body:has(.horizon) .intro-glint { filter: brightness(.5); }
+.horizon-lead span { white-space: nowrap; }
 .horizon {
   --apex: 53%;
   --side: max(5.5%, (100% - 1520px) / 2);
   position: relative;
   isolation: isolate;
-  height: 100vh;
-  height: 100svh;
-  min-height: 620px;
-  background: linear-gradient(#050913, #142238 49%, #070913 86%);
-  color: #fcfcfc;
+  margin-inline: calc(var(--home-gutter) * var(--film-inset, 1));
+  border-radius: calc(8px * var(--film-inset, 1));
+  height: calc(100vh - var(--home-bar));
+  height: calc(100svh - var(--home-bar));
+  min-height: 580px;
+  background: var(--background);
+  color: var(--foreground);
   overflow: clip;
 }
 .horizon-scenes, .horizon-scenes::after {
@@ -46,7 +48,21 @@ body:has(.horizon) .intro-glint { filter: brightness(.5); }
   inset: 0;
   pointer-events: none;
 }
-.horizon-scenes { z-index: -1; overflow: hidden; background: #030711; }
+/* 浅色天空和页面同为白色。保留细边以辨认画框，展开后淡出。 */
+.horizon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--border);
+  border-radius: inherit;
+  opacity: var(--film-inset, 1);
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .horizon { transition: margin-inline 200ms cubic-bezier(.2,.7,.3,1), border-radius 200ms ease-out; }
+  .horizon::after { transition: opacity 200ms ease-out; }
+}
+.horizon-scenes { container-type: inline-size; z-index: -1; overflow: hidden; }
 .horizon-scenes :is(video, img, canvas) {
   position: absolute;
   top: var(--apex);
@@ -60,12 +76,24 @@ body:has(.horizon) .intro-glint { filter: brightness(.5); }
 }
 .horizon:not([data-portrait]) .horizon-scenes :is(video, img, canvas) {
   /* 保留整幅横向路线，较窄的桌面也能看到左右两端的交接。 */
-  height: min(100%, 56.25vw);
+  height: min(100%, 56.25cqw);
   mask-image: linear-gradient(transparent, #000 14%, #000 85%, transparent);
 }
 .horizon-scenes canvas[hidden] { display: none; }
 .horizon-scenes::after {
   content: "";
+  /* 浅色的天空与底部控件融入页面，弧线附近保留七段影片的原色。 */
+  background: linear-gradient(to bottom,
+    var(--background) calc(var(--apex) - 32%),
+    rgb(var(--bg-rgb) / .97) calc(var(--apex) - 23%),
+    rgb(var(--bg-rgb) / .86) calc(var(--apex) - 14%),
+    rgb(var(--bg-rgb) / .56) calc(var(--apex) - 7%),
+    transparent calc(var(--apex) + 1%), transparent 61%,
+    rgb(var(--bg-rgb) / .15) 68%, rgb(var(--bg-rgb) / .64) 78%,
+    rgb(var(--bg-rgb) / .96) 89%, var(--background) 97%);
+}
+.dark .horizon-scenes { background: #030711; }
+.dark .horizon-scenes::after {
   background: linear-gradient(to bottom, rgb(2 5 10 / .38), rgb(2 5 10 / .12) 39%,
     transparent 51%, transparent 72%, rgb(1 3 8 / .24) 86%, rgb(1 3 8 / .72));
 }
@@ -86,17 +114,17 @@ body:has(.horizon) .intro-glint { filter: brightness(.5); }
   font-weight: 550;
   letter-spacing: -.047em;
   padding-left: .7em;
-  color: #fff;
+  color: inherit;
 }
 .horizon-copy p {
   --enter-index: 1;
   font-size: clamp(16px, 1.28vw, 22px);
   margin: clamp(13px, 1.9svh, 24px) 0 0;
-  color: #ffffffe0;
+  color: rgb(var(--fg-rgb) / .88);
   line-height: 1.6;
   letter-spacing: .045em;
-  text-shadow: 0 1px 12px #060a1666;
 }
+.dark .horizon-copy p { text-shadow: 0 1px 12px #060a1666; }
 .horizon-actions {
   --enter-index: 2;
   margin-top: clamp(22px, 3.6svh, 44px);
@@ -113,20 +141,21 @@ body:has(.horizon) .intro-glint { filter: brightness(.5); }
   gap: 11px;
   min-width: 144px;
   padding: 0 21px;
-  color: #fff;
+  color: inherit;
   border-radius: 42px;
   font-size: 15px;
   font-weight: 500;
   transition: background-color 180ms, transform 180ms;
 }
-.horizon-actions a { background: #fff; color: #12141b; }
+.horizon-actions a { background: var(--foreground); color: var(--background); }
 .horizon-actions button {
-  border: 1px solid #ffffff7a;
-  background: #0002;
+  border: 1px solid rgb(var(--fg-rgb) / .38);
+  background: rgb(var(--bg-rgb) / .65);
   backdrop-filter: blur(12px);
 }
-.horizon-actions a:hover { transform: translateY(-2px); background: #edeff3; }
-.horizon-actions button:hover { transform: translateY(-2px); background: #ffffff21; }
+.dark .horizon-actions button { background: rgb(var(--bg-rgb) / .18); }
+.horizon-actions a:hover { transform: translateY(-2px); background: var(--primary); }
+.horizon-actions button:hover { transform: translateY(-2px); background: var(--muted); }
 .horizon-foot {
   position: absolute;
   left: var(--side);
@@ -144,12 +173,12 @@ body:has(.horizon) .intro-glint { filter: brightness(.5); }
 .horizon-caption { gap: 13px; letter-spacing: .09em; font-size: 15px; }
 .horizon-caption span { font: 500 13px "Geist Mono", monospace; }
 .horizon-caption span[lang] {
-  color: #ffffffcc;
+  color: rgb(var(--fg-rgb) / .8);
   font: 500 11px "Geist", sans-serif;
   text-transform: uppercase;
   letter-spacing: .19em;
 }
-.horizon-caption i { width: 35px; height: 1px; background: #ffffff91; }
+.horizon-caption i { width: 35px; height: 1px; background: rgb(var(--fg-rgb) / .57); }
 .horizon-down { position: absolute; left: 50%; transform: translateX(-50%); width: 48px; height: 48px; }
 .horizon-down svg { transition: transform .25s; }
 .horizon-down:hover svg { transform: translateY(4px); }
@@ -164,38 +193,38 @@ body:has(.horizon) .intro-glint { filter: brightness(.5); }
   position: absolute;
   inset: calc(50% - 1px) 4px auto;
   height: 2px;
-  background: #ffffff61;
+  background: rgb(var(--fg-rgb) / .38);
 }
-.horizon-track:hover::before, .horizon-track[aria-pressed="true"]::before { background: #ffffff9e; }
+.horizon-track:hover::before, .horizon-track[aria-pressed="true"]::before { background: rgb(var(--fg-rgb) / .62); }
 .horizon-track i {
   transform-origin: left;
-  background: #fff;
+  background: currentColor;
   transform: scaleX(var(--shot-progress, 0));
 }
-.horizon:not([data-playing]) .horizon-track[aria-pressed="true"]::before { background: #fff; }
-.horizon-pause { width: 40px; height: 40px; margin-left: 15px; border-radius: 50%; border: 1px solid #ffffff8c; }
-.horizon-pause:hover { background: #ffffff26; }
-.horizon :is(a,button):focus-visible { outline: 2px solid white; outline-offset: 3px; }
+.horizon:not([data-playing]) .horizon-track[aria-pressed="true"]::before { background: currentColor; }
+.horizon-pause { width: 40px; height: 40px; margin-left: 15px; border-radius: 50%; border: 1px solid rgb(var(--fg-rgb) / .55); }
+.horizon-pause:hover { background: rgb(var(--fg-rgb) / .15); }
+.horizon :is(a,button):focus-visible { outline: 2px solid var(--foreground); outline-offset: 3px; }
 .horizon-demo {
   width: min(780px, 94vw);
   max-height: 90svh;
   padding: 0;
   margin: auto;
-  background: #111;
-  border: 1px solid #ffffff30;
-  color: #fff;
+  background: var(--background);
+  border: 1px solid var(--border);
+  color: var(--foreground);
   border-radius: 18px;
   overscroll-behavior: contain;
 }
 .horizon-demo::backdrop { background: #030610ab; backdrop-filter: blur(8px); }
 .horizon-demo-heading { display: flex; align-items: center; justify-content: space-between; padding: 9px 16px 9px 23px; font-size: 15px; }
 .horizon-demo-heading button { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; }
-.horizon-demo-heading button:hover { background: #ffffff14; }
+.horizon-demo-heading button:hover { background: var(--muted); }
 html:has(.horizon-demo[open]) { overflow: hidden; }
 @media (min-aspect-ratio: 2/1) and (min-width: 1024px) {
   .horizon { --apex: 56%; }
   .horizon-copy { height: calc(50% - 60px); }
-  .horizon:not([data-portrait]) .horizon-scenes :is(video, img, canvas) { height: min(108%, 56.25vw); }
+  .horizon:not([data-portrait]) .horizon-scenes :is(video, img, canvas) { height: min(108%, 56.25cqw); }
 }
 /* 把弧顶和文案分开定位。短横屏中，船桅和飞鸟翅尖要留在按钮下方。 */
 @media (min-width: 768px) and (max-height: 795px) {
@@ -205,15 +234,15 @@ html:has(.horizon-demo[open]) { overflow: hidden; }
 @media (min-width: 1024px) and (min-aspect-ratio: 9/4) {
   .horizon { --apex: clamp(56%, 45% + 6.2vw, 66%); }
   .horizon-copy { height: calc(48% - 60px); }
-  .horizon:not([data-portrait]) .horizon-scenes :is(video, img, canvas) { height: min(127%, 56.25vw); }
+  .horizon:not([data-portrait]) .horizon-scenes :is(video, img, canvas) { height: min(127%, 56.25cqw); }
 }
 @media (max-width: 1023px) {
-  #root > div:has(.horizon) > header > nav { width: 94%; }
   .horizon { --side: 4%; }
 }
 @media (max-width: 767px) {
-  #root > div:has(.horizon) > header > nav { height: 58px; width: calc(100% - 36px); }
-  .horizon { --side: 5%; --apex: 55%; min-height: 580px; }
+  #root > div:has(.horizon) { --home-bar: 58px; }
+  .horizon-lead { padding-block: 30px 26px; font-size: clamp(21px, 5.75vw, 30px); line-height: 1.42; }
+  .horizon { --side: 5%; --apex: 55%; }
   .horizon-copy { padding-bottom: 0; inset-block-start: 48px; height: calc(var(--apex) - 48px); }
   .horizon-copy h1 { font-size: clamp(37px, min(9.8vw, 6.4svh), 60px); line-height: 1.23; padding-left: .76em; }
   .horizon-copy h1 span { display: block; }
@@ -233,16 +262,32 @@ html:has(.horizon-demo[open]) { overflow: hidden; }
   .horizon { --apex: 57%; }
   .horizon-copy { height: calc(53% - 48px); }
 }
-/* 竖屏影片单独构图，让旅人和日出都留在窄屏内。超长屏上下淡入深色背景。 */
+/* 竖屏影片单独构图，让旅人和日出都留在窄屏内。超长屏上下淡入主题背景。 */
 @media (max-aspect-ratio: 3/4) {
   .horizon[data-portrait] .horizon-scenes :is(video, img, canvas) {
-    height: min(100%, 133.333333vw);
+    height: min(100%, 133.333333cqw);
     mask-image: linear-gradient(transparent, #000 18%, #000 81%, transparent);
   }
 }
-@media (max-width: 359px) {
-  #root > div:has(.horizon) > header > nav { width: calc(100% - 22px); }
+@media (max-width: 399px) {
   .horizon-caption :is(span, i) { display: none; }
+}
+@media (max-width: 359px) {
+  #root > div:has(.horizon) { --home-gutter: 12px; }
+  .horizon-actions { gap: 8px; }
+  .horizon-actions > * { min-width: 114px; padding-inline: 11px; }
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  #root > div:has(.horizon) { --home-bar: 50px; }
+  .horizon-lead { padding-block: 4.5svh; font-size: clamp(17px, min(3vw, 5.2svh), 26px); line-height: 1.35; }
+  .horizon { min-height: 336px; --apex: 58%; }
+  .horizon-copy { inset-block-start: 0; height: 54%; padding-bottom: 0; }
+  .horizon-copy h1 { font-size: clamp(26px, min(5vw, 8.2svh), 42px); }
+  .horizon-copy h1 span { display: inline; }
+  .horizon-copy p { margin-top: 7px; font-size: 13px; }
+  .horizon-actions { margin-top: 13px; gap: 10px; }
+  .horizon-actions > * { height: 38px; min-width: 114px; font-size: 14px; }
+  .horizon-foot { bottom: max(10px, env(safe-area-inset-bottom)); }
 }
 @media (prefers-reduced-motion: reduce) {
   .horizon-actions > *, .horizon-down svg { transition: none; }

@@ -14,11 +14,11 @@ const SCRIPT: { role: Role; text: string }[] = [
 ];
 
 const ROLE_META: Record<Role, { label: string; color: string }> = {
-  you: { label: "› you", color: "text-snow" },
-  cast: { label: "cast", color: "text-violet-300" },
-  claude: { label: "claude", color: "text-amber-300" },
-  gemini: { label: "gemini", color: "text-sky-300" },
-  gpt: { label: "gpt", color: "text-emerald-300" },
+  you: { label: "› you", color: "text-ink" },
+  cast: { label: "cast", color: "text-violet-800 dark:text-violet-300" },
+  claude: { label: "claude", color: "text-amber-800 dark:text-amber-300" },
+  gemini: { label: "gemini", color: "text-sky-800 dark:text-sky-300" },
+  gpt: { label: "gpt", color: "text-emerald-800 dark:text-emerald-300" },
 };
 
 const LANES: {
@@ -97,20 +97,20 @@ export const HarnessConsole: React.FC = () => {
   return (
     <div
       ref={rootRef}
-      className="hero-panel-enter relative overflow-hidden rounded-2xl border border-snow/10 bg-[linear-gradient(120deg,#1f2026,#121316_70%)] text-snow"
+      className="hero-panel-enter relative overflow-hidden rounded-2xl border border-ink/10 bg-butter-tint dark:bg-[linear-gradient(120deg,#1f2026,#121316_70%)] text-ink"
     >
       {/* 窗口栏 */}
-      <div className="flex items-center gap-2 border-b border-snow/10 px-4 py-3 xl:px-6 xl:py-3.5">
+      <div className="flex items-center gap-2 border-b border-ink/10 px-4 py-3 xl:px-6 xl:py-3.5">
         <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#ff5f57]/80" />
         <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#febc2e]/80" />
         <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#28c840]/80" />
         <span
-          className="ml-2 truncate font-mono text-[11px] text-snow/60 xl:text-xs"
+          className="ml-2 truncate font-mono text-[11px] text-ink/70 xl:text-xs"
           title="Harness 只管派活与验收，上下文与工具交给各家原生客户端。"
         >
           <span className="hidden sm:inline">~/knowai — </span>agent-cast · harness
         </span>
-        <span className="ml-auto inline-flex shrink-0 items-center gap-1.5 font-mono text-[10.5px] text-emerald-300/90">
+        <span className="ml-auto inline-flex shrink-0 items-center gap-1.5 font-mono text-[10.5px] text-emerald-800 dark:text-emerald-300/90">
           <span className="relative flex h-1.5 w-1.5">
             <span className="animate-pulse-ring absolute inline-flex h-full w-full rounded-full bg-emerald-400" />
             <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400" />
@@ -127,13 +127,13 @@ export const HarnessConsole: React.FC = () => {
           return (
             <div key={i} className={`flex gap-2 sm:gap-3 ${i > lineIndex ? "invisible" : "line-in"}`}>
               <span className={`w-12 shrink-0 xl:w-14 ${meta.color}`}>{meta.label}</span>
-              <span className={`relative min-w-0 flex-1 text-pretty ${line.role === "you" ? "text-snow" : "text-snow/75"}`}>
+              <span className={`relative min-w-0 flex-1 text-pretty ${line.role === "you" ? "text-ink" : "text-ink/75"}`}>
                 {typing ? (
                   <>
                     <span className="invisible" aria-hidden="true">{line.text}</span>
                     <span className="absolute inset-0">
                       {line.text.slice(0, charIndex)}
-                      <span className="console-caret absolute mt-1 text-snow/80" />
+                      <span className="console-caret absolute mt-1 text-ink/80" />
                     </span>
                   </>
                 ) : line.text}
@@ -141,21 +141,21 @@ export const HarnessConsole: React.FC = () => {
             </div>
           );
         })}
-        <div aria-hidden="true" className={`flex gap-2 text-snow/40 sm:gap-3 ${lineIndex < SCRIPT.length || reduced ? "invisible" : "line-in"}`}>
+        <div aria-hidden="true" className={`flex gap-2 text-ink/70 sm:gap-3 ${lineIndex < SCRIPT.length || reduced ? "invisible" : "line-in"}`}>
           <span className="w-12 xl:w-14">›</span>
           <span><span className="console-caret" /></span>
         </div>
       </div>
 
       {/* 三个模型并排，日志独占上方整行。 */}
-      <div className="hidden grid-cols-3 divide-x divide-snow/10 border-t border-snow/10 bg-snow/[0.02] sm:grid">
+      <div className="hidden grid-cols-3 divide-x divide-ink/10 border-t border-ink/10 bg-ink/[0.02] sm:grid">
         {LANES.map((lane) => {
           const status = laneStatus(lane.role);
           return (
             <div
               key={lane.role}
               className={`relative overflow-hidden p-3 text-left transition-colors duration-300 xl:p-4 ${
-                status === "working" ? "bg-snow/[0.06]" : ""
+                status === "working" ? "bg-ink/[0.06]" : ""
               }`}
             >
               <div className="flex items-center justify-between gap-1">
@@ -166,16 +166,16 @@ export const HarnessConsole: React.FC = () => {
                 <span
                   className={`font-mono text-[10px] uppercase min-[900px]:max-[1079px]:sr-only ${
                     status === "working"
-                      ? "text-snow"
+                      ? "text-ink"
                       : status === "done"
-                        ? "text-emerald-300/80"
-                        : "text-snow/35"
+                        ? "text-emerald-800 dark:text-emerald-300/80"
+                        : "text-ink/70"
                   }`}
                 >
                   {status === "working" ? "running" : status === "done" ? "done" : "idle"}
                 </span>
               </div>
-              <p className="mt-1 text-[11px] text-snow/60 xl:text-xs">{lane.duty}</p>
+              <p className="mt-1 text-[11px] text-ink/70 xl:text-xs">{lane.duty}</p>
               {status === "working" && (
                 <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] overflow-hidden">
                   <div

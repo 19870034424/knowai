@@ -6,7 +6,7 @@
  *   2. 模块：五个栏目共用文字目录
  *   3. Attention 实验室：悬停词元，看懂 Transformer
  *   4. FAQ
- *   5. 悬浮黑卡 CTA + Footer
+ *   5. 随站内主题切换的 CTA + Footer
  */
 
 import React, { useState } from "react";
